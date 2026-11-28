@@ -1,0 +1,59 @@
+{
+  "settingsComparison": [
+    {
+      "contract": "CompliantFundShare",
+      "sameSourceRuntimeBytesAt20000Runs": 22603,
+      "releaseRuntimeBytesAt200Runs": 17744,
+      "reductionBytes": 4859,
+      "reductionPercent": 21.5,
+      "baselineSourceHashesVerified": true
+    },
+    {
+      "contract": "FundManager",
+      "sameSourceRuntimeBytesAt20000Runs": 20054,
+      "releaseRuntimeBytesAt200Runs": 16720,
+      "reductionBytes": 3334,
+      "reductionPercent": 16.63,
+      "baselineSourceHashesVerified": true
+    },
+    {
+      "contract": "FundFactory",
+      "sameSourceRuntimeBytesAt20000Runs": 11428,
+      "releaseRuntimeBytesAt200Runs": 9772,
+      "reductionBytes": 1656,
+      "reductionPercent": 14.49,
+      "baselineSourceHashesVerified": true
+    },
+    {
+      "contract": "YieldAccumulator",
+      "sameSourceRuntimeBytesAt20000Runs": 11291,
+      "releaseRuntimeBytesAt200Runs": 9102,
+      "reductionBytes": 2189,
+      "reductionPercent": 19.39,
+      "baselineSourceHashesVerified": true
+    },
+    {
+      "contract": "SnapshotModule",
+      "sameSourceRuntimeBytesAt20000Runs": 12794,
+      "releaseRuntimeBytesAt200Runs": 10367,
+      "reductionBytes": 2427,
+      "reductionPercent": 18.97,
+      "baselineSourceHashesVerified": true
+    }
+  ],
+  "scope": "Same Solidity source and compiler, viaIR/Cancun; bytecode size comparison is not a claim of runtime transaction gas improvement.",
+  "actualLocalDeploymentGas": {
+    "templatesAndFactory": "24849459",
+    "firstFund": "3672233",
+    "secondFund": "3655229",
+    "optionalModules": "7721026"
+  },
+  "actualLocalDeploymentNote": "Anvil chainId31337. TemplatesAndFactory and optionalModules are sums of separate transactions; firstFund and secondFund are one createFund transaction each. Costs exclude gas price and vary with config and chain.",
+  "otherMeasures": [
+    "EIP1167 45-byte runtime clones reuse fourteen locked templates per fund.",
+    "FundManager tracks aggregate escrow totals instead of traversing pending requests.",
+    "Yield accounting updates affected accounts and uses indexes instead of iterating all holders.",
+    "Snapshot pages and jurisdiction profiles are bounded; batch operations still scale with input.",
+    "Strict token balance checks and fail-closed compliance checks intentionally retain their gas cost."
+  ]
+}

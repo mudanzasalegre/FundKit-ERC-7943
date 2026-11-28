@@ -1,0 +1,120 @@
+name: FundKit verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - run: npm ci --ignore-scripts
+      - run: forge build
+      - run: npm run build:abis
+      - run: npm test
+      - run: npm run test:types
+      - run: npm audit --audit-level=high
+  forks:
+    strategy:
+      fail-fast: false
+      matrix:
+        fork: [cancun, osaka, amsterdam]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - run: npm ci --ignore-scripts
+      - run: npm run test:glamsterdam -- ${{ matrix.fork }}
+      - name: Record regenerated ABI hashes
+        run: sha256sum sdk/src/abi.generated.js sdk/abi-manifest.json > reports/glamsterdam-runs/abi.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: fork-${{ matrix.fork }}
+          path: reports/glamsterdam-runs/
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Install pinned analyzer
+        run: |
+          python3 -m venv .audit-venv
+          .audit-venv/bin/pip install -c ci/constraints-audit.txt -r ci/requirements-audit.txt --report reports/audit-install.json
+          .audit-venv/bin/pip check
+          .audit-venv/bin/pip freeze > reports/audit-freeze.txt
+      - name: Fresh analysis and mandatory review gate
+        run: |
+          SLITHER_BIN=.audit-venv/bin/slither python3 ci/run_static_analysis.py
+          python3 ci/review_delta.py
+          python3 ci/check_slither.py reports/slither.json reports/slither-triage.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: security-analysis
+          path: |
+            reports/slither.json
+            reports/slither.log
+            reports/static-source-provenance.json
+            reports/review-delta.json
+            reports/audit-install.json
+            reports/audit-freeze.txt
+
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify reproducible math fixture and solver obligations
+        run: |
+          python3 -m venv .formal-venv
+          .formal-venv/bin/pip install --only-binary=:all: -r formal/requirements.txt
+          .formal-venv/bin/python formal/vectors.py --check
+          .formal-venv/bin/python formal/verify.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: formal-smt-evidence
+          path: reports/formal/
+  strict-privileges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Differential tests and strict stateful privilege campaign
+        env:
+          FOUNDRY_PROFILE: ci
+          FOUNDRY_INVARIANT_FAIL_ON_REVERT: 'true'
+        run: |
+          forge test --match-path 'test/formal/*.t.sol' --fuzz-seed 7943232026
+          forge test --match-contract '^NoPrivilegeEscalationInvariant$' --fuzz-seed 7943232026

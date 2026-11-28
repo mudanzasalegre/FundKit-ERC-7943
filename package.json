@@ -1,0 +1,69 @@
+{
+  "name": "@fundkit/toolkit",
+  "version": "3.0.0-rc.3",
+  "private": true,
+  "description": "FundKit financial RWA contracts, SDK, institutional operations, audit and testnet validation",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./sdk/src/index.d.ts",
+      "import": "./sdk/src/index.js"
+    }
+  },
+  "scripts": {
+    "build:abis": "node scripts/export-abis.js",
+    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js ops/test/*.test.js ops/resilience/test/*.test.js validation/test/*.test.js",
+    "test:sdk": "node --test sdk/test/*.test.js",
+    "test:api": "node --test api/test/*.test.js",
+    "api": "node api/server.js",
+    "deploy": "node scripts/deploy.js",
+    "operate": "node scripts/operate.js",
+    "smoke": "node scripts/smoke-local.js",
+    "test:types": "tsc -p sdk/tsconfig.json",
+    "deploy:addons": "node scripts/deploy-addons.js",
+    "attest": "node scripts/attest.js",
+    "test:glamsterdam:unit": "node --test sdk/test/glamsterdam-policy.test.js sdk/test/runtime-code.test.js sdk/test/fork-readiness.test.mjs",
+    "test:glamsterdam": "node scripts/verify-glamsterdam.js",
+    "rpc:glamsterdam": "node scripts/check-glamsterdam-rpc.mjs",
+    "verify:formal": "python3 formal/verify.py",
+    "verify:vectors": "python3 formal/vectors.py --check",
+    "test:ops": "node --test ops/test/*.test.js",
+    "ops:sync": "node ops/cli.js sync",
+    "ops:watch": "node ops/cli.js watch",
+    "ops:serve": "node ops/cli.js serve",
+    "ops:preflight": "node ops/sepolia-preflight.js",
+    "test:resilience": "node --test ops/resilience/test/*.test.js",
+    "test:postgres": "node --test ops/resilience/test/postgres.integration.js",
+    "resilience:sync": "node ops/resilience/cli.js sync",
+    "resilience:watch": "node ops/resilience/cli.js watch",
+    "resilience:serve": "node ops/resilience/cli.js serve",
+    "resilience:backup": "node ops/resilience/cli.js backup",
+    "resilience:restore": "node ops/resilience/cli.js restore",
+    "test:release": "python3 -m unittest discover -s ci -p test_release.py",
+    "release:check": "python3 ci/release_bundle.py check",
+    "release:bundle": "python3 ci/release_bundle.py bundle",
+    "test:symbolic": "python3 ci/check_symbolic.py",
+    "test:validation": "node --test validation/test/*.test.js",
+    "validation:ceremony": "node validation/ceremony.js",
+    "validation:quorum": "node validation/sepolia-quorum.js",
+    "validation:load": "node validation/load.js",
+    "validation:dossier": "node validation/dossier.js",
+    "test:candidate": "python3 -m unittest discover -s ci -p test_candidate.py",
+    "candidate:ci": "python3 ci/candidate_gate.py",
+    "validation:public-audit": "node validation/public-audit.js",
+    "candidate:packet": "python3 ci/audit_packet.py",
+    "test:packet": "python3 -m unittest discover -s ci -p test_audit_packet.py",
+    "test:checkpoint": "node --test validation/test/checkpoint.test.js",
+    "candidate:collect": "python3 ci/collect_candidate.py",
+    "test:collector": "python3 -m unittest discover -s ci -p test_collect_candidate.py"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

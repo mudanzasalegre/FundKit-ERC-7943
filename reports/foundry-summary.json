@@ -1,0 +1,241 @@
+{
+  "suites": 27,
+  "passed": 264,
+  "failed": 0,
+  "skipped": 0,
+  "fuzz": [
+    {
+      "test": "testFuzzFeeQuoteNeverExceedsIntervalAssets(uint16,uint16)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_viewsNeverRevert(address,address,uint256)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_custodyVerificationMalformedInputDoesNotRevert(bytes)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_roundTripNeverCreatesSettlementAssets(uint96,uint96)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_fullWidthQuotientIsExactFloor(uint256,uint256,uint256)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_smallProductMatchesNativeDivision(uint128,uint128,uint256)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_accumulatorLargeSupplyDustConservation(uint160,uint64)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_accumulatorLiabilitiesNeverExceedFunding(uint96,uint96,uint96,uint96)",
+      "runs": 2048
+    },
+    {
+      "test": "testFuzz_snapshotTotalClaimsNeverExceedEpochRewards(uint96,uint96,uint96)",
+      "runs": 2048
+    }
+  ],
+  "invariant_campaigns": [
+    {
+      "suite": "test/invariant/FundAccounting.t.sol:FundAccountingInvariantTest",
+      "representative_test": "invariant_escrowSharesEqualsFundManagerBalance()",
+      "runs": 512,
+      "calls": 65536,
+      "reverts": 3386,
+      "metrics": {
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_requestRedeem": {
+          "calls": 5920,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_warp": {
+          "calls": 5897,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_instantRedeem": {
+          "calls": 6084,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_setFees": {
+          "calls": 5887,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_requestDeposit": {
+          "calls": 5870,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_claimCanceled": {
+          "calls": 5902,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_instantDeposit": {
+          "calls": 5948,
+          "reverts": 6,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_cancel": {
+          "calls": 6132,
+          "reverts": 218,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_process": {
+          "calls": 6076,
+          "reverts": 18,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_setMode": {
+          "calls": 5858,
+          "reverts": 3144,
+          "discards": 0
+        },
+        "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_setFeeRecipient": {
+          "calls": 5962,
+          "reverts": 0,
+          "discards": 0
+        }
+      }
+    },
+    {
+      "suite": "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationInvariant",
+      "representative_test": "invariant_attackersCannotPauseSystem()",
+      "runs": 512,
+      "calls": 65536,
+      "reverts": 0,
+      "metrics": {
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_navOracleAdmin": {
+          "calls": 2764,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_proofsAdmin": {
+          "calls": 2638,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_freezeAdmin": {
+          "calls": 2776,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_fmProcessRedeem": {
+          "calls": 2715,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_rolesGrantRevoke": {
+          "calls": 2790,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_queueProcessRedeem": {
+          "calls": 2694,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenForcedTransfer": {
+          "calls": 2771,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_yieldAdmin": {
+          "calls": 2724,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_docsAdmin": {
+          "calls": 2814,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenBurnVictim": {
+          "calls": 2786,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenPauseOracle": {
+          "calls": 2681,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenSetModules": {
+          "calls": 2732,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_custodyOracleAdmin": {
+          "calls": 2747,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenRewireCore": {
+          "calls": 2709,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenAdminFlags": {
+          "calls": 2803,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_queueProcessDeposit": {
+          "calls": 2713,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_fmProcessDeposit": {
+          "calls": 2675,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_fmAdmin": {
+          "calls": 2688,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenPauseFundOps": {
+          "calls": 2660,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenMint": {
+          "calls": 2782,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_queueAdmin": {
+          "calls": 2677,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenPauseTransfers": {
+          "calls": 2752,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_forcedAdmin": {
+          "calls": 2763,
+          "reverts": 0,
+          "discards": 0
+        },
+        "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenSetFrozenTokens": {
+          "calls": 2682,
+          "reverts": 0,
+          "discards": 0
+        }
+      }
+    }
+  ],
+  "fuzz_runs_total": 18432,
+  "stateful_calls_total": 131072
+}

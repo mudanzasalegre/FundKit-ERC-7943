@@ -1,0 +1,16 @@
+{
+  "fundId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "salt": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "calls": [
+    { "module": "manager", "method": "setPaused", "args": [false] },
+    {
+      "module": "registry",
+      "method": "setStatus",
+      "args": [
+        "0x1111111111111111111111111111111111111111111111111111111111111111",
+        2,
+        "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ]
+    }
+  ]
+}

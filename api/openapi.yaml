@@ -1,0 +1,219 @@
+openapi: 3.1.0
+info:
+  title: FundKit read API and unsigned transaction builder
+  version: 3.0.0-rc.3
+  description: |
+    Reads configured funds on one configured RPC chain. Builds unsigned user transactions.
+    No signing, custody, transaction submission, arbitrary RPC forwarding or admin endpoints.
+    Amounts, NAV, timestamps and chainId are decimal strings. Base units are never JSON numbers.
+    Quotes are indicative; the wallet must simulate and choose a min-output constraint.
+servers:
+  - url: http://127.0.0.1:8787
+security:
+  - bearerAuth: []
+  - {}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Required when configured; non-loopback binding requires a token.
+  schemas:
+    UInt:
+      type: string
+      pattern: '^(0|[1-9][0-9]*)$'
+      maxLength: 78
+    Address:
+      type: string
+      pattern: '^0x[0-9a-fA-F]{40}$'
+    Bytes32:
+      type: string
+      pattern: '^0x[0-9a-fA-F]{64}$'
+    Error:
+      type: object
+      required: [error, requestId]
+      properties:
+        error: {type: string}
+        requestId: {type: string, format: uuid}
+    PreparedTransaction:
+      type: object
+      required: [chainId, from, to, data, value]
+      properties:
+        chainId: {$ref: '#/components/schemas/UInt'}
+        from: {$ref: '#/components/schemas/Address'}
+        to: {$ref: '#/components/schemas/Address'}
+        data: {type: string, pattern: '^0x[0-9a-fA-F]*$'}
+        value: {type: string, const: '0'}
+    TransactionRequest:
+      type: object
+      additionalProperties: false
+      required: [action, parameters]
+      properties:
+        action:
+          type: string
+          enum: [approveAsset, approveShares, deposit, redeem, requestDeposit, requestRedeem, cancelDeposit, cancelRedeem, claimCanceledDeposit, claimCanceledRedeem, transfer, claimYield]
+        parameters:
+          type: object
+          description: |
+            Always sender. Approvals require amount. Deposit requires assets,receiver,minSharesOut.
+            Redeem requires shares,receiver,minAssetsOut; owner is always sender.
+            Queued requests add deadline (positive Unix seconds fitting uint64).
+            Cancel/refund requires requestId. Transfer requires receiver,shares. claimYield requires receiver and a configured yield module.
+            Unknown/missing fields reject. Amounts must be decimal strings.
+          properties:
+            sender: {$ref: '#/components/schemas/Address'}
+            receiver: {$ref: '#/components/schemas/Address'}
+            amount: {$ref: '#/components/schemas/UInt'}
+            assets: {$ref: '#/components/schemas/UInt'}
+            shares: {$ref: '#/components/schemas/UInt'}
+            minSharesOut: {$ref: '#/components/schemas/UInt'}
+            minAssetsOut: {$ref: '#/components/schemas/UInt'}
+            deadline: {$ref: '#/components/schemas/UInt'}
+            requestId: {$ref: '#/components/schemas/UInt'}
+          required: [sender]
+          additionalProperties: false
+  parameters:
+    FundId:
+      name: fundId
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Bytes32'}
+  responses:
+    ErrorResponse:
+      description: Rejected input, authorization, capacity, or upstream failure; error messages contain no RPC credentials.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+paths:
+  /healthz:
+    get:
+      summary: Process liveness
+      security: []
+      responses:
+        '200': {description: Process is running; does not prove RPC or fund health.}
+  /readyz:
+    get:
+      summary: Verify RPC chain matches every configured client
+      responses:
+        '200': {description: Chain matches.}
+        '503': {$ref: '#/components/responses/ErrorResponse'}
+  /v1/funds:
+    get:
+      summary: List configured fund IDs and addresses
+      responses:
+        '200': {description: Object with funds array; only operator-configured funds.}
+        '401': {$ref: '#/components/responses/ErrorResponse'}
+  /v1/funds/{fundId}:
+    parameters: [{$ref: '#/components/parameters/FundId'}]
+    get:
+      summary: NAV, custody attestation, supply, liquidity, escrow and pause state
+      description: All contract reads use the same block number. Includes blockNumber/blockHash; custody freshness is not a guarantee of backing.
+      responses:
+        '200': {description: FundSnapshot from SDK. See sdk/src/index.d.ts for exact fields.}
+        '404': {$ref: '#/components/responses/ErrorResponse'}
+        '503': {$ref: '#/components/responses/ErrorResponse'}
+  /v1/funds/{fundId}/investors/{account}:
+    parameters:
+      - {$ref: '#/components/parameters/FundId'}
+      - name: account
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Address'}
+    get:
+      summary: Balances, frozen amounts, eligibility and allowances at one block
+      responses:
+        '200': {description: InvestorState from SDK. No identity document or personal information is returned.}
+        '400': {$ref: '#/components/responses/ErrorResponse'}
+  /v1/funds/{fundId}/requests/{requestId}:
+    parameters:
+      - {$ref: '#/components/parameters/FundId'}
+      - name: requestId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/UInt'}
+    get:
+      summary: Queue request, payer, beneficiary and reserved assets/shares
+      description: kind 0=deposit,1=redeem; status 0=none,1=pending,2=partial,3=processed,4=canceled,5=expired.
+      responses:
+        '200': {description: RequestState from SDK.}
+        '503': {$ref: '#/components/responses/ErrorResponse'}
+  /v1/funds/{fundId}/requests/{requestId}/quote:
+    parameters:
+      - {$ref: '#/components/parameters/FundId'}
+      - name: requestId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/UInt'}
+    get:
+      summary: Indicative settlement output using the request's locked fee terms
+      description: Requires a pending request. Uses current strict NAV and the fee fixed at request creation; does not reserve price or liquidity.
+      responses:
+        '200': {description: requestId,kind,input,output,fee,feeBps,navEpoch,minOutput,limitSatisfied,blockNumber,blockHash,executable=false.}
+        '503': {$ref: '#/components/responses/ErrorResponse'}
+  /v1/funds/{fundId}/quote:
+    parameters: [{$ref: '#/components/parameters/FundId'}]
+    get:
+      summary: Fee-adjusted indicative deposit or redemption output
+      parameters:
+        - name: action
+          in: query
+          required: true
+          schema: {type: string, enum: [deposit, redeem]}
+        - name: amount
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/UInt'}
+      responses:
+        '200': {description: action,input,output,blockNumber,blockHash,executable=false.}
+        '400': {$ref: '#/components/responses/ErrorResponse'}
+        '503': {$ref: '#/components/responses/ErrorResponse'}
+  /v1/funds/{fundId}/transactions:
+    parameters: [{$ref: '#/components/parameters/FundId'}]
+    post:
+      summary: Construct an unsigned user transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TransactionRequest'}
+            example:
+              action: redeem
+              parameters:
+                sender: '0x1111111111111111111111111111111111111111'
+                receiver: '0x2222222222222222222222222222222222222222'
+                shares: '1000000000000000000'
+                minAssetsOut: '990000'
+      responses:
+        '200':
+          description: Wallet must review, simulate and sign; no transaction was sent.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  transaction: {$ref: '#/components/schemas/PreparedTransaction'}
+                  requiresWalletSignature: {const: true}
+                  simulated: {const: false}
+        '400': {$ref: '#/components/responses/ErrorResponse'}
+        '401': {$ref: '#/components/responses/ErrorResponse'}
+        '403': {$ref: '#/components/responses/ErrorResponse'}
+        '413': {$ref: '#/components/responses/ErrorResponse'}
+        '415': {$ref: '#/components/responses/ErrorResponse'}
+        '429': {$ref: '#/components/responses/ErrorResponse'}
+        '503': {$ref: '#/components/responses/ErrorResponse'}
+        '504': {$ref: '#/components/responses/ErrorResponse'}
+
+  /v1/funds/{fundId}/transactions/estimate:
+    parameters: [{$ref: '#/components/parameters/FundId'}]
+    post:
+      summary: Prepare and simulate an unsigned operation using the current RPC gas schedule
+      description: Returns decimal string gas estimate and padded gasLimit; never broadcasts. Not a guarantee of inclusion. No caller-supplied gas limits or access lists.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TransactionRequest'}
+      responses:
+        '200': {description: Unsigned transaction, gas, gasLimit, budget and simulation status.}
+        '400': {$ref: '#/components/responses/ErrorResponse'}
+        '503': {$ref: '#/components/responses/ErrorResponse'}

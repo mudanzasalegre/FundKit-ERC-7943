@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "chainId": "11155111",
+  "fundId": null,
+  "assetCreation": null,
+  "roles": {
+    "issuer": null,
+    "operator": null,
+    "investorA": null,
+    "investorB": null
+  },
+  "activationReference": null,
+  "transactions": {
+    "nav": null,
+    "custody": null,
+    "identityA": null,
+    "identityB": null,
+    "deposit": null,
+    "redeem": null,
+    "requestDeposit": null,
+    "processDeposit": null,
+    "requestRedeem": null,
+    "processRedeem": null,
+    "requestCancelDeposit": null,
+    "cancelDeposit": null,
+    "refundDeposit": null,
+    "requestCancelRedeem": null,
+    "cancelRedeem": null,
+    "refundRedeem": null
+  },
+  "governance": {
+    "activation": {
+      "approvals": [
+        null,
+        null
+      ],
+      "schedule": null,
+      "execute": null
+    },
+    "queued": {
+      "approvals": [
+        null,
+        null
+      ],
+      "schedule": null,
+      "execute": null
+    }
+  }
+}

@@ -1,0 +1,54 @@
+name: Sepolia read-only preflight
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check public Sepolia finality and state-gas estimate (no credentials or broadcasts)
+        env:
+          FUNDKIT_RPC_URL: https://ethereum-sepolia-rpc.publicnode.com
+          FUNDKIT_PREFLIGHT_REPORT: reports/sepolia/preflight.json
+        run: node ops/sepolia-preflight.js
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sepolia-readonly-evidence
+          path: reports/sepolia/
+          if-no-files-found: ignore
+
+  independent-endpoints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Test independent endpoint and checkpoint validation
+        run: node --test validation/test/*.test.js
+      - name: Compare common finalized Sepolia block without credentials or broadcasts
+        env:
+          FUNDKIT_RPC_URLS: '["https://ethereum-sepolia-rpc.publicnode.com","https://sepolia.gateway.tenderly.co"]'
+          FUNDKIT_PREFLIGHT_REPORT: reports/sepolia-quorum/quorum.json
+        run: npm run validation:quorum
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sepolia-independent-endpoint-evidence
+          path: reports/sepolia-quorum/
+          if-no-files-found: ignore

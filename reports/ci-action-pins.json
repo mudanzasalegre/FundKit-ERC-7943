@@ -1,0 +1,18 @@
+{
+  "actions/checkout": {
+    "tag": "v7.0.1",
+    "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+  },
+  "actions/setup-node": {
+    "tag": "v7.1.0",
+    "commit": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+  },
+  "actions/upload-artifact": {
+    "tag": "v7.0.2",
+    "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+  },
+  "foundry-rs/foundry-toolchain": {
+    "tag": "v1",
+    "commit": "dba66c27052e63476d886f22216e119ba7e615bf"
+  }
+}

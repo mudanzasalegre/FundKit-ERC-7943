@@ -1,0 +1,166 @@
+{
+  "contracts": [
+    {
+      "name": "ComplianceModule",
+      "source": "src/compliance/ComplianceModule.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "29a0372bc5bc8d92b8ed7b6301fc5787f141c7773b965415b9633639cb573485"
+    },
+    {
+      "name": "CompliantFundShare",
+      "source": "src/core/CompliantFundShare.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "fcfab7bcdda05d464490a7ed1e2c0e298a67c49ca599bf15d1c2c8c0767f96a0"
+    },
+    {
+      "name": "CorporateActions",
+      "source": "src/corporate/CorporateActions.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "b66f83285ef1ad9bd018c802a462f79598d483e6f887b0395cb88c5a1970141c"
+    },
+    {
+      "name": "CustodyOracle",
+      "source": "src/oracle/CustodyOracle.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "0873ec53680d71b11ac71fa2dbb9bb1cc49b4244e0307fc787d448c0836e07e9"
+    },
+    {
+      "name": "CustodyVault",
+      "source": "src/custody/CustodyVault.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "e335630813803159891365ec57028af1ceaaec63766d97be2f7c0ea3e6969d6b"
+    },
+    {
+      "name": "DocumentRegistry",
+      "source": "src/registry/DocumentRegistry.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "fd3ad66c4b7add23267c72067046ffbedffb1aa60d48a3b894a00b576b912ffa"
+    },
+    {
+      "name": "EmergencyPause",
+      "source": "src/control/EmergencyPause.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "92751e84c51d0ff9af65bcf17d5d82e754e7c23f3634fea020c8aebc92c6792b"
+    },
+    {
+      "name": "FeeManager",
+      "source": "src/fees/FeeManager.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "f82d07428198cd2628b9813df222ed570282964f211a275da9c6d3e7465caeec"
+    },
+    {
+      "name": "ForcedTransferController",
+      "source": "src/control/ForcedTransferController.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "105ea00cce8e498b19f0fdfb810fc82bf7548314410a3b6ebbd54f3d4c4f5e46"
+    },
+    {
+      "name": "FreezeManager",
+      "source": "src/control/FreezeManager.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "0bf9b8f4cdb7713fc8195cd6f3192131e5188116530de399730ec2acc8faa51d"
+    },
+    {
+      "name": "FundFactory",
+      "source": "src/factory/FundFactory.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "167b129c73da7930113467f5882fa7afc0b6e6240d45a9065d06fd8cfa2e80ba"
+    },
+    {
+      "name": "FundKitErrors",
+      "source": "src/interfaces/fundkit/FundKitErrors.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "9557de58f64c2f023b6e5f8423dba95eec8b6fbd4cc3ae008e6f8bb941484283"
+    },
+    {
+      "name": "FundKitTypes",
+      "source": "src/interfaces/fundkit/FundKitTypes.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "FundLens",
+      "source": "src/reporting/FundLens.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "2978c1930e842a3ff3cb7f2b797155fdb5f67e96e9b2900af3452d03d148e574"
+    },
+    {
+      "name": "FundManager",
+      "source": "src/fund/FundManager.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "c913e6ce0e9153d70d9062cffca5c772bbf6d2a8a08f0f288175d728be4a45a9"
+    },
+    {
+      "name": "FundRegistry",
+      "source": "src/factory/FundRegistry.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "c79c5b9c7876d791c55991a264318b4149a6b39071ebd164cb733ce4b005dee1"
+    },
+    {
+      "name": "IdentityAttestation",
+      "source": "src/compliance/IdentityAttestation.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "21373efd696227cc983bc7edd14068b150aa2d7af27cc80fad1b8b3c27d891ea"
+    },
+    {
+      "name": "JurisdictionProfiles",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "f04478c11da601095b9dc6508a21747eecfc645d06282ecc51a0036e87d2d9a4"
+    },
+    {
+      "name": "Math512",
+      "source": "src/libraries/Math512.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "426fceda9dcca975e6f46d22d8a7bbb194bcb6a62ec347d2a9dee25ba9c423c9"
+    },
+    {
+      "name": "MultisigGuardian",
+      "source": "src/governance/MultisigGuardian.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "e62760559a39eac3daf12b7c215d04443daf2abeaec9f2dd10293adb04ae2bc1"
+    },
+    {
+      "name": "NavOracle",
+      "source": "src/oracle/NavOracle.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "c904e4f37c34c59510f60ab5be3f8526e55759d2cad30e2f5ee6b51fbc6aceb8"
+    },
+    {
+      "name": "ProofRegistry",
+      "source": "src/registry/ProofRegistry.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "eb1bae59648a78e687394a2089c126305ee9cba63037d9b9a7a4fc40668c3ec3"
+    },
+    {
+      "name": "RoleManager",
+      "source": "src/access/RoleManager.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "f7d105255048b9af8612bbf756ed40559956dbc966ba7ed18fbc2dfb901b6ae4"
+    },
+    {
+      "name": "SettlementQueue",
+      "source": "src/settlement/SettlementQueue.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "683c885893a4bb3c473ee273b079086f9e9b428f831772b1e1653067d3c7120c"
+    },
+    {
+      "name": "SnapshotModule",
+      "source": "src/yield/SnapshotModule.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "f0212b2cdc5ae1c86e1459eb40e4902720cde74a77dcc3231feb76e10e2527ac"
+    },
+    {
+      "name": "TimelockController",
+      "source": "src/governance/TimelockController.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "dd7691cf53d102e5a6bacefc5ab18638cada697a261c59e1e064d3e3d5263879"
+    },
+    {
+      "name": "YieldAccumulator",
+      "source": "src/yield/YieldAccumulator.sol",
+      "compiler": "0.8.39+commit.ce47f2c8",
+      "abiSha256": "56ce5cd51f9ccdbefb5c9222f86ee273f191f8b9eca2713e1e4b25239f0879bd"
+    }
+  ]
+}

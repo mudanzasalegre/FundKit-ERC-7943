@@ -43,7 +43,7 @@ contract GlamsterdamSafetyTest is Test {
         token = new CompliantFundShare(p);
     }
 
-    function testFailedManagerProbeCannotAuthorizeReplacement() public {
+    function test_RevertWhenManagerProbeFailsCannotAuthorizeReplacement() public {
         address old = address(new FailedManagerProbe());
         CompliantFundShare token = _token(old);
         vm.expectRevert(FundKitErrors.FundKit_InvalidMode.selector);
@@ -78,8 +78,7 @@ contract GlamsterdamSafetyTest is Test {
         MockERC20 reward = new MockERC20("Reward", "RWD");
         YieldAccumulator yield = new YieldAccumulator(address(token), address(this), address(reward));
         for (uint256 g = 30_000; g <= 250_000; g += 10_000) {
-            (bool ok,) =
-                address(token).call{gas: g}(abi.encodeCall(token.setYieldModule, (address(yield))));
+            (bool ok,) = address(token).call{gas: g}(abi.encodeCall(token.setYieldModule, (address(yield))));
             assertFalse(ok);
             assertEq(token.yieldModule(), address(0));
         }

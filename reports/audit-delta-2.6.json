@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "baseline_commit": "3feaf0960d810e53b39c761c63cbc62323f05f9b",
+  "baseline_run": 46161905715,
+  "source_count": 44,
+  "changed_source_count": 7,
+  "finding_count": 158,
+  "exact_id_matches": 139,
+  "rekeyed_semantic_matches": 19,
+  "unmatched_findings": 0,
+  "severity": {
+    "Low": 73,
+    "Informational": 48,
+    "High": 21,
+    "Medium": 15,
+    "Optimization": 1
+  },
+  "classification": {
+    "documented_limitation": 22,
+    "intentional_behavior": 85,
+    "false_positive": 51
+  },
+  "rekeyed": [
+    {
+      "old": "72b0248270d5bf5df3ff105fec174d8c1ebcbe42759c96c0bcacc151c4fe54d9",
+      "new": "0f0461959e1d1217dd2193581a4788bd02b5520f92abcaca7dcfee76c136f6bb",
+      "check": "assembly",
+      "impact": "Informational",
+      "semantic_sha256": "62fe3d3dd0a396dc653cdf22f39f2992b17aac9dcf87be90130074fb97c82267"
+    },
+    {
+      "old": "ae22948339a5367446be808d06d4c8b580fcc75ae3350b4aa84c6fe7b667cb08",
+      "new": "1d31768930c82d756c5f9766059c14d589626ace9d5576b7d36a7f36c75f17dc",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "semantic_sha256": "fe4ac010983cc6d5d13913876dd3dff567e6def5c42504a4feaf924263aed067"
+    },
+    {
+      "old": "58bd6fc40b21e9b572bcee45daa947853bbe7409bd1470b3adbda322656ad4ae",
+      "new": "207c75fdc70575accfcd0322d7d5d0c34683b79576ff63e1ab703e02e7856883",
+      "check": "timestamp",
+      "impact": "Low",
+      "semantic_sha256": "cf334156ab51ad7ca063f8c2ca0ba3af2b75fbd0e2f44d415c47b3d7f8e06275"
+    },
+    {
+      "old": "7a64075ef4a099333879af98c5e2ee2309a76d20056a3ad1dbf555d843727c61",
+      "new": "282943a61f86960f8d5d9d369248e0e4a5a876f24d9a78e6ea349ef5242cbe84",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "98dfdeaf90c51f412691ab1e120607e88fdc41df1c246c1c09df88d1af051c40"
+    },
+    {
+      "old": "ae590667be80f6137cdd2357123d95bc7addc84adf8e41deffaaa715910042d4",
+      "new": "31ab1085eeafbb5d89e4e82b53745181089072470b5e0eb875a18da6060c3ab5",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "b10cd53fbe4548b77f98ff91fd0d58ce31fd87cdd3f8e36738eb1edfb14c138d"
+    },
+    {
+      "old": "f9b68af5b4264dcdda864aa296478d8e7911ceeaf2a93c134f1a3d3aa8103164",
+      "new": "4174875a20633ed8f3fe9f5df715af2b943bfc07155ac4c0fba78d22348ec222",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "3ad3ddcd7746ee7ee02573c237bcc525e2e4ba987c323c2714566e019e6055d6"
+    },
+    {
+      "old": "f52f893688ba52a94b2e6f4349093dece696c332fc67df338c9e617fc1ec05a6",
+      "new": "47c53e44c203e39bce09facc85c1511513969f88981a5d89951157fdce0462c7",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "77d7c050afc2e52831d262a3ee7e3cf7717a55ca2f36da58f81f08ca7254281d"
+    },
+    {
+      "old": "8664a3a32feff68067caf815316b7e05c691ea13422bc74a93b5d91ce9ab8ed3",
+      "new": "50b8fed50eb8d955640d2d329a982c703ac2cb04166ad917a843378c12230a02",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "fe63279f309d3f80ffe0e769fa9e49bf744c2000711174476ecd3892c9e54e10"
+    },
+    {
+      "old": "e82ea273e179a3f6b6389b5e1bff36f32e89704e98866f0eb3aa06a4d249c2c5",
+      "new": "521bec3b568e30a09c04b4ed2e42dd1703fde17fceb4c5d4aed9dfc01bd2ea4b",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "semantic_sha256": "5ebecb99a1dbe8b8479d0fe61061e93ef33a4c61d1f7ce326f4825dc8f7e3473"
+    },
+    {
+      "old": "4528ee3ac995ce71ba766054caa7cbe37550c250da28283f4c0ca4aed314bfab",
+      "new": "53a392666933282c7ff18753cbebff4ea098f9ddad67561c53092a2ffcc96e13",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "semantic_sha256": "ca29395e29dc068da0630f7bc810bfa757ec3adfbd9f687ef53e81a9d0ec3e66"
+    },
+    {
+      "old": "b95bd24e1f41266c43ba62192697bba3bb7d210116508288c435f1a1b6479662",
+      "new": "8f28d93f3ba737788440a0792dff50a4911858fd426e9ee09dd3e928771759a1",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "d5037bc982ad53f0df08a5a6dca30950bfd34a086d27a5a5a8f229949dd8cc6d"
+    },
+    {
+      "old": "1f4cd211a1618d2b458ea92ae9903cca034d3916ea842aaffc814482e4ce2c0e",
+      "new": "950fde37a69c8f97b7803945d56d630e08d7abb77a539432c8007b7afb0cb8d7",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "c1caf202fb2369353d7f92039554ead7fb99acf8073ee15f6b80bcb55ff744a1"
+    },
+    {
+      "old": "e369244a7adb01f845a25008299ac104a8f3b0d8e7770ce0ee0c9506d27e1971",
+      "new": "a5d0ba909d1b644f1e35e5679d5e81a6bce691e0f22a3cb64ea143f040ebc0a9",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "semantic_sha256": "fe04013fec98a1d60229d4d0cab3171ed2e8993b136d55c48a1bade81503c45b"
+    },
+    {
+      "old": "e5c9bd11b3c292aee9b21cfd766174e578fb07e532648376eff5fb1e49c5f7f2",
+      "new": "a7e6d153c71a891c3aa618f4f7776540b45864bf2fd7353e46636599a34f45f3",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "semantic_sha256": "f035f59664aa5c3945695c93ac67dc93c6e9bc5f1872a739572c72aeb619a79e"
+    },
+    {
+      "old": "bfce89ede5aacc987099b303ad6f4020f72f67319c6170a575f7bfb39cd4db31",
+      "new": "b6917ad66c5d078f6122500461bede7b0940caa548288ee230a177aec81a4882",
+      "check": "timestamp",
+      "impact": "Low",
+      "semantic_sha256": "aedb45787d5f93976b545e2c3f1d8e744b855b4b0508675edbabde68e71b2d68"
+    },
+    {
+      "old": "fa95fab30473aa03b9a4c14aeb30f2713dc25ec2d714b2a5a5975f76c8d8833a",
+      "new": "cfee63a001c6ebf7c935aae5423d70e16b511b948c00731b9bce5942fa779f17",
+      "check": "timestamp",
+      "impact": "Low",
+      "semantic_sha256": "e30d3baa9849ce307d11cdb7299f239591696aea69d182c17b9d2762c5dd04ca"
+    },
+    {
+      "old": "f4a1fdd5328b6e3ab9bff3245fd2cd488a91af5ffddd05d7c6e99f0d81879c66",
+      "new": "d0b55d3ba8e4c69191afde3bb4ef4c35c2be90132f1aea8477406261e00cc408",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "semantic_sha256": "5290e44598e685c7fcf99125c2a30a96ad96f004a35e6bea847de15cddb24510"
+    },
+    {
+      "old": "927faf938d63c8d852f381270061ffcceab46fbd38205c66a76055b052c58b79",
+      "new": "e1b4dd04c0750d8e6ba6b97763201b31f6d6a607a94997d2708c9fbc26f3d8ca",
+      "check": "assembly",
+      "impact": "Informational",
+      "semantic_sha256": "18fb8c3382e16d94777ae2ce440a90b8a3462c948a9b9c229487f6f4dfc594cc"
+    },
+    {
+      "old": "53ed6e31b9a580a49b39162822beadfc243efa795798b9e47f44b7fbf807659f",
+      "new": "e656b9904e82ec5d61e3ca3246b35589faa9f8705bc1fcc6208ddf1319ac742a",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "semantic_sha256": "c33930a5ce5c0ce69e299726f5dff905f43946c73e0320d3071a07dc9eb13246"
+    }
+  ],
+  "review_sha256": "e5137203583eaeb2198659073ea50bbe160d078e1b5b3f89c1c0a0371fadda69"
+}

@@ -2,6 +2,9 @@ import { setTimeout as sleep } from 'node:timers/promises';
 export function receiptPolicyFromEnvironment(env = process.env) {
   return { confirmations: Number(env.FUNDKIT_CONFIRMATIONS ?? 1), finality: env.FUNDKIT_RECEIPT_FINALITY ?? 'confirmations', timeoutMs: Number(env.FUNDKIT_RECEIPT_TIMEOUT_MS ?? 600000) };
 }
+/** Receipt success, canonical execution block and optionally consensus safe/finalized tags.
+ * Never infer per-transaction fees from block gasUsed or receipt position. No automatic resubmission.
+ */
 export async function waitVerifiedReceipt(provider, tx, { confirmations = 1, finality = 'confirmations', timeoutMs = 600000, pollMs = 3000 } = {}) {
   if (!Number.isInteger(confirmations) || confirmations < 1 || confirmations > 100 || !['confirmations','safe','finalized'].includes(finality) || !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 3600000 || !Number.isInteger(pollMs) || pollMs < 1) throw new RangeError('Invalid receipt policy');
   const expectedChain = BigInt(await provider.send('eth_chainId', []));

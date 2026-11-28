@@ -1,0 +1,241 @@
+{
+  "mode": "viaIR minimum optimization; src only; source maps may be imperfect",
+  "totals": {
+    "LF": 3396,
+    "LH": 2974,
+    "FNF": 570,
+    "FNH": 503,
+    "BRF": 857,
+    "BRH": 428,
+    "lines_percent": 87.57,
+    "functions_percent": 88.25,
+    "branches_percent": 49.94
+  },
+  "files": [
+    {
+      "path": "src/access/RoleManager.sol",
+      "LF": 121,
+      "LH": 119,
+      "FNF": 20,
+      "FNH": 19,
+      "BRF": 30,
+      "BRH": 23
+    },
+    {
+      "path": "src/compliance/ComplianceModule.sol",
+      "LF": 273,
+      "LH": 221,
+      "FNF": 47,
+      "FNH": 41,
+      "BRF": 96,
+      "BRH": 34
+    },
+    {
+      "path": "src/compliance/IdentityAttestation.sol",
+      "LF": 122,
+      "LH": 99,
+      "FNF": 23,
+      "FNH": 19,
+      "BRF": 29,
+      "BRH": 10
+    },
+    {
+      "path": "src/control/EmergencyPause.sol",
+      "LF": 83,
+      "LH": 82,
+      "FNF": 22,
+      "FNH": 22,
+      "BRF": 22,
+      "BRH": 18
+    },
+    {
+      "path": "src/control/ForcedTransferController.sol",
+      "LF": 63,
+      "LH": 36,
+      "FNF": 15,
+      "FNH": 9,
+      "BRF": 12,
+      "BRH": 2
+    },
+    {
+      "path": "src/control/FreezeManager.sol",
+      "LF": 75,
+      "LH": 44,
+      "FNF": 18,
+      "FNH": 12,
+      "BRF": 16,
+      "BRH": 0
+    },
+    {
+      "path": "src/core/CompliantFundShare.sol",
+      "LF": 437,
+      "LH": 375,
+      "FNF": 61,
+      "FNH": 53,
+      "BRF": 148,
+      "BRH": 76
+    },
+    {
+      "path": "src/corporate/CorporateActions.sol",
+      "LF": 75,
+      "LH": 75,
+      "FNF": 9,
+      "FNH": 9,
+      "BRF": 15,
+      "BRH": 12
+    },
+    {
+      "path": "src/custody/CustodyVault.sol",
+      "LF": 58,
+      "LH": 58,
+      "FNF": 8,
+      "FNH": 8,
+      "BRF": 11,
+      "BRH": 11
+    },
+    {
+      "path": "src/factory/FundFactory.sol",
+      "LF": 113,
+      "LH": 112,
+      "FNF": 7,
+      "FNH": 7,
+      "BRF": 6,
+      "BRH": 3
+    },
+    {
+      "path": "src/factory/FundRegistry.sol",
+      "LF": 52,
+      "LH": 41,
+      "FNF": 8,
+      "FNH": 6,
+      "BRF": 18,
+      "BRH": 7
+    },
+    {
+      "path": "src/fees/FeeManager.sol",
+      "LF": 74,
+      "LH": 72,
+      "FNF": 9,
+      "FNH": 9,
+      "BRF": 20,
+      "BRH": 17
+    },
+    {
+      "path": "src/fund/FundManager.sol",
+      "LF": 406,
+      "LH": 364,
+      "FNF": 67,
+      "FNH": 63,
+      "BRF": 96,
+      "BRH": 47
+    },
+    {
+      "path": "src/governance/MultisigGuardian.sol",
+      "LF": 198,
+      "LH": 184,
+      "FNF": 34,
+      "FNH": 31,
+      "BRF": 43,
+      "BRH": 28
+    },
+    {
+      "path": "src/governance/TimelockController.sol",
+      "LF": 139,
+      "LH": 132,
+      "FNF": 34,
+      "FNH": 31,
+      "BRF": 26,
+      "BRH": 17
+    },
+    {
+      "path": "src/libraries/Math512.sol",
+      "LF": 26,
+      "LH": 18,
+      "FNF": 1,
+      "FNH": 1,
+      "BRF": 3,
+      "BRH": 3
+    },
+    {
+      "path": "src/oracle/CustodyOracle.sol",
+      "LF": 141,
+      "LH": 121,
+      "FNF": 28,
+      "FNH": 25,
+      "BRF": 32,
+      "BRH": 15
+    },
+    {
+      "path": "src/oracle/NavOracle.sol",
+      "LF": 125,
+      "LH": 114,
+      "FNF": 25,
+      "FNH": 24,
+      "BRF": 33,
+      "BRH": 16
+    },
+    {
+      "path": "src/policy/JurisdictionProfiles.sol",
+      "LF": 49,
+      "LH": 49,
+      "FNF": 6,
+      "FNH": 6,
+      "BRF": 8,
+      "BRH": 7
+    },
+    {
+      "path": "src/registry/DocumentRegistry.sol",
+      "LF": 67,
+      "LH": 67,
+      "FNF": 16,
+      "FNH": 16,
+      "BRF": 14,
+      "BRH": 8
+    },
+    {
+      "path": "src/registry/ProofRegistry.sol",
+      "LF": 69,
+      "LH": 65,
+      "FNF": 16,
+      "FNH": 15,
+      "BRF": 15,
+      "BRH": 8
+    },
+    {
+      "path": "src/reporting/FundLens.sol",
+      "LF": 29,
+      "LH": 22,
+      "FNF": 2,
+      "FNH": 1,
+      "BRF": 9,
+      "BRH": 7
+    },
+    {
+      "path": "src/settlement/SettlementQueue.sol",
+      "LF": 134,
+      "LH": 125,
+      "FNF": 21,
+      "FNH": 20,
+      "BRF": 30,
+      "BRH": 11
+    },
+    {
+      "path": "src/yield/SnapshotModule.sol",
+      "LF": 254,
+      "LH": 201,
+      "FNF": 39,
+      "FNH": 28,
+      "BRF": 73,
+      "BRH": 22
+    },
+    {
+      "path": "src/yield/YieldAccumulator.sol",
+      "LF": 213,
+      "LH": 178,
+      "FNF": 34,
+      "FNH": 28,
+      "BRF": 52,
+      "BRH": 26
+    }
+  ]
+}

@@ -1,0 +1,1331 @@
+{
+  "release": "3.0.0-rc.3",
+  "status": "candidate-not-production-approved",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 1189,
+      "sha256": "8e4569da6c916aef2c6d1e2cfdfd41a8286f61e730012af55391c9945255ff4b"
+    },
+    {
+      "path": ".github/workflows/candidate-packet.yml",
+      "bytes": 903,
+      "sha256": "e60dd34a661e84c9668d26b23670447bf9bac2438cd9e3984d6bbc824f4ce26e"
+    },
+    {
+      "path": ".github/workflows/release-candidate.yml",
+      "bytes": 5091,
+      "sha256": "adafa465490aefcf5ce237df06c8cedc614132a9d44e7921c19d60576a98cbf7"
+    },
+    {
+      "path": ".github/workflows/resilience.yml",
+      "bytes": 3394,
+      "sha256": "b9c6006946e535ac7532585bcedc5a003d266ac6780e3fa1f95bc1dbb292b159"
+    },
+    {
+      "path": ".github/workflows/sepolia-readonly.yml",
+      "bytes": 2071,
+      "sha256": "6d51285a0ce2b63fe1ba3d7879fc64eb6507dc8c38fe69cf914cd10ac5c0fc83"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 4452,
+      "sha256": "0ef2c4873802afb8a472bc970410c3d8d326c38faff090d5e72c0dfec7ca1b14"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 788,
+      "sha256": "22b06c19213e26bef2dc63210d3eafe575ccce69ce8e760b70fa75224cbf29ff"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 8937,
+      "sha256": "cd18e1b92be06d87507d34fc193245141e2df7e0747db88cb8c69a66f8db2ec3"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1077,
+      "sha256": "430339ac5a319c07e1bb1508d5439d153b7d1ee4d71e900d9ace3c54fb2ab0a1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 34108,
+      "sha256": "cebb3f4bca9d7f314bfd1ceb8034ce7619ebbda6fbae2c28c885cb1321bf6fbb"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1247,
+      "sha256": "95706652becffd781b8b1d3194cfe6fec6c524bf9582ec729a60d3ed87afa81c"
+    },
+    {
+      "path": "api/README.md",
+      "bytes": 4112,
+      "sha256": "f2fadb1b9ae3e6c201aa68802b54a1e9e7ea9899606a1da38f290dbadfe7daf7"
+    },
+    {
+      "path": "api/openapi.yaml",
+      "bytes": 9315,
+      "sha256": "a942072be0c25c6cfde76d10d348f845cdeae6cb3a6b5e8273a7116e5d798a93"
+    },
+    {
+      "path": "api/server.js",
+      "bytes": 11284,
+      "sha256": "27f4f3d5e455da8e72e6fd25f29fdaa7303ec15d15c8291b4af76536cedcfbd5"
+    },
+    {
+      "path": "api/test/api.test.js",
+      "bytes": 9027,
+      "sha256": "fd0c13904fa506d93f6eb2ed59a4bd683a796feab40428998fcdebd7ad84f630"
+    },
+    {
+      "path": "ci/audit_packet.py",
+      "bytes": 16384,
+      "sha256": "7f091993bcd1cdb84e7c7adf126991774b31374ef38e49ded981ec356211c45f"
+    },
+    {
+      "path": "ci/build_fingerprint.py",
+      "bytes": 2429,
+      "sha256": "b93ba253821eedcfa2a5679da8dd8e8aa5dcff231c2803479b2f9e5e53169377"
+    },
+    {
+      "path": "ci/candidate_gate.py",
+      "bytes": 7529,
+      "sha256": "5d58334d4d698859ba8040d1d596e1863b35ab024e11fb7623ba9febd240ec0d"
+    },
+    {
+      "path": "ci/check_broad_fee.py",
+      "bytes": 1683,
+      "sha256": "9209b6edc2b2d2ac9574aaa017975843b626715c329a9b4639ccf46dd196644d"
+    },
+    {
+      "path": "ci/check_release.py",
+      "bytes": 1270,
+      "sha256": "8d96cfc0cf688981653ed857343f8fc025b823962f3d46d3a593a0791c3921b3"
+    },
+    {
+      "path": "ci/check_slither.py",
+      "bytes": 4857,
+      "sha256": "14eb7912788881e0acce0b92c0c6ab1723fb3d04e07ca1e2555cb9b334d8baae"
+    },
+    {
+      "path": "ci/check_symbolic.py",
+      "bytes": 4190,
+      "sha256": "214b72fec70ee734e8005a021a54d10cd001a904fe7b5debc93cbe7ede91f5a1"
+    },
+    {
+      "path": "ci/collect_candidate.py",
+      "bytes": 8732,
+      "sha256": "6dac568cac464b74715af81fc440715d12111007126dc3a06ebd6d7af32beff7"
+    },
+    {
+      "path": "ci/constraints-audit.txt",
+      "bytes": 946,
+      "sha256": "6f75f08822c236c36b5ea05c412e48d191db35ac155c0704965c3e8950e0592d"
+    },
+    {
+      "path": "ci/release_bundle.py",
+      "bytes": 11401,
+      "sha256": "b74935352e29acc9c95812b9250c787a3f50807f813d77c1101bffa07ade17ba"
+    },
+    {
+      "path": "ci/requirements-audit.txt",
+      "bytes": 25,
+      "sha256": "944d8fe30a8bf056029509caf9ed0bd4b3069dcaff654fe7579f7f526f8ecace"
+    },
+    {
+      "path": "ci/review_delta.py",
+      "bytes": 2476,
+      "sha256": "634f0ff9885bfb757671873dbd38c30d0581da94a5d24e4687df3f630b675d31"
+    },
+    {
+      "path": "ci/run_static_analysis.py",
+      "bytes": 2597,
+      "sha256": "5c2cc9a750e7487200e2afa8887b1de878ca7003a8dc026cd9a27b82601a0fef"
+    },
+    {
+      "path": "ci/summarize_verification.py",
+      "bytes": 5641,
+      "sha256": "044477ef86fced30e5c6610b1aeee662c6e6aead1f71f38d0f572e7a14ad73dc"
+    },
+    {
+      "path": "ci/test_audit_packet.py",
+      "bytes": 19581,
+      "sha256": "5556a160faa30fecaa837618bc6ea8ae97fbbb6255f327fa741290238190d1dc"
+    },
+    {
+      "path": "ci/test_candidate.py",
+      "bytes": 5209,
+      "sha256": "64ca3738dfa4e8877f0af8350a5aa92aa708ec5796f4ec543ecdcd7bcc226873"
+    },
+    {
+      "path": "ci/test_collect_candidate.py",
+      "bytes": 7381,
+      "sha256": "0ee2494f8fd296d4db30d742f4721964a87f14de689c8ce60e0e2be544193f62"
+    },
+    {
+      "path": "ci/test_release.py",
+      "bytes": 4484,
+      "sha256": "b90f33374defc26274cbd7c4243fe702499e41a11e955b043aa87e19ec38a925"
+    },
+    {
+      "path": "ci/test_symbolic.py",
+      "bytes": 2816,
+      "sha256": "9a4ea34601753097ed7e67201893c1bf559dc30f8a54a75605c32bf00f6f6445"
+    },
+    {
+      "path": "config/activation.example.json",
+      "bytes": 511,
+      "sha256": "8d4bde3b3122d44be97d356b78920d8df66886f9bc933ce5cf8a677be36db970"
+    },
+    {
+      "path": "config/addons.example.json",
+      "bytes": 514,
+      "sha256": "45c34a8dca0c542cb612edf116211e97943fb2ce2d281823aa369f6935ca6f4f"
+    },
+    {
+      "path": "config/deployment.example.json",
+      "bytes": 996,
+      "sha256": "1ee7b856d96473ba56aacf43addea97db3f4a9f168ea7916286fc035a0f5f9e5"
+    },
+    {
+      "path": "config/deployment.sepolia.example.json",
+      "bytes": 1001,
+      "sha256": "6c07e35b9a33277806740d0494220ffd8f8c0ebd5bfd77c205a78c05bcfe162f"
+    },
+    {
+      "path": "config/validation-asset.example.json",
+      "bytes": 66,
+      "sha256": "b313a4f828d98693c45efa7bd3185d7ce0bc7e4d06c92180cd2910a60af267d0"
+    },
+    {
+      "path": "config/validation-journal.example.json",
+      "bytes": 939,
+      "sha256": "e05c0f507595dbf8c15ddc868ebdd59ac95c26dcdcb91554ae8dda96424ccb90"
+    },
+    {
+      "path": "config/validation-step.example.json",
+      "bytes": 332,
+      "sha256": "845408db526949688931052ac579302207fc430dca657e1adca2377bc31dd21e"
+    },
+    {
+      "path": "config/validation-verify.example.json",
+      "bytes": 83,
+      "sha256": "dc2cf17d37fc0803b78b65f6ef0380bc3d666a9f01730e17a93ee37da0a8f6f0"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 4189,
+      "sha256": "a48d1533d269b5899f29db9f461c25fab9892fd60edb275b97726c75852bb378"
+    },
+    {
+      "path": "docs/AUDIT_READINESS.md",
+      "bytes": 5383,
+      "sha256": "da1158c538ac684c7ff3a302aeb30a4695a4ea497902139f0fce3f7963313b96"
+    },
+    {
+      "path": "docs/AUDIT_RELEASE_ENGINEERING.md",
+      "bytes": 7742,
+      "sha256": "92b7886834eff72ea1099cbf9afa9e6d76dc48e9de7e5a956f580b7c6301db4a"
+    },
+    {
+      "path": "docs/CORE_SECURITY_REVIEW.md",
+      "bytes": 14974,
+      "sha256": "01c8efd2941af5811a91e136158caaf1571674bb37ee96258eb581ba4d203efc"
+    },
+    {
+      "path": "docs/EVIDENCE_CLOSURE.md",
+      "bytes": 8728,
+      "sha256": "a229c0be087255f22d4d21df42eca98b6c31a632321901a19f530c0ed3a0f518"
+    },
+    {
+      "path": "docs/FORMAL_VERIFICATION.md",
+      "bytes": 7092,
+      "sha256": "12e3fe2894ca71f2a670732ce06b7610aa39e6245ee530845d1c22ff9d090c02"
+    },
+    {
+      "path": "docs/FUND_ACCOUNTING_REVIEW.md",
+      "bytes": 13194,
+      "sha256": "cf2c08e3a8b8af73f4088cdc381eac8902700d118059ad5d3d3c30c9d0af23c6"
+    },
+    {
+      "path": "docs/GAS.md",
+      "bytes": 4530,
+      "sha256": "81b3db32104f1bad9cf7d1968a803474a924445f81bb0fc3bde74ab744fb7734"
+    },
+    {
+      "path": "docs/INSTITUTIONAL_TESTNET.md",
+      "bytes": 7000,
+      "sha256": "a95d243456c0b4b6a12e58cd6557874939f9fbe12a084ed9d95d7711888ff22a"
+    },
+    {
+      "path": "docs/INSTITUTIONAL_VALIDATION.md",
+      "bytes": 11608,
+      "sha256": "7efb1206c67b52b98e33b9b25770e9c37d6a7cbd9f0085a5d044cbd3b519bae9"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "bytes": 3180,
+      "sha256": "88c43f0b42a65fb3219c7f8dbc452e271c71e5c8b4b3dc5c5cb6ca5b659d865a"
+    },
+    {
+      "path": "docs/OPERATIONAL_RESILIENCE.md",
+      "bytes": 8460,
+      "sha256": "54e3bc0ac2ce5badd901a34ff688ab56c4432d79075312903c9e9da3fab55f00"
+    },
+    {
+      "path": "docs/PUBLIC_AUDIT_CANDIDATE.md",
+      "bytes": 5676,
+      "sha256": "609359bed8190cc3c5a8af373115022d5bb986b74c4247fd428890cdb6443ea5"
+    },
+    {
+      "path": "docs/RELEASE_STATUS.md",
+      "bytes": 8220,
+      "sha256": "ac9da345dc7aaa95a08c9c7dc240d1b8559e82a40e04e14779c1d2cc2ed0e840"
+    },
+    {
+      "path": "docs/REPOSITORY_HISTORY.md",
+      "bytes": 5412,
+      "sha256": "26ec452a18ff91b75bb2a1bcf71daaa120d76723a897154774295bcb833c1299"
+    },
+    {
+      "path": "docs/SDK_API_DEPLOYMENT.md",
+      "bytes": 10054,
+      "sha256": "8051b8dfab5a983490ae44ed9011a6b88751e36872bb924cd672799b6f9869d7"
+    },
+    {
+      "path": "docs/SDK_API_SECURITY_REVIEW.md",
+      "bytes": 4505,
+      "sha256": "a52da12a7675377fee81160967fbf3478b39d303e1e04a5b83cc58c5f7567093"
+    },
+    {
+      "path": "docs/SECURITY_REVIEW.md",
+      "bytes": 17545,
+      "sha256": "ae5eb411fd59340210668fdc90c37bd54592160b847fef3db9e43101ffdc9e4e"
+    },
+    {
+      "path": "formal/requirements-symbolic.txt",
+      "bytes": 14,
+      "sha256": "6353f75b991e9d0080afdf3a161bb4fc93b01320de4d50ea633eaba3f7329aa4"
+    },
+    {
+      "path": "formal/requirements.txt",
+      "bytes": 20,
+      "sha256": "ade954f8657d115039c0c462a51655096fa9fdaa6c867dfcfe95e97ad5ad274d"
+    },
+    {
+      "path": "formal/vectors.py",
+      "bytes": 1815,
+      "sha256": "4d439540f55d1ebbb050474ce2ed9baa259f1d2187b265fe7f451852f1f02eda"
+    },
+    {
+      "path": "formal/verify.py",
+      "bytes": 13692,
+      "sha256": "fb9a97d4f27c1767b6086b6a8efb4a1da28d084e7382b3446f828301a2b09664"
+    },
+    {
+      "path": "foundry.lock",
+      "bytes": 83,
+      "sha256": "ffe6dbd9331560a2f5be8733ec21950f7907a7048de7543e508431cb7771f4d6"
+    },
+    {
+      "path": "foundry.toml",
+      "bytes": 728,
+      "sha256": "4f2443b3ca9a289bf6ffe160ab00320de5abb3e51cff54bd278c45cf9a620462"
+    },
+    {
+      "path": "lib/forge-std/LICENSE-APACHE",
+      "bytes": 10897,
+      "sha256": "50b6bf8bdb63265ce14953b480b7aaa0271e78f56843b99c184abd3ae5048cd7"
+    },
+    {
+      "path": "lib/forge-std/LICENSE-MIT",
+      "bytes": 1073,
+      "sha256": "6d185dfe089d4de346d391fc5997fbd4739bad1d6556010413c10f420d704ecc"
+    },
+    {
+      "path": "lib/forge-std/README.md",
+      "bytes": 11150,
+      "sha256": "257d2c692f847b166ba32bec7a15d3c426fa8ae7a5244b2d752b96443af83e42"
+    },
+    {
+      "path": "lib/forge-std/foundry.toml",
+      "bytes": 621,
+      "sha256": "ebf0083b7b67db5e9808db2d70fa9a51f903fd14d7751d5ec9a7b8a768af1abe"
+    },
+    {
+      "path": "lib/forge-std/package.json",
+      "bytes": 517,
+      "sha256": "0c3325b91b094daaec05d4d1af845e2904df451388f4275307c9e65ce98d7c98"
+    },
+    {
+      "path": "lib/forge-std/src/Base.sol",
+      "bytes": 2248,
+      "sha256": "76b05dda37981797d3d403f29fc6cad79b46e2fc11da47d649ff13acb69158b2"
+    },
+    {
+      "path": "lib/forge-std/src/Config.sol",
+      "bytes": 2659,
+      "sha256": "850649e2ede6e0e1384ba00eba1335a7af7e97643c731a4587335c0f51f67041"
+    },
+    {
+      "path": "lib/forge-std/src/LibVariable.sol",
+      "bytes": 17987,
+      "sha256": "0b789ace36e54d1746d08b9b161f5ab4c2fa55c8d30808421349ae33f703c797"
+    },
+    {
+      "path": "lib/forge-std/src/Script.sol",
+      "bytes": 1110,
+      "sha256": "172a6201241215bdc1f552197f9950e4d2ab7f56dd1e1b992dc51dc71d4e17a1"
+    },
+    {
+      "path": "lib/forge-std/src/StdAssertions.sol",
+      "bytes": 58829,
+      "sha256": "203de35565c3d68b6599f84e88068f79c23b53a80d18c46056e85d4c5f48613c"
+    },
+    {
+      "path": "lib/forge-std/src/StdChains.sol",
+      "bytes": 16053,
+      "sha256": "981b7ce12f4bc3193c7914c68f51be74d1d03c33732db894f5d36ad8025ab4f5"
+    },
+    {
+      "path": "lib/forge-std/src/StdCheats.sol",
+      "bytes": 39150,
+      "sha256": "988843996b3e8ebab594c659fba9502bab437220f84e7ded9a9e3f6e730d358e"
+    },
+    {
+      "path": "lib/forge-std/src/StdConfig.sol",
+      "bytes": 30800,
+      "sha256": "9a35d96aac1abda2c5356a031ac5ea71cbece6bd8bc3dcf4bed98518cd2d1b61"
+    },
+    {
+      "path": "lib/forge-std/src/StdConstants.sol",
+      "bytes": 1882,
+      "sha256": "17dfd996881264de1e6af6697a3dc7a56ae8ff0717e4cb4f1685bd7fb3a45147"
+    },
+    {
+      "path": "lib/forge-std/src/StdError.sol",
+      "bytes": 1915,
+      "sha256": "c1f7271f11a44628810ef6beb2da0c43add131ff9cfcac4d7acd633c269ccf7d"
+    },
+    {
+      "path": "lib/forge-std/src/StdInvariant.sol",
+      "bytes": 7264,
+      "sha256": "7d3a62087c7d06766e99f8e4f4e50997b0ff8730fb304986f2c4cd895a67fbbd"
+    },
+    {
+      "path": "lib/forge-std/src/StdJson.sol",
+      "bytes": 14798,
+      "sha256": "433c8ca2b3ae87e2f8a5b5902dc55446528ffd6b8e1af8a333f2eff4403e5620"
+    },
+    {
+      "path": "lib/forge-std/src/StdMath.sol",
+      "bytes": 2938,
+      "sha256": "7224cea66fc06c7a9d303084cccb14eaedffe4b21b3f9695d06dc590d2894d7d"
+    },
+    {
+      "path": "lib/forge-std/src/StdSecp256k1.sol",
+      "bytes": 6154,
+      "sha256": "3bab3dab8484edfec81f69d001f55817231b5c276aec067ac0ddc7ba57500bd1"
+    },
+    {
+      "path": "lib/forge-std/src/StdStorage.sol",
+      "bytes": 26342,
+      "sha256": "cd3e30147de813618446c9eed8c07b8c14ee6989c3b5ad608f72af3b17adedf9"
+    },
+    {
+      "path": "lib/forge-std/src/StdStyle.sol",
+      "bytes": 17505,
+      "sha256": "903ea6f4e4aa31e416b5043abecc09ced41dc78c9ce9dabb5c745337ee13139d"
+    },
+    {
+      "path": "lib/forge-std/src/StdToml.sol",
+      "bytes": 14097,
+      "sha256": "682e9c74bd02de5df7be595d27fa44eeaf0a5d96ad5c2db507065386d35eb433"
+    },
+    {
+      "path": "lib/forge-std/src/StdUtils.sol",
+      "bytes": 11980,
+      "sha256": "52d713d886305184e7ed3b3a2e5941ea1440f071d9c9a4d6fea618135e1d3f67"
+    },
+    {
+      "path": "lib/forge-std/src/Test.sol",
+      "bytes": 1313,
+      "sha256": "6ac6a04a9723f3b51a86fcd0c4cf02e8011f112df052a8eea8e986d85b0bb3d7"
+    },
+    {
+      "path": "lib/forge-std/src/Vm.sol",
+      "bytes": 162622,
+      "sha256": "cd0cd6ce532f99e9d6e21a97a3f188804537ceb91540226b5e7e922b2e3b4923"
+    },
+    {
+      "path": "lib/forge-std/src/console.sol",
+      "bytes": 71039,
+      "sha256": "894dc6e40fe62d887df6243112d8c775df2db60babc3024ee04a5564b90af64d"
+    },
+    {
+      "path": "lib/forge-std/src/console2.sol",
+      "bytes": 131,
+      "sha256": "62d8ccbd118fec4f99c5e847322d6ca0d7fbe6a0a16e5a26b0590869fcd69357"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC1155.sol",
+      "bytes": 7626,
+      "sha256": "d10916158da2bbecc56364cda787da303b57313d478c150b1c79ac05d3b2936c"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC165.sol",
+      "bytes": 559,
+      "sha256": "d9bea769cd3aa52c5dfbfe7b447a63b00ab22baaa4f9d2af789f44553078a27b"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC20.sol",
+      "bytes": 2089,
+      "sha256": "cb4bf7f4c0bc513e2c82f251a84e67d2e950cef12e570f40a0d4880b2e25fc9f"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC4626.sol",
+      "bytes": 11982,
+      "sha256": "5b9da91e1215dc84a606c06f636b34582aec6cdf35ae828dce3852f727d9278e"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC6909.sol",
+      "bytes": 3503,
+      "sha256": "44ef6ba5ab803241ed5992f35606820322e2df5947da488870c78f2181d97840"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC721.sol",
+      "bytes": 9063,
+      "sha256": "2e6e000940bf5278cf64f170ac839682667368a5aee7222b312e255ec8eda275"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC7540.sol",
+      "bytes": 6712,
+      "sha256": "5b9e0d90816f47628b2023351c84e9b8d8667f685c98234742be99dc8eaf2fb6"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IERC7575.sol",
+      "bytes": 12605,
+      "sha256": "15163bc29d96c6b905b53da06e243fbd2ae6b7c8984b8306ff4c9b0716ec055b"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IMulticall3.sol",
+      "bytes": 2141,
+      "sha256": "890a5b361034daa6006b3ba2275e743cd6197c4d81e3df5732cdce731d3c0868"
+    },
+    {
+      "path": "lib/forge-std/src/safeconsole.sol",
+      "bytes": 408927,
+      "sha256": "fd74d8ed377e1470217cd6dce7699dcbc4e79b3893f17ae2a298c0e7e4418181"
+    },
+    {
+      "path": "ops/cli.js",
+      "bytes": 2557,
+      "sha256": "2c9538bbe916fc65000646b39ce269fca8b6c2bddaf7d8d02af6b14997fb660a"
+    },
+    {
+      "path": "ops/ethereum.js",
+      "bytes": 7518,
+      "sha256": "73dbe38873d3e648b7ee0af255ff134aa2c1c22cbc4ae889addfc62506cc3979"
+    },
+    {
+      "path": "ops/ledger.js",
+      "bytes": 13298,
+      "sha256": "e3b0112368e769e5c2d510d4bcddc2511ccd1458cccf1326606ca60d01521c08"
+    },
+    {
+      "path": "ops/reconcile.js",
+      "bytes": 4681,
+      "sha256": "486e123e15d8f06c1e246ab18b0a1108c4a8667a9aedda7806313bb1d0982101"
+    },
+    {
+      "path": "ops/resilience/backup.js",
+      "bytes": 1740,
+      "sha256": "7ddb5d534c9a2b5cb30e9e87e0c97fe3f66153ab4198fb70b3905bfd5113ae82"
+    },
+    {
+      "path": "ops/resilience/cli.js",
+      "bytes": 3567,
+      "sha256": "dba1ade193566fcd071886878ac78b4deb06f679f1919240999f248c5a24f2da"
+    },
+    {
+      "path": "ops/resilience/postgres.js",
+      "bytes": 3708,
+      "sha256": "b2954634ecf71839e393bbb94a5191a3100a496a3e1b2a593026f1e38470ff63"
+    },
+    {
+      "path": "ops/resilience/psql.js",
+      "bytes": 3559,
+      "sha256": "14b1ab5fae3ad421fefa7b0288ff15cc8e788363547027d30da2d0731b7190d4"
+    },
+    {
+      "path": "ops/resilience/quorum.js",
+      "bytes": 4830,
+      "sha256": "d3aa220086583e4e6f2ff9e6b60c2c065dfc993846243373ff69e909ac7dcda1"
+    },
+    {
+      "path": "ops/resilience/runner.js",
+      "bytes": 878,
+      "sha256": "c4b0920b428e202aa5fe986125a8beee7f478baa1babf54a61dd44e1de91adb2"
+    },
+    {
+      "path": "ops/resilience/smoke.js",
+      "bytes": 2506,
+      "sha256": "4df7740f5f48ec7ec54896508ee34d96882d348ca7988b9bf0fdcbee5c897c20"
+    },
+    {
+      "path": "ops/resilience/sql/001_schema.sql",
+      "bytes": 14662,
+      "sha256": "0213b0a95c8780c8ba143c867990c1d5d0844079c7ee0588b053fb8926346c3a"
+    },
+    {
+      "path": "ops/resilience/sql/002_grants.sql",
+      "bytes": 783,
+      "sha256": "4fdf754820850f0efe2874608eb97870aaa715ad8e809048022415e1b238316a"
+    },
+    {
+      "path": "ops/resilience/sql/003_ready_guard.sql",
+      "bytes": 3264,
+      "sha256": "15a480d39b5a214be68113898857aef1f2785f1e761b1fa2ad6ed701a43acae0"
+    },
+    {
+      "path": "ops/resilience/test/fixtures.js",
+      "bytes": 2432,
+      "sha256": "da44dc09485b58384504d8c3383b943557082e45f90b1037e76286bf8d20e019"
+    },
+    {
+      "path": "ops/resilience/test/postgres.integration.js",
+      "bytes": 7077,
+      "sha256": "40655cc8945fbe56696f3a31723ec99c4107141b6e00e5c28a019c3ea9769bcd"
+    },
+    {
+      "path": "ops/resilience/test/resilience.test.js",
+      "bytes": 8536,
+      "sha256": "9f940f25d8163ba87ecc08d218e81af44cafebb5c4834f7a6685389089c1a37f"
+    },
+    {
+      "path": "ops/run.js",
+      "bytes": 1146,
+      "sha256": "7aceb56af36ae6963c5777f2cfd83d7f13577e0186dcdce35e1e3d588ff401cc"
+    },
+    {
+      "path": "ops/sepolia-preflight.js",
+      "bytes": 4273,
+      "sha256": "2cbf6b6274da5a3d18e98ba3edade9730bad4d37dfb6e730e3b3548833478acd"
+    },
+    {
+      "path": "ops/server.js",
+      "bytes": 4127,
+      "sha256": "6dfa773832d21c8405cc92d606ddde97442934397ecafc010175e935e7c061bc"
+    },
+    {
+      "path": "ops/smoke.js",
+      "bytes": 3943,
+      "sha256": "8ae97388c9f0974be075c09684b4b724cdad67f39de91a0b09c657d59b51101d"
+    },
+    {
+      "path": "ops/store.js",
+      "bytes": 1960,
+      "sha256": "654869c3bc6f73a44593576ca5599968744f0d5ce7e004d4b36988a6f3e21707"
+    },
+    {
+      "path": "ops/test/operations.test.js",
+      "bytes": 8719,
+      "sha256": "4a1ba23790d3c4f81bbac4186501cca536f7a0d432158b5df4b73f439583c926"
+    },
+    {
+      "path": "ops/test/preflight.test.js",
+      "bytes": 1804,
+      "sha256": "2b7a6d433f144e2ef3e1314dec5b0e18cbc4f8434fdefeb385350c1d2824e819"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 16450,
+      "sha256": "5393b0b4e39642569a82136d65b7bd6d2751b4b308089726500beb6f9de06f68"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3247,
+      "sha256": "ab598aec955591c04457a05778116e678ffb440f8a6fe39869465cbbf7251d3c"
+    },
+    {
+      "path": "reports/README.md",
+      "bytes": 2831,
+      "sha256": "28729e49fb92196a2e44158ec13986489fefb2956ba72d4c260c9c7c755ccad0"
+    },
+    {
+      "path": "reports/audit-delta-2.6.json",
+      "bytes": 6822,
+      "sha256": "1cd4433298fcf961c6c5e649f101bbafc274afd3c641b68f7e69d28962ab9caf"
+    },
+    {
+      "path": "reports/ci-action-pins.json",
+      "bytes": 448,
+      "sha256": "5bb8443539352f3c4d73a4f7f58c6fa510aa0b10317105e09b03c02970037057"
+    },
+    {
+      "path": "reports/contract-sizes.json",
+      "bytes": 5779,
+      "sha256": "ebfedcb8c04d5cc6c2a577ca7bf15a4db42a09c3c1f68261c86be67cdc4fce89"
+    },
+    {
+      "path": "reports/coverage-summary.json",
+      "bytes": 4309,
+      "sha256": "305c012c71f1dfa07aebe28daa1790ded7baf7b674d38add2170c1c652f3c05a"
+    },
+    {
+      "path": "reports/dependency-provenance.json",
+      "bytes": 254,
+      "sha256": "0423608462736e144fac9d74fed383a824dd41c9702e240dd20e6ab5ed082f39"
+    },
+    {
+      "path": "reports/foundry-summary.json",
+      "bytes": 8238,
+      "sha256": "a3a2cd62075ad47a028ccc15c6b2fbedf427f525f0b344260968f5ca40a85cf6"
+    },
+    {
+      "path": "reports/gas-optimization.json",
+      "bytes": 2340,
+      "sha256": "04030e959499aaba10951edd494233fe25c43e64338a5d023b8061c225124eab"
+    },
+    {
+      "path": "reports/glamsterdam/rc3-policy-tests.txt",
+      "bytes": 6874,
+      "sha256": "84707357cb86a29ee2e9935c537c4f1521283a0f5b5a83ccfaf971049b56b666"
+    },
+    {
+      "path": "reports/slither-triage.json",
+      "bytes": 216114,
+      "sha256": "e5137203583eaeb2198659073ea50bbe160d078e1b5b3f89c1c0a0371fadda69"
+    },
+    {
+      "path": "reports/static-source-provenance.json",
+      "bytes": 5084,
+      "sha256": "a95564a0ee82b2a673333b78cd64b3c1788a7f4a0fc2bdb0631acfccb3003628"
+    },
+    {
+      "path": "reports/toolchain-provenance.json",
+      "bytes": 814,
+      "sha256": "843c1ecfe2e975c1a688798c64247729d79a8d53fd554c7720369b3debacadf9"
+    },
+    {
+      "path": "reports/verification.json",
+      "bytes": 15001,
+      "sha256": "f8e12cd737c72448903c8e7652f7f01eafa30660c8c23d821f040d408b581957"
+    },
+    {
+      "path": "script/BuildSignedNav.s.sol",
+      "bytes": 4029,
+      "sha256": "86c659c373fcf0b116ff07607f89499694cee50da3a1b3f4fddeaa0afc07bab1"
+    },
+    {
+      "path": "script/SignCustody.s.sol",
+      "bytes": 4940,
+      "sha256": "0b28478e7183d3e713ae816edaa5d570f563a727a680fb55df46cef4aa1d8328"
+    },
+    {
+      "path": "scripts/attest.js",
+      "bytes": 3859,
+      "sha256": "3d8514b358a6bc9cc483227390da2a18b1748a8c987d2f6be365b57b3a069525"
+    },
+    {
+      "path": "scripts/check-glamsterdam-rpc.mjs",
+      "bytes": 4209,
+      "sha256": "50d75b9307f74083c9cf02612ba43f90c9ee9fbc9f469cf9712095f4f214fd95"
+    },
+    {
+      "path": "scripts/deploy-addons.js",
+      "bytes": 10574,
+      "sha256": "1340ba4cc55a84d3e4c834474cd97db3a81126127f2fbb8326155d3edd1d7c22"
+    },
+    {
+      "path": "scripts/deploy.js",
+      "bytes": 16564,
+      "sha256": "d6def656dadc4b045bb9fb7d239631947b1fcfa3e753dabf1975e423fc36de16"
+    },
+    {
+      "path": "scripts/export-abis.js",
+      "bytes": 2526,
+      "sha256": "d484557a71b38cb3829b8adc04c32ef164f014bd7e0138c8fb1f1da09fb8824d"
+    },
+    {
+      "path": "scripts/operate.js",
+      "bytes": 8117,
+      "sha256": "f15d245f4772f6fcd4545bf45fb6de7a0f2ec342abe2da481e2134426586ba42"
+    },
+    {
+      "path": "scripts/runtime-code.js",
+      "bytes": 915,
+      "sha256": "d907cddcdf12685157fa493996c1aa3bf91cdbd25d2a5590a523782f61c8c081"
+    },
+    {
+      "path": "scripts/smoke-local.js",
+      "bytes": 24212,
+      "sha256": "980b977b0c298eaa180e0b01a1dcde61c549c389e2ed89317de5085d3811494f"
+    },
+    {
+      "path": "scripts/tx-policy.js",
+      "bytes": 1505,
+      "sha256": "ce4ff78a6aa2da5da6e96953925fd3f3b64a2931caa6a893e7e445d18d78039e"
+    },
+    {
+      "path": "scripts/verify-glamsterdam.js",
+      "bytes": 4048,
+      "sha256": "314a718c2dbb87135b0e1b7ea9e512a066679ff75b22f2aceafbeba849fb3707"
+    },
+    {
+      "path": "sdk/README.md",
+      "bytes": 6208,
+      "sha256": "9335c9227ca08b926bb9a166e47ff488a9820092e6858d695e86392386a191ec"
+    },
+    {
+      "path": "sdk/abi-manifest.json",
+      "bytes": 6125,
+      "sha256": "bd81e9e4458ef358639085fc9dd152f8ae6a7f3638c7dc8c85bfc79f35fdad59"
+    },
+    {
+      "path": "sdk/src/abi.generated.js",
+      "bytes": 332803,
+      "sha256": "151b10bbd6d11edb36842aafcb5a48d637f37dba15bf25e2eedeedbee39dfaa9"
+    },
+    {
+      "path": "sdk/src/gas-policy.js",
+      "bytes": 5932,
+      "sha256": "4d6e58572ce3a6f9caec78120fe1ccb65583ff9d8210a6c62f2bd5a48b13dce9"
+    },
+    {
+      "path": "sdk/src/index.d.ts",
+      "bytes": 8932,
+      "sha256": "cb05e284e8f5a2afbc76963bf9f2f2361abf9d1f86109b9839b4b5923b283855"
+    },
+    {
+      "path": "sdk/src/index.js",
+      "bytes": 19944,
+      "sha256": "ea9cbc0718304eefc9c06232f6e8dbf96596c1af4014d5380cd376d7f14a3718"
+    },
+    {
+      "path": "sdk/src/receipt-policy.js",
+      "bytes": 2864,
+      "sha256": "fea1e41baa031bccf80c1afab66da2e8015cf61c1f42c6f7ef2eb8ba4faaf2cb"
+    },
+    {
+      "path": "sdk/src/typed-data.js",
+      "bytes": 3976,
+      "sha256": "b0752c4e8d897286070b34681f2422c7f2897a5ff661b40772fb4365609f954d"
+    },
+    {
+      "path": "sdk/src/validation.js",
+      "bytes": 2218,
+      "sha256": "34bc41ac0d3b0cce13c7defed881ea08723bde1111dfc6524957dd146fb5b3ef"
+    },
+    {
+      "path": "sdk/test/deployment.test.js",
+      "bytes": 1198,
+      "sha256": "719ea4cb8b025529ebfbc58c9bb5717efd5850f763b15a9b2c8017e35a250cc0"
+    },
+    {
+      "path": "sdk/test/fork-readiness.test.mjs",
+      "bytes": 2286,
+      "sha256": "ef2c12fdc3adedf974024148b59833eb93b97f22feeccf7bc57cd492abbe22a2"
+    },
+    {
+      "path": "sdk/test/glamsterdam-policy.test.js",
+      "bytes": 9434,
+      "sha256": "344a89f2ff02748a8539e06e61beed94f2168463dbe1ac8a7eb2e8e496ce7ea4"
+    },
+    {
+      "path": "sdk/test/runtime-code.test.js",
+      "bytes": 1066,
+      "sha256": "66cdc4a3db7427a6b00090c0c7fdad07a6fb847c1f143c100b318034fb49211c"
+    },
+    {
+      "path": "sdk/test/sdk.test.js",
+      "bytes": 12349,
+      "sha256": "afb2f364d4afa8e731ebc7b95b179bb4065a0db6c86584e82fbd80d5efae78b6"
+    },
+    {
+      "path": "sdk/test/types.ts",
+      "bytes": 1412,
+      "sha256": "f4ae87244b80cd493d338570435a8392b29effbb11f38d719a5d213ddba2a8cc"
+    },
+    {
+      "path": "sdk/tsconfig.json",
+      "bytes": 256,
+      "sha256": "6bafb91f7d10c12722a225d1917d4c7748040b938c45f3cc3a1d74d93f1ba04c"
+    },
+    {
+      "path": "slither.config.json",
+      "bytes": 196,
+      "sha256": "3248cea8e23637888fd3dd819f55658290df8fc799528c38313c1ab9261837a5"
+    },
+    {
+      "path": "src/access/RoleManager.sol",
+      "bytes": 15747,
+      "sha256": "5432ed7984b13601eebc89e38e551a7ff2565fbf73587aa7a0d71f9cc879e862"
+    },
+    {
+      "path": "src/compliance/ComplianceModule.sol",
+      "bytes": 31716,
+      "sha256": "b5f14e0135d1b3bf7b04f95d44302b6b0ce49c6dec4c5db7b293212af940857a"
+    },
+    {
+      "path": "src/compliance/IdentityAttestation.sol",
+      "bytes": 18268,
+      "sha256": "88bb6b6c40cebf4ed85084f280a85ed744e53396c78a53a5e85f557e3725cfa6"
+    },
+    {
+      "path": "src/control/EmergencyPause.sol",
+      "bytes": 13567,
+      "sha256": "1d57757adf161745b39e31fe0838f6fdc4e8edd6dbc1766633911a991cff09a2"
+    },
+    {
+      "path": "src/control/ForcedTransferController.sol",
+      "bytes": 11933,
+      "sha256": "f70f87c058f1d3830b6a229eb18767d41ec7b0860dfca7463a1afc173eab0fba"
+    },
+    {
+      "path": "src/control/FreezeManager.sol",
+      "bytes": 12760,
+      "sha256": "c1b5977761e5dd653ced07699d26cc725be5c37bb9e81420a670a78e65da1366"
+    },
+    {
+      "path": "src/core/CompliantFundShare.sol",
+      "bytes": 47889,
+      "sha256": "2fe247beb1520e08c042f398f3d7c3dcb5425141c01738f1a510370ad13998fe"
+    },
+    {
+      "path": "src/corporate/CorporateActions.sol",
+      "bytes": 7007,
+      "sha256": "c31328aa119399722b1c03a0abe666b2449987da27a6d63e308549586ac7aecd"
+    },
+    {
+      "path": "src/custody/CustodyVault.sol",
+      "bytes": 4882,
+      "sha256": "5557d5d1f79fa39b07424f42284f752264d72507438b3063b755742b6df23d9d"
+    },
+    {
+      "path": "src/factory/FundFactory.sol",
+      "bytes": 11160,
+      "sha256": "9cb2bbee9adbb614580b701146786348300c78038056d37c30f5ed124788863c"
+    },
+    {
+      "path": "src/factory/FundRegistry.sol",
+      "bytes": 4519,
+      "sha256": "b0febd56debbc8453adf2a04d463c5fd2985ae9fb399c9bda4b10f40db7d6c01"
+    },
+    {
+      "path": "src/fees/FeeManager.sol",
+      "bytes": 6378,
+      "sha256": "0a3065f3ac4419343e135b9763e3b3342b727d210f0038ea1c8bf8dd388acd8c"
+    },
+    {
+      "path": "src/fund/FundManager.sol",
+      "bytes": 36578,
+      "sha256": "fc54240cd09b1aef79da870230d0950f036466e1b25be5259c6121a6b4b58e1e"
+    },
+    {
+      "path": "src/governance/MultisigGuardian.sol",
+      "bytes": 22623,
+      "sha256": "d331a52633c18737b20a40a6dc4f3ed223099f6b5721c918f8cc929dba8143fd"
+    },
+    {
+      "path": "src/governance/TimelockController.sol",
+      "bytes": 18961,
+      "sha256": "096a56ca4a3c7d16a62ec635cceebc4232335b28cb42e0774126ff84522e2dd2"
+    },
+    {
+      "path": "src/interfaces/fundkit/FundKitErrors.sol",
+      "bytes": 354,
+      "sha256": "e2e213f2d52cf07fdafb2971d58c416d47da9e802fd0f1953fdc4b9b037675ae"
+    },
+    {
+      "path": "src/interfaces/fundkit/FundKitTypes.sol",
+      "bytes": 3135,
+      "sha256": "8aa4bd9dcf92623d86d57dd0fa9da132df126ccbcf986c68f004c29816ad5327"
+    },
+    {
+      "path": "src/interfaces/fundkit/IBridgeAdapter.sol",
+      "bytes": 355,
+      "sha256": "7639f90be5836e47ac6abd1e4842df26b2e089f2196682704a70b88cf4171017"
+    },
+    {
+      "path": "src/interfaces/fundkit/IComplianceModule.sol",
+      "bytes": 1009,
+      "sha256": "83a72b1d611ec03740da1a1cae588161ff1fd2e9c9f48c3be19a7eb6e9dc8e13"
+    },
+    {
+      "path": "src/interfaces/fundkit/ICustodyOracle.sol",
+      "bytes": 359,
+      "sha256": "e03a3fe903d578b45e458f3ec7f1d8c44005fb89d174e88266102dc7daa1e30d"
+    },
+    {
+      "path": "src/interfaces/fundkit/IDocumentRegistry.sol",
+      "bytes": 464,
+      "sha256": "60864be3cb7e709daa66d78d7d42abc63e70c81e74ded4ed6f0e311988fd4c25"
+    },
+    {
+      "path": "src/interfaces/fundkit/IEmergencyPause.sol",
+      "bytes": 486,
+      "sha256": "cf506a791fe27121f996e17a9e6e54831a46b92ba73cb0ae4d055bf539a28003"
+    },
+    {
+      "path": "src/interfaces/fundkit/IForcedTransferModule.sol",
+      "bytes": 245,
+      "sha256": "a06d3976eeda55bdf2c43b6fab7c0ba7e0258cc9fe2daba9a071b52879733b6b"
+    },
+    {
+      "path": "src/interfaces/fundkit/IFreezeModule.sol",
+      "bytes": 445,
+      "sha256": "38ca4c99e4458d58b3cbdcc716a4ff39114c5a4c4ab050d4e00ce55e315f687f"
+    },
+    {
+      "path": "src/interfaces/fundkit/IFundKitCore.sol",
+      "bytes": 1665,
+      "sha256": "0b8e371dc2617a82dc16871ed0db55f00d42ef9567143e79969543411642bd84"
+    },
+    {
+      "path": "src/interfaces/fundkit/IFundKitModule.sol",
+      "bytes": 201,
+      "sha256": "145a171a1ffc8c564959ab0e4f356d0f87c249ead00c72cde2b34074afa83005"
+    },
+    {
+      "path": "src/interfaces/fundkit/IFundManager.sol",
+      "bytes": 1128,
+      "sha256": "da1195af568c575ed1991333dd5ed73396c2cd9468482d134757ef18cb5fe12e"
+    },
+    {
+      "path": "src/interfaces/fundkit/IGuardian.sol",
+      "bytes": 278,
+      "sha256": "ea018258b131193eee83f22325761209050ec35f844deb50fc8923762e3fc9c1"
+    },
+    {
+      "path": "src/interfaces/fundkit/IIdentityAttestation.sol",
+      "bytes": 580,
+      "sha256": "f393c99d3d18b7e90052e8d469249d8edd11c44fda8917182d037febcc7f62bd"
+    },
+    {
+      "path": "src/interfaces/fundkit/IMintBurnShare.sol",
+      "bytes": 200,
+      "sha256": "79b44e58867a738c562ad4eb8f3d95a947c8bdf4e622d0d02d3790a125fe5e40"
+    },
+    {
+      "path": "src/interfaces/fundkit/INavOracle.sol",
+      "bytes": 476,
+      "sha256": "d4b5684602c03d795f740a7b20864f5d713a5d13f271d990aa3c0c8145577078"
+    },
+    {
+      "path": "src/interfaces/fundkit/IProofRegistry.sol",
+      "bytes": 541,
+      "sha256": "0da3347ba36e3cc7abc2bdf57420d30f0f833de1a436f96e988cc23ca63a6635"
+    },
+    {
+      "path": "src/interfaces/fundkit/ISettlementQueue.sol",
+      "bytes": 1323,
+      "sha256": "d6ec670bedc6a5267c2ee8d1002b3a40b54e510b7996ad3d4f3c03f56a1b731b"
+    },
+    {
+      "path": "src/interfaces/fundkit/IYieldModule.sol",
+      "bytes": 611,
+      "sha256": "14286634b1af33e560c2e2991c25d5dd9816d65b8344977f8ad3ae9cbb9c44b2"
+    },
+    {
+      "path": "src/libraries/Math512.sol",
+      "bytes": 1647,
+      "sha256": "d3b3f4727a60db6fccbb862c8c57726f61f3cea7a0c870cbaece979cf5659a9b"
+    },
+    {
+      "path": "src/oracle/CustodyOracle.sol",
+      "bytes": 19986,
+      "sha256": "6d9d8792932682542037ae1cc5f4d184e6c3ad22dba71689cb45c2aa50a6c421"
+    },
+    {
+      "path": "src/oracle/NavOracle.sol",
+      "bytes": 17938,
+      "sha256": "f9375efe73d646b4fa229e988353045880acc762e82b6691c7ca7eb423c53c64"
+    },
+    {
+      "path": "src/policy/JurisdictionProfiles.sol",
+      "bytes": 4681,
+      "sha256": "ff700af1e48e7971cab3dff32741f2392067ba5c546bcc2c3c60d21d84a7d40e"
+    },
+    {
+      "path": "src/registry/DocumentRegistry.sol",
+      "bytes": 10744,
+      "sha256": "f1a0f35fc5322aee5b29e60d1cae24f3b50d085423149cba6520a948322a1536"
+    },
+    {
+      "path": "src/registry/ProofRegistry.sol",
+      "bytes": 11398,
+      "sha256": "b342a1bef6e202a89e77707b9deb0bed5655f12bf58587d4e3d62cd4e56d48b3"
+    },
+    {
+      "path": "src/reporting/FundLens.sol",
+      "bytes": 3012,
+      "sha256": "dd651365768ad14241abb852d3dfe94e801e8706e0d5d4803381923fd122ff8e"
+    },
+    {
+      "path": "src/settlement/SettlementQueue.sol",
+      "bytes": 16910,
+      "sha256": "4c22f87edb06c32ed2f3576bd43f4cda92fc74eb28417caead4915dfa440c38b"
+    },
+    {
+      "path": "src/yield/SnapshotModule.sol",
+      "bytes": 30977,
+      "sha256": "413537fe97bfc86b0fcb876600383f0d7238f27c34412bce82e7439bf87872f7"
+    },
+    {
+      "path": "src/yield/YieldAccumulator.sol",
+      "bytes": 26458,
+      "sha256": "fb275851ac2d9f57634edaa382bb21a2eaebe82dced46c563f3e05d4bbc2df97"
+    },
+    {
+      "path": "test/README.md",
+      "bytes": 18464,
+      "sha256": "ceec0ab7c5d68dc5614fa471faae4c48b25cd2a30e443772d1ee6e4dd15aa370"
+    },
+    {
+      "path": "test/audit/MathSymbolic.t.sol",
+      "bytes": 5461,
+      "sha256": "c06035c60a9583c011d54722bfe32e75f6807e40cded3e9faef34c6e053ab422"
+    },
+    {
+      "path": "test/conformance/ERC7943Fungible.t.sol",
+      "bytes": 4408,
+      "sha256": "26e5b1cf6e7e8235f62cb40df24d6fa3c7d0d43145e9449bbd26f4e7567ff31a"
+    },
+    {
+      "path": "test/conformance/PolicyEngine.t.sol",
+      "bytes": 16212,
+      "sha256": "e1f13e88f3f1bbd0540d743011ba89e8209ea9fe8b776caa82aa9e4e886a288e"
+    },
+    {
+      "path": "test/formal/AccountingDifferential.t.sol",
+      "bytes": 7777,
+      "sha256": "3e1f138c5e06df27cf879defccd3b2236e27cc2c289883931f06f096e4009697"
+    },
+    {
+      "path": "test/formal/MathDifferential.t.sol",
+      "bytes": 1602,
+      "sha256": "40cc3e1cc55512e853e5aab290c58ee324b05932856ffe454cfba81e9ff826d2"
+    },
+    {
+      "path": "test/formal/PrivilegeHarnessControl.t.sol",
+      "bytes": 1648,
+      "sha256": "1c736cd2e5a7b4f42c76d86343e4c35cd8da668a1bb4795522895354dc9b972c"
+    },
+    {
+      "path": "test/formal/YieldDifferential.t.sol",
+      "bytes": 3432,
+      "sha256": "ae8057b9ee9904954c64beb01b341827c2c1480c0e3fc5bbdb909b8a3c6b72c5"
+    },
+    {
+      "path": "test/formal/math512.hex",
+      "bytes": 136002,
+      "sha256": "6ce8fad9637e12c81ddedb2c29ae70e99ff19d493acc880eb887050b1f035d4b"
+    },
+    {
+      "path": "test/glamsterdam/GlamsterdamGasFixture.sol",
+      "bytes": 296,
+      "sha256": "773d462ee4623a3cbfa5c202ddda1fa2e599327f35f36418d419b84526c1d95c"
+    },
+    {
+      "path": "test/glamsterdam/GlamsterdamSafety.t.sol",
+      "bytes": 4761,
+      "sha256": "04dec2f201895ba2e9326f6a371e834ad17895c29f5b21d2ef45c8dea152e685"
+    },
+    {
+      "path": "test/institutional/Institutional.t.sol",
+      "bytes": 20254,
+      "sha256": "75abf903e855a2a416ed2ca203c437fbb07dc12d5b9abb600d861063e53aefba"
+    },
+    {
+      "path": "test/institutional/InstitutionalBoundaries.t.sol",
+      "bytes": 39257,
+      "sha256": "23a19f5fa641aca2d7a9ae0b3208ac8e3daef6820f2cd1cf2f9179f2b66ce5a4"
+    },
+    {
+      "path": "test/integration/InstantMode.t.sol",
+      "bytes": 14589,
+      "sha256": "574fe684e96eccd97bdd2e79a8709f861e7cbd07aa6e765c7d2ae6dd38f2a68c"
+    },
+    {
+      "path": "test/integration/NavOracleEIP712.t.sol",
+      "bytes": 27851,
+      "sha256": "c80dc5fdcb0692b4492ba03af3a5ae5850e6bd8dc2a9e64c70c403819f1aac9b"
+    },
+    {
+      "path": "test/integration/OracleAndCustody.t.sol",
+      "bytes": 32778,
+      "sha256": "1b64c0b78a25a598626ed0696ef131a1f87e4cd18adfb1e396946c059c74a856"
+    },
+    {
+      "path": "test/integration/RequestProcessMode.t.sol",
+      "bytes": 20901,
+      "sha256": "099a502123de23bb395edaab3e5ee859c326327c31bfc833bc9357228345f16f"
+    },
+    {
+      "path": "test/integration/YieldAccumulator.t.sol",
+      "bytes": 17556,
+      "sha256": "cc6df890c5b094599357814f7ce393fbe468e701bf1fa49bf7e1b696396bf442"
+    },
+    {
+      "path": "test/invariant/FundAccounting.t.sol",
+      "bytes": 22935,
+      "sha256": "92b6f2a0fefa6e4676582740c2720e8c36e3ce1dcd7bd383243c80e46dc888a6"
+    },
+    {
+      "path": "test/invariant/NoPrivilegeEscalation.t.sol",
+      "bytes": 41848,
+      "sha256": "16a95c76034a754b4139d6860a41d41dcb977616a1bdc511d9f769cfa9bb6f47"
+    },
+    {
+      "path": "test/invariant/NoRevertViews.t.sol",
+      "bytes": 1754,
+      "sha256": "cec162a8248c872da32a7fcc5dc7b0cb8cc3204987eeac4160a4e6469191076e"
+    },
+    {
+      "path": "test/mocks/ComplianceMocks.sol",
+      "bytes": 3539,
+      "sha256": "138769dac93d81e98052bac54e09a254c8b2c33cbea67a1a46a7502c125cde14"
+    },
+    {
+      "path": "test/mocks/FreezeMocks.sol",
+      "bytes": 1315,
+      "sha256": "e3bd75c5f3c5ee378aa314c513279f726889bba75f48589fc399ec8d19abbba7"
+    },
+    {
+      "path": "test/mocks/MockComplianceAllowAll.sol",
+      "bytes": 1303,
+      "sha256": "39c59b0f792cf4b1dcc0681577e4ce8bb444e9cc92444e927f4933137aad4dc4"
+    },
+    {
+      "path": "test/mocks/MockComplianceDenyOne.sol",
+      "bytes": 1685,
+      "sha256": "4b64113c6ed668d8a37e202dbf25146a0204a7ba4cb5b458f64709bb051076b2"
+    },
+    {
+      "path": "test/mocks/MockComplianceGasBomb.sol",
+      "bytes": 1665,
+      "sha256": "6a7f9101f0f090d7196789444398ff7c752ec9d6c71eec2ca35613e65858d700"
+    },
+    {
+      "path": "test/mocks/MockComplianceRevert.sol",
+      "bytes": 1383,
+      "sha256": "6d35e5084813e526f9a56ae591df3ae6ba1e76c931c1ffa341ac8fb5a87dddaf"
+    },
+    {
+      "path": "test/mocks/MockERC20.sol",
+      "bytes": 7122,
+      "sha256": "60e96c50c699c4a8bd4ef2ce823a92afa64af4cbd07344ff4bca80948c99addd"
+    },
+    {
+      "path": "test/mocks/MockFreezeGasBomb.sol",
+      "bytes": 765,
+      "sha256": "d1cd48720a72ffc0054b89f82568c774c24b06f117e6c5e8cded491d49f5d1bb"
+    },
+    {
+      "path": "test/mocks/MockFreezeRevert.sol",
+      "bytes": 729,
+      "sha256": "c17c14d1629efe5c9ae73ea4176f9cdb01514008f827b6f4762d8d131a25981c"
+    },
+    {
+      "path": "test/sdk/SDKFixtures.sol",
+      "bytes": 1675,
+      "sha256": "15ec201483023c9ecd3b2f54b0d6f77c0d2c802799a02cb4a8646118aed16bc4"
+    },
+    {
+      "path": "test/security/CoreSecurity.t.sol",
+      "bytes": 22811,
+      "sha256": "ae638a273b5723c31ec3904490d52cf913a9d1993eea2431280fe32401bb2dc4"
+    },
+    {
+      "path": "test/security/FundAccountingSecurity.t.sol",
+      "bytes": 20212,
+      "sha256": "4579b739503fb8921e35ac7bf96ff3b96bb2eac51f02266246cc9bcf8b4fcd74"
+    },
+    {
+      "path": "test/security/FundMath512.t.sol",
+      "bytes": 2847,
+      "sha256": "012225377bec588abee4f57b100f86ecff663d0c2a2e26392b78c1c453da5132"
+    },
+    {
+      "path": "test/security/FundYieldSecurity.t.sol",
+      "bytes": 16381,
+      "sha256": "84ce42aec9b51c2e85f8b14f5d543034bb3c69e661ff8bccfaf7597fcb05fd30"
+    },
+    {
+      "path": "test/security/GovernanceLifecycle.t.sol",
+      "bytes": 43119,
+      "sha256": "02d0cd1cd0d13509435fcbeb0291a554c5c921e5e3882c7185edde758bc4b165"
+    },
+    {
+      "path": "test/utils/FundKitTestBase.t.sol",
+      "bytes": 1810,
+      "sha256": "b71a29c98f7ecbbd35e53260b1debd43e0862296febd095ff1d4255a67a73e04"
+    },
+    {
+      "path": "test/validation/InstitutionalTestAsset.sol",
+      "bytes": 2268,
+      "sha256": "9d7cf8abc4a1edaef3e91b163b132e683be2bff0ba753a3a86dc8c3e53ed1849"
+    },
+    {
+      "path": "test/validation/InstitutionalTestAsset.t.sol",
+      "bytes": 1347,
+      "sha256": "c09ba12d5edff568ee944ef7a67e42f35d87b8a9089d2b72de050576442cef83"
+    },
+    {
+      "path": "validation/ceremony.js",
+      "bytes": 11546,
+      "sha256": "ef225885da456c9956eda253ad0fb75455dac4c760ffe449a4662677062bc85f"
+    },
+    {
+      "path": "validation/checkpoint.js",
+      "bytes": 1614,
+      "sha256": "bc4ed64b677fc1dc2be49818d0734f8a3f4b988daba0a654cfbfbebd2571814a"
+    },
+    {
+      "path": "validation/dossier.js",
+      "bytes": 2917,
+      "sha256": "dae7b5be91dd487ea56e0db2a79cdfee7ed5935d7ec2d4ce94b110ec735d9398"
+    },
+    {
+      "path": "validation/evidence.js",
+      "bytes": 14252,
+      "sha256": "a58d5bfda2d99bc9aeb0060a20eed4b0cd71242b2ea5044bbb3bb377adab732a"
+    },
+    {
+      "path": "validation/load.js",
+      "bytes": 6893,
+      "sha256": "2896fc8c49a66a8d375d911a9bd2e21e72986d71d705e9f6aa19e8d2ee3b6d6c"
+    },
+    {
+      "path": "validation/policy.js",
+      "bytes": 9071,
+      "sha256": "4bff8f29688cae2eb9755aa71ee0fb6f47d2007d59f5305a7e83401f4b29c9c3"
+    },
+    {
+      "path": "validation/public-audit.js",
+      "bytes": 3795,
+      "sha256": "f088c860486d3c97eb6e81fe80f84a01a044b59a838aeb8ecc2f39b72df7594c"
+    },
+    {
+      "path": "validation/sepolia-quorum.js",
+      "bytes": 6995,
+      "sha256": "3393a329690e31fbf3a57b669e52a3b86cddc4ad1e4825c0f7170c5d02addfb4"
+    },
+    {
+      "path": "validation/test/checkpoint.test.js",
+      "bytes": 1901,
+      "sha256": "218f2c29574f0cc1fa5b4a0ba69b7f3ef28cd099ecefeafdc4160728bc7db9b8"
+    },
+    {
+      "path": "validation/test/policy.test.js",
+      "bytes": 7076,
+      "sha256": "bdf0328cb2d929c5ac54f025d1c839a6b2f425fb762a227dda1389edf0406581"
+    },
+    {
+      "path": "validation/test/sepolia-quorum.test.js",
+      "bytes": 6076,
+      "sha256": "053dfe6cb3631b7df1786351b4a71dded7910ac1217ce42300c051f50bf1f1ea"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "solidity": "0.8.39",
+  "solcBuild": {
+    "path": "solc-linux-amd64-v0.8.39+commit.ce47f2c8",
+    "version": "0.8.39",
+    "build": "commit.ce47f2c8",
+    "longVersion": "0.8.39+commit.ce47f2c8",
+    "keccak256": "0x1160f6dbe1b6bc5eb2f4d3e5a9f1ad36b439c37f9421058d88ac2c6136f5095d",
+    "sha256": "0xb8b0642d46838575d3177628b685564b52f51f2aee546cb4dce781951d23c666",
+    "urls": [
+      "dweb:/ipfs/QmQtCf4kKeupPog8FyCVmzD18GAKbaVaTog38kmjSpJHME"
+    ]
+  },
+  "foundry": "v1.10.1",
+  "foundryAsset": "https://github.com/foundry-rs/foundry/releases/download/v1.10.1/foundry_v1.10.1_linux_amd64.tar.gz",
+  "foundryArchiveSha256": "577ba5548f74748c7e75bd324a98084b8812b1a34001b5c9527c832975ad06bc",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "slither": "0.11.6",
+  "typescript": "7.0.2",
+  "ethers": "6.17.0"
+}

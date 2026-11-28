@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseCheckpoint,selectCheckpoint} from '../checkpoint.js';
+const h=n=>'0x'+n.repeat(64);
+const head={number:100,hash:h('a'),timestamp:10000},past={number:50,hash:h('b'),timestamp:5000};
+const reader={block:async n=>n==='finalized'?head:past};
+const ctx={start:10,now:10001};
+test('latest finalized uses current readiness clock',async()=>{const r=await selectCheckpoint(reader,ctx);assert.equal(r.at,10001);assert.equal(r.historical,false);});
+test('historical replay uses canonical block clock only',async()=>{const r=await selectCheckpoint(reader,{...ctx,checkpoint:{number:50,hash:past.hash}});assert.deepEqual(r,{head:past,finalized:head,at:5000,historical:true});});
+test('checkpoint parser canonical input',()=>{assert.equal(parseCheckpoint([]),undefined);assert.deepEqual(parseCheckpoint(['--checkpoint','50',past.hash]),{number:50,hash:past.hash});});
+test('reject ambiguous or overflowing heights and invalid hashes',()=>{for(const n of ['-1','01','1e2','9007199254740992',''])assert.throws(()=>parseCheckpoint(['--checkpoint',n,past.hash]));assert.throws(()=>parseCheckpoint(['--checkpoint','50','0x12']));});
+test('reject stale current finality even for historical replay',async()=>{await assert.rejects(selectCheckpoint(reader,{...ctx,now:13000,checkpoint:{number:50,hash:past.hash}}));});
+test('reject future and pre-fund heights',async()=>{for(const n of [101,9])await assert.rejects(selectCheckpoint(reader,{...ctx,checkpoint:{number:n,hash:past.hash}}));});
+test('reject mismatching block hash',async()=>{await assert.rejects(selectCheckpoint(reader,{...ctx,checkpoint:{number:50,hash:h('c')}}));});
+test('reject future historical timestamp',async()=>{await assert.rejects(selectCheckpoint({block:async n=>n==='finalized'?head:{...past,timestamp:10001}},{...ctx,checkpoint:{number:50,hash:past.hash}}));});

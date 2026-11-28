@@ -1,0 +1,18 @@
+{
+  "manifest": "/private/deployment.json",
+  "manifestSha256": null,
+  "assetCreation": null,
+  "roles": {
+    "issuer": null,
+    "operator": null,
+    "investorA": null,
+    "investorB": null
+  },
+  "sender": null,
+  "action": "deposit",
+  "args": {
+    "assets": "100000000",
+    "receiver": null,
+    "minSharesOut": "1"
+  }
+}

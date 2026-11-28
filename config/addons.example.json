@@ -1,0 +1,17 @@
+{
+  "fundId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "salt": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "yield": "accumulator",
+  "fees": {
+    "annualManagementBps": "100",
+    "performanceBps": "1000"
+  },
+  "custodian": "0x2222222222222222222222222222222222222222",
+  "corporateActions": true,
+  "jurisdictionProfiles": true,
+  "lens": true,
+  "emergencyPause": true,
+  "emergencyOperators": [
+    "0x3333333333333333333333333333333333333333"
+  ]
+}
