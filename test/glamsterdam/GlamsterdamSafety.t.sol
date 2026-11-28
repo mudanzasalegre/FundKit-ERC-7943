@@ -43,7 +43,7 @@ contract GlamsterdamSafetyTest is Test {
         token = new CompliantFundShare(p);
     }
 
-    function testFailedManagerProbeCannotAuthorizeReplacement() public {
+    function test_RevertWhenManagerProbeFailsCannotAuthorizeReplacement() public {
         address old = address(new FailedManagerProbe());
         CompliantFundShare token = _token(old);
         vm.expectRevert(FundKitErrors.FundKit_InvalidMode.selector);
