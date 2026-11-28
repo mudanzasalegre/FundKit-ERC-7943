@@ -47,9 +47,20 @@ def named_results(raw):
     require(0 < len(raw) <= MAX_LOG, "Invalid Foundry log size")
     text = re.sub(r"\x1b\[[0-9;]*m", "", raw.decode("utf-8", errors="strict"))
     require("Compiler run failed" not in text and "Compilation failed" not in text, "Compilation error is not a test result")
-    passed = re.findall(r"(?m)^\[PASS\]\s+(test\w*)\(", text)
-    failed = re.findall(r"(?m)^\[FAIL[^\r\n]*\]\s+(test\w*)\(", text)
-    return passed, failed, text
+    # Foundry reports the failed test once in the suite and repeats it under
+    # "Failing tests:". Count only executed rows, and require any repeated
+    # failure summary to describe exactly the same tests.
+    sections = re.split(r"(?m)^Failing tests:\s*$", text)
+    require(len(sections) <= 2, "Ambiguous Foundry failure summary")
+    pass_pattern = r"(?m)^\[PASS\]\s+(test\w*)\("
+    fail_pattern = r"(?m)^\[FAIL[^\r\n]*\]\s+(test\w*)\("
+    passed = re.findall(pass_pattern, sections[0])
+    failed = re.findall(fail_pattern, sections[0])
+    if len(sections) == 2:
+        require(bool(failed) and not re.findall(pass_pattern, sections[1])
+                and re.findall(fail_pattern, sections[1]) == failed,
+                "Foundry failure summary disagrees with executed results")
+    return passed, failed, sections[0]
 
 
 def baseline_record(log, code):

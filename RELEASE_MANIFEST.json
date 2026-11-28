@@ -124,8 +124,8 @@
     },
     {
       "path": "ci/mutation_campaign.py",
-      "bytes": 7917,
-      "sha256": "34cbaaf89dcffe0a43c0c9b33bf7de1b5f77781b908ec79d824225a698158e84"
+      "bytes": 8585,
+      "sha256": "d2270fbe56007d37dd7ee2e37f67337d84bdc981520b38c55b5035f518bd3a34"
     },
     {
       "path": "ci/release_bundle.py",
@@ -174,8 +174,8 @@
     },
     {
       "path": "ci/test_mutation_campaign.py",
-      "bytes": 3432,
-      "sha256": "4a94dc9c09480b9bcf707eed9eb05aa9aca7973bc7c4f1c966a876b04bf6ef6b"
+      "bytes": 4293,
+      "sha256": "88ed8da2e9bb69e6ebe4382cef6816609d89cc77b0b8f96a6bba6afb02180936"
     },
     {
       "path": "ci/test_release.py",
@@ -249,8 +249,8 @@
     },
     {
       "path": "docs/ECONOMIC_SECURITY_REVIEW.md",
-      "bytes": 10792,
-      "sha256": "07de0720b05336d6b0d680523bdd50df7ba76d91c289c1e631d8aac8a900f92f"
+      "bytes": 11456,
+      "sha256": "cdba03cc085f4ae0aaa1c70c8feff2966a3f662be960d5e0618d089729227ec9"
     },
     {
       "path": "docs/EVIDENCE_CLOSURE.md",

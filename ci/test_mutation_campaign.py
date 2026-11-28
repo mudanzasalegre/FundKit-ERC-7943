@@ -43,6 +43,20 @@ class MutationCampaignTests(unittest.TestCase):
         self.logs[CASES[0][0]+".log"] += b"tampered\n"
         with self.assertRaises(ValueError): verify_report(report,self.logs.__getitem__,self.ctx)
 
+    def test_foundry_repeated_failure_summary_is_not_an_extra_execution(self):
+        case = CASES[0]
+        row = ("[FAIL: assertion failed: 200000000 != 100000000] "+case[3]+"()\n").encode()
+        actual = row + b"Suite result: FAILED. 0 passed; 1 failed; 0 skipped;\n"
+        summary = b"\nFailing tests:\nEncountered 1 failing test in suite\n" + row
+        result = mutation_record(self.original,case,actual+summary,1)
+        self.assertEqual(result["status"],"killed")
+        with self.assertRaises(ValueError):
+            mutation_record(self.original,case,actual+summary.replace(case[3].encode(),b"test_unrelated"),1)
+        with self.assertRaises(ValueError):
+            mutation_record(self.original,case,actual+row+summary,1)
+        with self.assertRaises(ValueError):
+            mutation_record(self.original,case,actual+summary+row,1)
+
     def test_selector_matches_foundry_signatures_without_matching_prefixes(self):
         from mutation_campaign import match_pattern
         for case in CASES:
