@@ -50,6 +50,10 @@ The unchanged baseline must execute all seven designated tests successfully. Fiv
 
 The Cancun CI artifact contains mutation/summary.json and baseline and variant logs. The audit-packet verifier reconstructs every mutated source SHA-256 from the exact committed catalog, checks the original source, manifest, campaign, commit, tree, log digests and expected pass/fail identities. It does not treat CI runner output as cryptographic proof of execution or external audit certification. The eleven original ZIP artifact count is unchanged. Synthetic parser/packet negative controls are explicitly not EVM results. Five selected mutants do not establish complete mutation coverage.
 
+### First CI diagnostic
+
+On [the initial rc.7 run](https://github.com/mudanzasalegre/FundKit-ERC-7943/actions/runs/46179445343), the complete Cancun test suite passed (297 tests and 34 integration checks), and the isolated mutation baseline passed all seven economic tests. The first mutant compiled, but Foundry's name-only anchored selector matched zero tests. The mutation gate correctly rejected the missing test. The selector now accepts the full ABI signature; exact executed test identities remain mandatory in the log verifier. This diagnostic run is not a passing mutation campaign.
+
 ## Reproduction (no public deployment)
 
 From a clean checkout of the exact reviewed main SHA, with pinned Foundry/Node/Python from README:

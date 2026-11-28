@@ -1,3 +1,4 @@
+import re
 import unittest
 from mutation_campaign import (CASES, BASELINE_TESTS, mutated, baseline_record, mutation_record,
                                verify_report, build_report, MANAGER)
@@ -41,6 +42,17 @@ class MutationCampaignTests(unittest.TestCase):
                 verify_report({**report,**patch},self.logs.__getitem__,self.ctx)
         self.logs[CASES[0][0]+".log"] += b"tampered\n"
         with self.assertRaises(ValueError): verify_report(report,self.logs.__getitem__,self.ctx)
+
+    def test_selector_matches_foundry_signatures_without_matching_prefixes(self):
+        from mutation_campaign import match_pattern
+        for case in CASES:
+            name = case[3]
+            pattern = match_pattern(name)
+            self.assertIsNotNone(re.fullmatch(pattern, name + "()"))
+            self.assertIsNotNone(re.fullmatch(pattern, name))
+            self.assertIsNone(re.fullmatch(pattern, name + "Extra()"))
+        with self.assertRaises(ValueError):
+            match_pattern("unknown")
 
     def test_baseline_cannot_pass_with_missing_or_skipped_test(self):
         with self.assertRaises(ValueError):

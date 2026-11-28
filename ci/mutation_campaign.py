@@ -91,11 +91,19 @@ def verify_report(report, read, ctx):
             "Mutation evidence differs from exact-source campaign")
 
 
+def match_pattern(name):
+    require(name in BASELINE_TESTS, "Unknown mutation regression")
+    # Foundry matches full ABI signatures, e.g. test_example(), not just names.
+    # Permit the name-only form too; the log validator independently requires
+    # the exact executed test and single-test result.
+    return "^" + re.escape(name) + r"(?:\(\))?$"
+
+
 def run_test(root, match=None):
     cmd = ["forge", "test", "--color", "never", "--match-contract", "^" + CONTRACT + "$",
            "--fuzz-seed", "7943272026"]
     if match:
-        cmd += ["--match-test", "^" + match + "$"]
+        cmd += ["--match-test", match_pattern(match)]
     env = {k:v for k,v in os.environ.items() if not k.startswith(("FOUNDRY_", "DAPP_"))}
     env["FOUNDRY_PROFILE"] = "ci"
     env["NO_COLOR"] = "1"
