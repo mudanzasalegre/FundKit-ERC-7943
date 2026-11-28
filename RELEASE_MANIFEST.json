@@ -15,7 +15,7 @@
     {
       "path": ".github/workflows/release-candidate.yml",
       "bytes": 5091,
-      "sha256": "d20c6dccd3514f71f3a611fff60eddf61dd220e322c956983108049644c5729d"
+      "sha256": "adafa465490aefcf5ce237df06c8cedc614132a9d44e7921c19d60576a98cbf7"
     },
     {
       "path": ".github/workflows/resilience.yml",

@@ -16,6 +16,7 @@ jobs:
           cache: npm
       - name: Manifest, dependency policy and negative controls
         run: |
+          npm ci --ignore-scripts
           python3 -m unittest discover -s ci -p 'test_*.py'
           node --test validation/test/*.test.js
           python3 ci/release_bundle.py check
@@ -31,7 +32,6 @@ jobs:
         env:
           FOUNDRY_PROFILE: default
         run: |
-          npm ci --ignore-scripts
           npm audit --audit-level=low --json > reports/release-candidate/npm-audit.json
           npm ls --all --json > reports/release-candidate/npm-installed.json
           forge build --force --out out-release-a --cache-path cache-release-a
