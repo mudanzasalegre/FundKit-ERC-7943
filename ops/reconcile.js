@@ -1,4 +1,5 @@
 import { amount, addr, hash } from './ledger.js';
+import { economicExposure } from './economic.js';
 const ZERO='0x'+'0'.repeat(40);
 const txt=x=>amount(x).toString();
 const eq=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
@@ -40,6 +41,7 @@ export async function reconcile(reader,result,{now=Math.floor(Date.now()/1000),m
  if(on.registryStatus!==2)add('warning','FUND_NOT_ACTIVE');
  if(rolledBack)add('warning','REORG_ROLLBACK');
  report.financial={totalSupply:txt(on.totalSupply),reservedAssets:txt(on.escrowAssets),reservedShares:txt(on.escrowShares),managerAssets:txt(on.managerAssets),managerShares:txt(on.managerShares),treasuryAssets:txt(on.treasuryAssets),availableLiquidity:txt(on.availableLiquidity),nav1e18:txt(on.nav1e18),navEpoch:txt(on.navEpoch),custodyAttestedAssets:txt(on.custodyAssets),assetDecimals:Number(on.assetDecimals),shareDecimals:Number(on.shareDecimals)};
+ report.economic=economicExposure(on,state,head);
  if(hash((await reader.block(head.number)).hash)!==head.hash)throw Error('Reorg during reconciliation');await reader.assertBinding(b);
  return finish();
 }

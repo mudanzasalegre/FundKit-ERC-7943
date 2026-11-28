@@ -157,12 +157,15 @@ export class FundKitClient {
     if (Number(request.status) !== 1 || request.amount === 0n || ![0, 1].includes(kind)) throw new Error('Request is not pending');
     const reserve = kind === 0 ? await this.manager.escrowAssets(requestId, o) : await this.manager.escrowShares(requestId, o);
     if (reserve !== request.amount) throw new Error('Request reserve does not match pending amount');
+    // Mirror the uint256 intermediate quotient enforced by Math512, not just the net output.
+    positive(scale); positive(nav.nav1e18); positive(request.amount);
+    if (uint(feeBps, 16, 'request fee') > 10000n) throw new RangeError('Invalid request fee');
     let fee, output;
     if (kind === 0) {
       fee = request.amount * feeBps / 10000n;
       output = (request.amount - fee) * scale / nav.nav1e18;
     } else {
-      const gross = request.amount * nav.nav1e18 / scale;
+      const gross = uint(request.amount * nav.nav1e18 / scale, 256, 'gross redemption');
       fee = gross * feeBps / 10000n;
       output = gross - fee;
     }

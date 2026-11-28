@@ -167,3 +167,22 @@ test('Queued quotes use locked request fees and six-decimal scale, including red
   status = 4n;
   await assert.rejects(sdk.quoteRequest('1'), /not pending/);
 });
+
+test('Queued quote rejects overflowing gross redemption even when the net would fit', async () => {
+  const sdk = client();
+  const ctx = { blockNumber: 1, blockHash: '0xblock', overrides: { blockTag: 1 } };
+  sdk.context = async () => ctx; sdk.verifyContext = async () => {};
+  let amount = (1n << 256n) - 1n, fee = 5000n, scale = 1n, nav = 2n, kind = 1n;
+  sdk.queue = { getRequest: async () => [{ status: 1n, amount, limit: 0n }, kind] };
+  sdk.manager = {requestFeeBps: async () => fee, conversionScale: async () => scale,
+    navForFees: async () => ({nav1e18: nav, epoch: 1n}),
+    escrowShares: async () => amount, escrowAssets: async () => amount};
+  await assert.rejects(sdk.quoteRequest('1'), /gross redemption exceeds uint256/);
+  nav = 1n;
+  assert.equal((await sdk.quoteRequest('1')).output, amount - amount * fee / 10000n);
+  fee = 10001n; await assert.rejects(sdk.quoteRequest('1'), /Invalid request fee/);
+  fee = 0n; scale = 0n; await assert.rejects(sdk.quoteRequest('1'), /positive/);
+  scale = 1n; nav = 0n; await assert.rejects(sdk.quoteRequest('1'), /positive/);
+  nav = 1n; kind = 0n; scale = 2n;
+  await assert.rejects(sdk.quoteRequest('1'), /exceeds uint256/);
+});

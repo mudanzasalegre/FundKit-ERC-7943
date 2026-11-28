@@ -533,6 +533,11 @@
       "sha256": "2c9538bbe916fc65000646b39ce269fca8b6c2bddaf7d8d02af6b14997fb660a"
     },
     {
+      "path": "ops/economic.js",
+      "bytes": 2668,
+      "sha256": "709b902a8ea9a15d35702cbb1bb6340af924e318332a34a45b6b3059c754f0fe"
+    },
+    {
       "path": "ops/ethereum.js",
       "bytes": 7518,
       "sha256": "73dbe38873d3e648b7ee0af255ff134aa2c1c22cbc4ae889addfc62506cc3979"
@@ -544,8 +549,8 @@
     },
     {
       "path": "ops/reconcile.js",
-      "bytes": 4681,
-      "sha256": "486e123e15d8f06c1e246ab18b0a1108c4a8667a9aedda7806313bb1d0982101"
+      "bytes": 4781,
+      "sha256": "f7170ca76f460645dc1d6aaa2a2d21405b006b020cefdc6bffcd754ddfda1c6c"
     },
     {
       "path": "ops/resilience/backup.js",
@@ -636,6 +641,11 @@
       "path": "ops/store.js",
       "bytes": 1960,
       "sha256": "654869c3bc6f73a44593576ca5599968744f0d5ce7e004d4b36988a6f3e21707"
+    },
+    {
+      "path": "ops/test/economic.test.js",
+      "bytes": 4108,
+      "sha256": "d4cfaafb7baf6f73112e3b0165a1c897a1685dda11bb9642e039e9745ee78ddc"
     },
     {
       "path": "ops/test/operations.test.js",
@@ -809,8 +819,8 @@
     },
     {
       "path": "sdk/src/index.js",
-      "bytes": 19944,
-      "sha256": "ea9cbc0718304eefc9c06232f6e8dbf96596c1af4014d5380cd376d7f14a3718"
+      "bytes": 20234,
+      "sha256": "8f493ade39133fa3ab630364609e0e39e63a3f2d6f926b708f3c7ea701c6e282"
     },
     {
       "path": "sdk/src/receipt-policy.js",
@@ -849,8 +859,8 @@
     },
     {
       "path": "sdk/test/sdk.test.js",
-      "bytes": 12349,
-      "sha256": "afb2f364d4afa8e731ebc7b95b179bb4065a0db6c86584e82fbd80d5efae78b6"
+      "bytes": 13539,
+      "sha256": "703bf3e87c9ca1532845d6702cdca0b516a94883be2d205efad28a9ea8a4bc10"
     },
     {
       "path": "sdk/test/types.ts",
@@ -1246,6 +1256,11 @@
       "path": "test/security/CoreSecurity.t.sol",
       "bytes": 22811,
       "sha256": "ae638a273b5723c31ec3904490d52cf913a9d1993eea2431280fe32401bb2dc4"
+    },
+    {
+      "path": "test/security/EconomicAdversarial.t.sol",
+      "bytes": 9427,
+      "sha256": "5a76577747a47ed6517d3ca13a05bba818157b8a57c41065b92ee0769c074cb6"
     },
     {
       "path": "test/security/FinalHardening.t.sol",
