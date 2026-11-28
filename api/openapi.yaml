@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FundKit read API and unsigned transaction builder
-  version: 3.0.0-rc.6
+  version: 3.0.0-rc.7
   description: |
     Reads configured funds on one configured RPC chain. Builds unsigned user transactions.
     No signing, custody, transaction submission, arbitrary RPC forwarding or admin endpoints.

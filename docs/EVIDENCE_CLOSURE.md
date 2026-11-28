@@ -8,7 +8,7 @@ The required gate still comprises four workflows: `verify.yml`, `resilience.yml`
 
 The separate `candidate-packet.yml` workflow starts on push/dispatch, waits up to 55 minutes for pending required workflows, and stops immediately on a known failed gate. It is deliberately outside the required set to avoid waiting on its own completion. It downloads all eleven original artifact ZIPs by immutable artifact ID using Actions read permission, then invokes the same verifier used by an external reviewer.
 
-The output artifact `verified-fundkit-3.0-rc6-audit-packet` contains:
+The output artifact `verified-fundkit-3.0-rc7-audit-packet` contains:
 
 | Path | Meaning |
 | --- | --- |
@@ -17,7 +17,7 @@ The output artifact `verified-fundkit-3.0-rc6-audit-packet` contains:
 
 The report is published last and serves as the completion marker. It is never written for a failed collection. Existing output directories are not overwritten. The collector checks the live gate again before publication; a changed source or run set rejects the result. The verifier reads all ZIP members without general extraction and performs selected semantic checks, including source archive equality, dependency inventory, SMT queries, Slither review, fork matrix source hashes, local lifecycle evidence and symbolic controls.
 
-The packet verifies collected engineering evidence under trust in GitHub and the CI runners. It is not an independent rerun of every solver or log, a signature, or an auditor's opinion. `publicFundLifecycleVerified`, `independentAudit` and `productionApproved` remain false.
+The Cancun artifact additionally binds the economic mutation baseline, five expected failing test logs, original and mutated source hashes, and exact commit/tree/manifest/campaign hashes. The verifier reconstructs those hashes and validates the designated outcomes. The packet verifies collected engineering evidence under trust in GitHub and the CI runners. It is not an independent rerun of every solver or log, a signature, or an auditor's opinion. `publicFundLifecycleVerified`, `independentAudit` and `productionApproved` remain false.
 
 ## Reproduce from WSL2 or Linux
 
@@ -31,7 +31,7 @@ npm ci --ignore-scripts
 python3 -m unittest discover -s ci -p 'test_*.py'
 npm run test:validation
 npm run release:check
-npm run candidate:collect -- /private/fundkit-rc6-packet --wait-seconds 3300
+npm run candidate:collect -- /private/fundkit-rc7-packet --wait-seconds 3300
 ```
 
 Before accepting a packet, compare the full 40-character commit printed above with its `sourceCommit`. To reproduce an earlier packet, check out that exact commit with `git switch --detach` instead of the moving `origin/main` reference. The pre-consolidation rc.3 baseline and its run links are recorded in [RELEASE_STATUS.md](RELEASE_STATUS.md); those results do not qualify a later `main` commit.
@@ -41,7 +41,7 @@ Before accepting a packet, compare the full 40-character commit printed above wi
 An independently downloaded packet can be checked again on the same source checkout:
 
 ```bash
-npm run candidate:packet -- /private/fundkit-rc6-packet/raw /private/fundkit-rc6-rechecked.json
+npm run candidate:packet -- /private/fundkit-rc7-packet/raw /private/fundkit-rc7-rechecked.json
 ```
 
 The output report must not already exist. Review `sourceCommit`, `sourceTree`, `releaseManifestSha256`, artifact digests and their run IDs. Rechecking needs live GitHub metadata and unexpired artifacts; retaining a packet preserves the bytes but does not extend their availability in GitHub.

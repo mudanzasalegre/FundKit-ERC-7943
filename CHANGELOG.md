@@ -1,3 +1,12 @@
+# FundKit 3.0.0-rc.7 — Deep Adversarial Audit & Economic Security (internal)
+
+- Add seven multi-actor economic Solidity scenarios, including NAV shock, pending cash isolation, fee locks, atomic settlement failure, expiry, rounding and differential fuzzing of split redemption.
+- Correct queued SDK quotes to enforce the same uint256 gross redemption boundary as the Solidity manager.
+- Add exact-integer pinned-block economic diagnostics to operational reconciliation; distinguish cash coverage, reported custody coverage, pending redemption and incompatible reserve states from independent solvency.
+- Require five targeted Solidity mutations to be killed by specific executed tests in an isolated source copy; bind original and mutated source hashes and logs to the exact-commit Cancun artifact.
+- Expand negative controls for evidence substitution and mutation outcomes. Keep the eleven-archive verified packet and all existing gates.
+- Document residual economic risks and external audit scope. No changes to production Solidity, public deployment, independent audit opinion or production approval.
+
 # FundKit 3.0.0-rc.6 — Final Security Hardening
 
 - Prevent off-chain signature replay after revocation, including preemptive revocation before relay. Direct on-chain reapproval is retained.

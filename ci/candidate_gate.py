@@ -12,7 +12,7 @@ REPO = "mudanzasalegre/FundKit-ERC-7943"
 WORKFLOWS = {
     "verify.yml": ({"sdk", "forks (cancun)", "forks (osaka)", "forks (amsterdam)", "audit", "formal", "strict-privileges"}, {"fork-cancun", "fork-osaka", "fork-amsterdam", "security-analysis", "formal-smt-evidence"}),
     "resilience.yml": ({"postgres"}, {"resilient-local-evidence"}),
-    "release-candidate.yml": ({"reproducible-candidate", "symbolic", "broad-fee-symbolic"}, {"unsigned-fundkit-3.0-rc6-candidate", "symbolic-evidence", "broad-fee-symbolic-evidence"}),
+    "release-candidate.yml": ({"reproducible-candidate", "symbolic", "broad-fee-symbolic"}, {"unsigned-fundkit-3.0-rc7-candidate", "symbolic-evidence", "broad-fee-symbolic-evidence"}),
     "sepolia-readonly.yml": ({"preflight", "independent-endpoints"}, {"sepolia-readonly-evidence", "sepolia-independent-endpoint-evidence"}),
 }
 def require(ok, message):

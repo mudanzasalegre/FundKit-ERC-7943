@@ -48,7 +48,7 @@ def named_results(raw):
     text = re.sub(r"\x1b\[[0-9;]*m", "", raw.decode("utf-8", errors="strict"))
     require("Compiler run failed" not in text and "Compilation failed" not in text, "Compilation error is not a test result")
     passed = re.findall(r"(?m)^\[PASS\]\s+(test\w*)\(", text)
-    failed = re.findall(r"(?m)^\[FAIL(?:[^\]\r\n]*)\]\s+(test\w*)\(", text)
+    failed = re.findall(r"(?m)^\[FAIL[^\r\n]*\]\s+(test\w*)\(", text)
     return passed, failed, text
 
 

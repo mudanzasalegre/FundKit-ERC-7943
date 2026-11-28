@@ -7,7 +7,7 @@ async function load(path){const bytes=await readFile(path);assert(bytes.length<=
 async function main(){
  const paths=['RELEASE_MANIFEST.json','reports/glamsterdam-runs/amsterdam/institutional-evidence.json','reports/glamsterdam-runs/amsterdam/institutional-journal.json','reports/glamsterdam-runs/amsterdam/results.json','reports/glamsterdam-runs/amsterdam/postgres-operations.json','reports/institutional/load.json'];
  const rows=await Promise.all(paths.map(load)),[manifest,institutional,journal,smoke,pg,loadReport]=rows.map(x=>x.data);
- assert(manifest.release==='3.0.0-rc.6'&&manifest.status==='candidate-not-production-approved','Unexpected release');
+ assert(manifest.release==='3.0.0-rc.7'&&manifest.status==='candidate-not-production-approved','Unexpected release');
  assert(institutional.scope==='isolated-local-anvil'&&institutional.chainId==='31337'&&institutional.publicFundLifecycleVerified===false&&institutional.productionApproved===false&&institutional.reconciliation.ready&&institutional.journey.distinctRequests.length===4,'Missing local institutional validation');
  assert(journal.fundId.toLowerCase()===institutional.fundId&&journal.chainId==='31337','Journal mismatch');
  assert(smoke.hardfork==='amsterdam'&&smoke.passed>=37&&pg.localAnvil===true&&pg.independentNodes===false,'Missing local integration/SQL evidence');

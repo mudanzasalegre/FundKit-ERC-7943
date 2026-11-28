@@ -2,9 +2,9 @@
 
 ## Current evidence policy
 
-The current engineering candidate is `3.0.0-rc.6`, maintained on `main`. Current acceptance depends on fresh successful exact-commit workflow runs and the verified audit packet, not the presence of committed report files. Use [EVIDENCE_CLOSURE.md](../docs/EVIDENCE_CLOSURE.md) for collection and rechecking, and [RELEASE_STATUS.md](../docs/RELEASE_STATUS.md) for the verified pre-consolidation baseline.
+The current engineering candidate is `3.0.0-rc.7`, maintained on `main`. Current acceptance depends on fresh successful exact-commit workflow runs and the verified audit packet, not the presence of committed report files. Use [EVIDENCE_CLOSURE.md](../docs/EVIDENCE_CLOSURE.md) for collection and rechecking, and [RELEASE_STATUS.md](../docs/RELEASE_STATUS.md) for the verified pre-consolidation baseline.
 
-The `verified-fundkit-3.0-rc6-audit-packet` artifact contains `audit-packet.json` plus the eleven original ZIP archives under `raw/`. Check its source commit, tree, release manifest hash, run identities and archive digests against the checkout under review. A successful packet from an older commit does not qualify a newer `main` commit. Generated evidence remains scoped to its run and may expire from GitHub; retained bytes do not extend live artifact availability.
+The `verified-fundkit-3.0-rc7-audit-packet` artifact contains `audit-packet.json` plus the eleven original ZIP archives under `raw/`. Check its source commit, tree, release manifest hash, run identities and archive digests against the checkout under review. A successful packet from an older commit does not qualify a newer `main` commit. The Cancun archive includes the five targeted mutation logs and a summary, checked against the exact committed mutation catalog. Generated evidence remains scoped to its run and may expire from GitHub; retained bytes do not extend live artifact availability.
 
 The packet does not establish a public fund lifecycle, independent audit or production approval. This engineering collector always records those flags as false; separate external evidence and approval records must establish any later completion.
 

@@ -8,7 +8,7 @@
 
 FundKit is a modular Solidity toolkit for issuing and operating permissioned fund shares and other tokenized financial assets. It combines ERC-20/ERC-7943 share contracts, subscriptions and redemptions, signed valuation and custody reports, governance, a JavaScript SDK with TypeScript declarations, HTTP interfaces, financial reconciliation, and reproducible verification evidence.
 
-**Current package version: `3.0.0-rc.6` (Final Security Hardening, unaudited).** The deployment-dependent rc.4/rc.5 milestones are deferred, not passed. Review the [internal security findings and audit handoff](docs/FINAL_SECURITY_HARDENING.md). Production Solidity changed after rc.3; a fresh internal review of 157 static-analysis alerts and a dedicated adversarial campaign are recorded in the hardening handoff. The exact-commit CI and verified packet remain mandatory. `main` is the maintained integration branch for the consolidated project. This remains an **unaudited engineering candidate**: integrating the development history into `main` does not create a stable `3.0.0` release, approve production, or certify a public fund deployment. The current engineering evidence is the workflow results and verified artifact packet for the **exact commit being reviewed**. See [release status](docs/RELEASE_STATUS.md), [evidence closure](docs/EVIDENCE_CLOSURE.md), and the [security policy](SECURITY.md).
+**Current package version: `3.0.0-rc.7` (Deep Adversarial Audit & Economic Security, internal engineering candidate).** See [economic security review and mutation campaign](docs/ECONOMIC_SECURITY_REVIEW.md). This is preparation for independent audit, not an independently audited release. The deployment-dependent rc.4/rc.5 milestones are deferred, not passed. Review the [internal security findings and audit handoff](docs/FINAL_SECURITY_HARDENING.md). Production Solidity changed after rc.3; a fresh internal review of 157 static-analysis alerts and a dedicated adversarial campaign are recorded in the hardening handoff. The exact-commit CI and verified packet remain mandatory. No production Solidity has changed since the rc.6 source review; rc.7 adds cross-contract stress tests, an SDK arithmetic boundary correction, separate indicative NAV/cash/custody exposure diagnostics, and an artifact-bound Solidity mutation campaign. `main` is the maintained integration branch for the consolidated project. This remains an **unaudited engineering candidate**: integrating the development history into `main` does not create a stable `3.0.0` release, approve production, or certify a public fund deployment. The current engineering evidence is the workflow results and verified artifact packet for the **exact commit being reviewed**. See [release status](docs/RELEASE_STATUS.md), [evidence closure](docs/EVIDENCE_CLOSURE.md), and the [security policy](SECURITY.md).
 
 ## Contents
 
@@ -168,7 +168,7 @@ Each read verifies the chain, uses one block number for its component calls, and
 | Explicit wallet signing | `sendPrepared(signer, preparedTransaction)` |
 | Structured signatures | Permit, NAV, custody, and identity typed-data helpers |
 
-`prepare()` builds an unsigned payload. `sendPrepared()` requires an explicitly supplied signer and checks its chain, sender, destination, selector, canonical calldata, and zero native-currency value. Allowances are explicit amounts; the SDK rejects unlimited approvals. For existing queued requests, use `quoteRequest()` so the fee fixed at request creation is applied. Quotes are indicative and do not reserve liquidity or guarantee execution.
+`prepare()` builds an unsigned payload. `sendPrepared()` requires an explicitly supplied signer and checks its chain, sender, destination, selector, canonical calldata, and zero native-currency value. Allowances are explicit amounts; the SDK rejects unlimited approvals. For existing queued requests, use `quoteRequest()` so the fee fixed at request creation is applied. Quotes are indicative and do not reserve liquidity or guarantee execution. Queued redemption quotes reject a gross uint256 overflow even when subtracting a fee would make the net fit; this matches the manager's Math512 quotient boundary.
 
 See the [SDK guide](sdk/README.md), [TypeScript declarations](sdk/src/index.d.ts), and [deployment/integration guide](docs/SDK_API_DEPLOYMENT.md) for wallet examples and complete parameter definitions.
 
@@ -279,7 +279,7 @@ The operating API binds to loopback, requires `FUNDKIT_OPS_TOKEN` except for liv
 
 The resilient reader requires finalized blocks, except for explicit isolated local testing. Its initial session needs two matching available providers; recognized transport failure may permit a degraded two-of-three session. Observed contradictory valid data is never voted away, and the selected cohort stays fixed for that scan. Public certification replay and the Sepolia preflight impose the stricter requirement that **all configured providers** succeed.
 
-Restore validates the expected hash and binding, refuses an existing fund, and cannot restore a ready state. Fresh RPC reconciliation is required. Logical ledger backup does not replace database/WAL/PITR backup, encrypted offsite storage, or recovery drills. Load fixtures use real PostgreSQL with synthetic RPC and establish no production SLA, RPO, or RTO. See the [operational resilience guide](docs/OPERATIONAL_RESILIENCE.md) for limits and recovery procedures.
+Restore validates the expected hash and binding, refuses an existing fund, and cannot restore a ready state. Fresh RPC reconciliation is required. The reconciliation report includes an economic section with gross attested NAV exposure, available cash, separate custody-reported coverage gap, pending redemption gross and cash gap, and refunded/inconsistent share reserves. These are indicative pinned-block diagnostics, not an independent valuation, legal solvency opinion or liquidity guarantee. They do not add queued shares to supply a second time, or add custody reports to cash. Logical ledger backup does not replace database/WAL/PITR backup, encrypted offsite storage, or recovery drills. Load fixtures use real PostgreSQL with synthetic RPC and establish no production SLA, RPO, or RTO. See the [operational resilience guide](docs/OPERATIONAL_RESILIENCE.md) for limits and recovery procedures.
 
 ## Verification and CI
 
@@ -346,7 +346,7 @@ npm run candidate:packet -- /private/fundkit/verified-packet/raw /private/fundki
 npm run candidate:ci -- /private/fundkit/ci-gates.json
 ```
 
-Output files are create-only. Rechecking depends on live GitHub metadata and unexpired artifacts. `candidate:ci` checks metadata; `candidate:packet` checks original bytes and selected semantics. The packet trusts GitHub and its CI runners and does not independently rerun every proof. It remains unsigned and explicitly records `publicFundLifecycleVerified: false`, `independentAudit: false`, and `productionApproved: false`.
+Output files are create-only. Rechecking depends on live GitHub metadata and unexpired artifacts. `candidate:ci` checks metadata; `candidate:packet` checks original bytes and selected semantics. The Cancun fork archive also contains an exact-commit baseline and five targeted Solidity mutation logs: each intentionally altered control must compile and cause its designated test to fail; a compilation failure, missing test, timeout or surviving mutant does not qualify. The packet independently reconstructs mutant source hashes and validates the log digests and expected test outcomes. The packet trusts GitHub and its CI runners and does not independently rerun every proof. It remains unsigned and explicitly records `publicFundLifecycleVerified: false`, `independentAudit: false`, and `productionApproved: false`.
 
 ## Public testnet evidence
 
@@ -386,6 +386,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting. Suspected vulnerabilities should
 
 | Topic | Guide |
 | --- | --- |
+| Economic security and mutation testing | [Economic security review](docs/ECONOMIC_SECURITY_REVIEW.md), [prior governance hardening](docs/FINAL_SECURITY_HARDENING.md) |
 | Current release and evidence | [Release status](docs/RELEASE_STATUS.md), [Evidence closure and audit handoff](docs/EVIDENCE_CLOSURE.md), [Changelog](CHANGELOG.md) |
 | Consolidated development history | [Repository history, immutable branch heads, and pull requests](docs/REPOSITORY_HISTORY.md) |
 | Architecture and integration | [Architecture](docs/ARCHITECTURE.md), [SDK/API/deployment](docs/SDK_API_DEPLOYMENT.md), [Migration](docs/MIGRATION.md) |
