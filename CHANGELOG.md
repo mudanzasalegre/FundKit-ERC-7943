@@ -1,3 +1,11 @@
+# Cambios FundKit 2.5.0-rc.1
+
+- Persistencia PostgreSQL normalizada y validación de digest en base de datos, actualización de sufijos y fencing de escritores.
+- Quórum RPC de sesión fijo, discrepancias no toleradas y fallo degradado explícito.
+- Copia/restauración create-only, auditoría de incidentes, API de lectura y privilegios SQL separados.
+- Pruebas unitarias, integración PostgreSQL, simulación de fallos y smoke opcional con contratos Anvil.
+- Sin cambios de fuentes Solidity; revisión de seguridad histórica todavía pendiente.
+
 # Cambios FundKit 2.4.0-rc.1
 
 - Indexador por eventos, conciliación independiente de participaciones, solicitudes y reservas, persistencia y rollback controlado.

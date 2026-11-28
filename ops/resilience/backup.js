@@ -1,0 +1,8 @@
+import { createHash } from 'node:crypto';
+import { open,link,unlink,readFile,lstat } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { digest,replay,LIMITS } from '../ledger.js';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+export async function backupLedger(store,path){const snap=await store.load();const envelope={schemaVersion:1,sourceRevision:snap.revision,createdAt:new Date().toISOString(),ledgerSha:snap.ledgerSha,ledger:snap.ledger};const content=Buffer.from(JSON.stringify(envelope)+'\n');if(content.length>LIMITS.bytes)throw Error('Backup capacity exceeded');const temp=path+'.'+randomUUID()+'.tmp';let f;try{f=await open(temp,'wx',0o600);await f.writeFile(content);await f.sync();await f.close();f=null;await link(temp,path);return{sha256:sha(content),bytes:content.length,revision:snap.revision};}finally{if(f)await f.close().catch(()=>{});await unlink(temp).catch(()=>{});}}
+export async function readBackup(path,expectedSha,binding){if(typeof expectedSha!=='string'||! /^[0-9a-f]{64}$/.test(expectedSha))throw Error('Trusted backup SHA-256 required');const s=await lstat(path);if(!s.isFile()||s.isSymbolicLink()||s.size>LIMITS.bytes)throw Error('Invalid backup file');const data=await readFile(path);if(data.length>LIMITS.bytes||sha(data)!==expectedSha)throw Error('Backup SHA-256 mismatch');const env=JSON.parse(data.toString('utf8'));if(env.schemaVersion!==1||env.ledgerSha!==digest(env.ledger)||digest(env.ledger.binding)!==digest(binding))throw Error('Backup ledger or manifest mismatch');replay(env.ledger);return env.ledger;}
+export async function restoreLedger(store,path,expectedSha){const ledger=await readBackup(path,expectedSha,store.binding);return store.restore(ledger);}

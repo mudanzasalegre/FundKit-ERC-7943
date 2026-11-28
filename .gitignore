@@ -31,3 +31,7 @@ reports/slither.log
 
 operations-data/
 reports/sepolia/
+
+operations-backups/
+reports/resilience/
+*.pgpass

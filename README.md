@@ -1,4 +1,4 @@
-# FundKit 2.4.0-rc.1 — Institutional Testnet & Operations
+# FundKit 2.5.0-rc.1 — Operational Security & Resilience
 
 Kit independiente para emitir y administrar participaciones de fondos y otros activos financieros
 tokenizados. Incluye contratos Solidity, gobernanza, herramientas de despliegue, SDK JavaScript con
@@ -201,3 +201,7 @@ Consulta [alcance, hipótesis y propiedades](docs/FORMAL_VERIFICATION.md). Ejecu
 ## Operación institucional de testnet (2.4)
 
 Indexador financiero de solo lectura, conciliación por bloque canónico, checkpoints persistentes y recuperables, verificación de reservas y participaciones, API local de operaciones y métricas Prometheus. `npm run test:ops` valida el núcleo; `npm run ops:preflight -- config/deployment.sepolia.example.json` comprueba una configuración de testnet editada. `npm run ops:sync -- /private/deployment.json`, `npm run ops:watch -- /private/deployment.json` y `npm run ops:serve` utilizan el directorio privado `FUNDKIT_OPS_DIR`. Consulta [procedimiento, límites y respuesta a incidentes](docs/INSTITUTIONAL_TESTNET.md). Sin auditoría aprobada, sin despliegue público certificado ni autorización de producción.
+
+## Resiliencia operativa (2.5)
+
+Persistencia PostgreSQL con tablas normalizadas de checkpoints/eventos, escritura atómica con concesión temporal y generación, verificación de hashes, quórum RPC fijo por sesión, incidentes persistentes, API de lectura, copia y restauración sin sobrescritura. Consulta [Operational Security & Resilience](docs/OPERATIONAL_RESILIENCE.md). Ejecuta `npm run test:resilience` y, solo con dos bases PostgreSQL de prueba aisladas, `npm run test:postgres`. Sin aprobación de producción ni despliegue público certificado.

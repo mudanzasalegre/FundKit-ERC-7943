@@ -1,3 +1,7 @@
+# FundKit 2.5.0-rc.1 — Operational Security & Resilience
+
+Candidate, **not production-approved**. No Solidity source changes from 2.4. The PostgreSQL/RPC operating layer is additive; historical JSON mode remains for local testing. CI evidence belongs to the exact commit. No public fund deployment or independent audit is claimed. The mandatory Slither review gate remains unresolved. See OPERATIONAL_RESILIENCE.md.
+
 # FundKit 2.4.0-rc.1 — Institutional Testnet & Operations
 
 Candidate, **not production-approved**. No contract source changes from 2.3.0-rc.1. Financial reconciliation is bounded and relies on a trusted RPC, not a proof of legal custody or NAV. Public Sepolia preflight is read-only, distinct from a public-chain fund deployment. The previous static review remains unresolved. CI evidence must be checked against the exact commit; see INSTITUTIONAL_TESTNET.md.

@@ -1,4 +1,5 @@
 import { operationsSmoke } from '../ops/smoke.js';
+import { postgresSmoke } from '../ops/resilience/smoke.js';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import net from 'node:net';
@@ -200,6 +201,7 @@ try {
   check('Governance resumes the core and emergency getters track live state', !await emergency.transfersPaused() && !await emergency.fundOpsPaused() && !await emergency.oraclePaused() && await secondManager.paused());
   await attest(3);
   await operationsSmoke({provider,manifest,client,manager,asset,alice,aliceAddress,bobAddress,confirmed,check,reportDir});
+  if(process.env.FUNDKIT_RUN_PG_TESTS==='1') await postgresSmoke({provider,manifest,check,reportDir});
   await writeFile(resolve(reportDir, 'addons.manifest.json'), JSON.stringify(addon.manifest, null, 2) + '\n');
   await writeFile(resolve(reportDir, 'addons.wiring-plan.json'), JSON.stringify(plan, null, 2) + '\n');
   const final = { passed: assertions.length, assertions, gas: { templatesAndFactory: manifest.deployments.reduce((sum, item) => sum + BigInt(item.gasUsed), 0n), firstFund: manifest.fundCreation.gasUsed, secondFund: second.fundCreation.gasUsed, optionalModules: addon.deployments.reduce((sum, item) => sum + item.gasUsed, 0n) }, chainId: '31337', finalBlock: await provider.getBlockNumber(), finalSnapshot: await client.snapshot(), hardfork, pricingFingerprint:forkFingerprint, environment: 'Isolated Anvil; test-only asset; no public-chain deployment' };

@@ -144,7 +144,7 @@ export async function deployFundKit({ signer, input, artifactDir = resolve(root,
     if (code === '0x') throw new Error(`Missing fund module ${key}`);
     codeHashes[key] = keccak256(code);
   }
-  const manifest = toJSON({ schemaVersion: 1, kitVersion: '2.4.0-rc.1', evmTarget: 'cancun', chainId, deployer, factory: factoryAddress, registry: registryAddress, templates, compiler: '0.8.39', createdAt: new Date().toISOString(), configuration: config, fundCreation: { transactionHash: receipt.hash, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, gasUsed: receipt.gasUsed, effectiveGasPrice: receipt.gasPrice, runtimeCodeHashes: codeHashes }, deployments: records, funds: [fund], status: 'configured_paused' });
+  const manifest = toJSON({ schemaVersion: 1, kitVersion: '2.5.0-rc.1', evmTarget: 'cancun', chainId, deployer, factory: factoryAddress, registry: registryAddress, templates, compiler: '0.8.39', createdAt: new Date().toISOString(), configuration: config, fundCreation: { transactionHash: receipt.hash, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, gasUsed: receipt.gasUsed, effectiveGasPrice: receipt.gasPrice, runtimeCodeHashes: codeHashes }, deployments: records, funds: [fund], status: 'configured_paused' });
   await checkpoint(manifest);
   return manifest;
 }

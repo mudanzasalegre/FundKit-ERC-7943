@@ -1,11 +1,16 @@
 {
-  "release": "2.4.0-rc.1",
+  "release": "2.5.0-rc.1",
   "status": "candidate-not-production-approved",
   "files": [
     {
       "path": ".env.example",
       "bytes": 1189,
       "sha256": "8e4569da6c916aef2c6d1e2cfdfd41a8286f61e730012af55391c9945255ff4b"
+    },
+    {
+      "path": ".github/workflows/resilience.yml",
+      "bytes": 3063,
+      "sha256": "49ba0aa6d75b0c847967c741505d069e696ccd1e782eb4ec3c2e1332d25a1c67"
     },
     {
       "path": ".github/workflows/sepolia-readonly.yml",
@@ -19,13 +24,13 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 449,
-      "sha256": "93fb0985d4f8e731e46c723631151228aee4065f84eb708b0a7ab0984d44a329"
+      "bytes": 499,
+      "sha256": "5211bedee155862435a729023c49a46fbe0f1b9d3561fc849b0711dcda9de72b"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3701,
-      "sha256": "719eb5d0a8d7c1eac38800097a891d2c7ff3b6aeb400a55a460bcb8281f6c4b5"
+      "bytes": 4251,
+      "sha256": "f0a90d7c9c8266b40acfab88b108343071654eda7c6b326790d2e09e260e6407"
     },
     {
       "path": "LICENSE",
@@ -34,8 +39,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13102,
-      "sha256": "b463c1acd6d7ccfdddf18e8809ce38280a33a476e06d4afac787128dac8ebb65"
+      "bytes": 13658,
+      "sha256": "73e6215aa744eef8bd88a0056ab27c0827fa065d43c235938542e694248284ba"
     },
     {
       "path": "api/README.md",
@@ -45,7 +50,7 @@
     {
       "path": "api/openapi.yaml",
       "bytes": 9315,
-      "sha256": "47a736cdd49c26520b12c02d093c4e00e2ca4c4ca6063c65267365f87d716cf3"
+      "sha256": "82822f25db08c29f21e44dcc581b6e32e42db7f4ebfc77705dd3e65b57377f7e"
     },
     {
       "path": "api/server.js",
@@ -143,9 +148,14 @@
       "sha256": "88c43f0b42a65fb3219c7f8dbc452e271c71e5c8b4b3dc5c5cb6ca5b659d865a"
     },
     {
+      "path": "docs/OPERATIONAL_RESILIENCE.md",
+      "bytes": 7747,
+      "sha256": "854abd51d0cdb9591b1d6027f28a160492db03b4bd7518645284704ff738fcf1"
+    },
+    {
       "path": "docs/RELEASE_STATUS.md",
-      "bytes": 2721,
-      "sha256": "c177410b39d248dceb76cb53a8b9a074a98e74779c19585b403312137988cba7"
+      "bytes": 3140,
+      "sha256": "7e40fb531181b07a9602ba0b6d68af27cc40dbc536724fd10f07bd38a1b7123e"
     },
     {
       "path": "docs/SDK_API_DEPLOYMENT.md",
@@ -393,6 +403,66 @@
       "sha256": "486e123e15d8f06c1e246ab18b0a1108c4a8667a9aedda7806313bb1d0982101"
     },
     {
+      "path": "ops/resilience/backup.js",
+      "bytes": 1740,
+      "sha256": "7ddb5d534c9a2b5cb30e9e87e0c97fe3f66153ab4198fb70b3905bfd5113ae82"
+    },
+    {
+      "path": "ops/resilience/cli.js",
+      "bytes": 3567,
+      "sha256": "dba1ade193566fcd071886878ac78b4deb06f679f1919240999f248c5a24f2da"
+    },
+    {
+      "path": "ops/resilience/postgres.js",
+      "bytes": 3708,
+      "sha256": "b2954634ecf71839e393bbb94a5191a3100a496a3e1b2a593026f1e38470ff63"
+    },
+    {
+      "path": "ops/resilience/psql.js",
+      "bytes": 3559,
+      "sha256": "14b1ab5fae3ad421fefa7b0288ff15cc8e788363547027d30da2d0731b7190d4"
+    },
+    {
+      "path": "ops/resilience/quorum.js",
+      "bytes": 4830,
+      "sha256": "d3aa220086583e4e6f2ff9e6b60c2c065dfc993846243373ff69e909ac7dcda1"
+    },
+    {
+      "path": "ops/resilience/runner.js",
+      "bytes": 878,
+      "sha256": "c4b0920b428e202aa5fe986125a8beee7f478baa1babf54a61dd44e1de91adb2"
+    },
+    {
+      "path": "ops/resilience/smoke.js",
+      "bytes": 2506,
+      "sha256": "4df7740f5f48ec7ec54896508ee34d96882d348ca7988b9bf0fdcbee5c897c20"
+    },
+    {
+      "path": "ops/resilience/sql/001_schema.sql",
+      "bytes": 14660,
+      "sha256": "929967b5787e9814e2234bddcc6086be0a240894e9ea6dad4010b53caa4ea95b"
+    },
+    {
+      "path": "ops/resilience/sql/002_grants.sql",
+      "bytes": 783,
+      "sha256": "4fdf754820850f0efe2874608eb97870aaa715ad8e809048022415e1b238316a"
+    },
+    {
+      "path": "ops/resilience/test/fixtures.js",
+      "bytes": 2432,
+      "sha256": "da44dc09485b58384504d8c3383b943557082e45f90b1037e76286bf8d20e019"
+    },
+    {
+      "path": "ops/resilience/test/postgres.integration.js",
+      "bytes": 6137,
+      "sha256": "78f5e8c5cd1a9f49faa11b34ad25d4f3ef97f20a39753762b820e2879adac9d2"
+    },
+    {
+      "path": "ops/resilience/test/resilience.test.js",
+      "bytes": 8536,
+      "sha256": "9f940f25d8163ba87ecc08d218e81af44cafebb5c4834f7a6685389089c1a37f"
+    },
+    {
       "path": "ops/run.js",
       "bytes": 1146,
       "sha256": "7aceb56af36ae6963c5777f2cfd83d7f13577e0186dcdce35e1e3d588ff401cc"
@@ -404,8 +474,8 @@
     },
     {
       "path": "ops/server.js",
-      "bytes": 3246,
-      "sha256": "45a67a8aa60cb3eef9276e767950fb04256c3f5c30063151ef51a1262c5919f1"
+      "bytes": 4127,
+      "sha256": "6dfa773832d21c8405cc92d606ddde97442934397ecafc010175e935e7c061bc"
     },
     {
       "path": "ops/smoke.js",
@@ -430,12 +500,12 @@
     {
       "path": "package-lock.json",
       "bytes": 16450,
-      "sha256": "31dcbdec809c278fa1a500a57d603214f9e542a47b67390a13642713bed5f935"
+      "sha256": "41f45ea3430465d812997c2af10ec1b32ed0444198c28a4c15078f878330e2ab"
     },
     {
       "path": "package.json",
-      "bytes": 1651,
-      "sha256": "0fdbc379f6750d942489293fd5d66bd96ac742aa662dc964ffc8cacef4047a00"
+      "bytes": 2147,
+      "sha256": "7ec8387c3f18c6c713d1ed110a6e7fa8be5ce7dd63f29852acea5bb9ce4ec6cb"
     },
     {
       "path": "reports/README.md",
@@ -525,7 +595,7 @@
     {
       "path": "scripts/deploy.js",
       "bytes": 16492,
-      "sha256": "7290ecd11783f86366bbb1474a2f09127c930f7fd9fcc4b2da1977f6bbcdf409"
+      "sha256": "ca1aa367bd79e7f3ea5ae527e758833a63d873ee723c14fc17f17f0a660073db"
     },
     {
       "path": "scripts/export-abis.js",
@@ -544,8 +614,8 @@
     },
     {
       "path": "scripts/smoke-local.js",
-      "bytes": 21969,
-      "sha256": "9ac81e0fe3cf74ab286287326857efaacd12f878006a9ff2bbbe53318fc9f1b8"
+      "bytes": 22132,
+      "sha256": "d2e54386c9b30175654e2a919b63ce5459cc6237d06e3769ae94727b3318565b"
     },
     {
       "path": "scripts/tx-policy.js",
@@ -555,7 +625,7 @@
     {
       "path": "scripts/verify-glamsterdam.js",
       "bytes": 4035,
-      "sha256": "3e5d7e229c1c88f16e0807f49f3225556f5c503cd0ff718f48c857bc79218a45"
+      "sha256": "8d7ee4f8d9a54e67345b2ac283b87cf6bf45a07bac7dd1c057c5205d6ee15f08"
     },
     {
       "path": "sdk/README.md",

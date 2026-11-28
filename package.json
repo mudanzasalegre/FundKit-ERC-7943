@@ -1,8 +1,8 @@
 {
   "name": "@fundkit/toolkit",
-  "version": "2.4.0-rc.1",
+  "version": "2.5.0-rc.1",
   "private": true,
-  "description": "FundKit financial RWA contracts, SDK, read-only API, deployment and institutional testnet operations",
+  "description": "FundKit financial RWA contracts, SDK, institutional testnet operations and resilient PostgreSQL/RPC infrastructure",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -15,7 +15,7 @@
   },
   "scripts": {
     "build:abis": "node scripts/export-abis.js",
-    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js ops/test/*.test.js",
+    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js ops/test/*.test.js ops/resilience/test/*.test.js",
     "test:sdk": "node --test sdk/test/*.test.js",
     "test:api": "node --test api/test/*.test.js",
     "api": "node api/server.js",
@@ -34,7 +34,14 @@
     "ops:sync": "node ops/cli.js sync",
     "ops:watch": "node ops/cli.js watch",
     "ops:serve": "node ops/cli.js serve",
-    "ops:preflight": "node ops/sepolia-preflight.js"
+    "ops:preflight": "node ops/sepolia-preflight.js",
+    "test:resilience": "node --test ops/resilience/test/*.test.js",
+    "test:postgres": "node --test ops/resilience/test/postgres.integration.js",
+    "resilience:sync": "node ops/resilience/cli.js sync",
+    "resilience:watch": "node ops/resilience/cli.js watch",
+    "resilience:serve": "node ops/resilience/cli.js serve",
+    "resilience:backup": "node ops/resilience/cli.js backup",
+    "resilience:restore": "node ops/resilience/cli.js restore"
   },
   "dependencies": {
     "ethers": "6.17.0"

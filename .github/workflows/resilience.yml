@@ -1,0 +1,76 @@
+name: FundKit operational resilience
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: isolated-ci-only
+          POSTGRES_DB: fundkit_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d fundkit_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGDATABASE: fundkit_test
+      PGUSER: fundkit_worker
+      PGSSLMODE: disable
+      FUNDKIT_PG_LOCAL_TEST: '1'
+      FUNDKIT_RUN_PG_TESTS: '1'
+      FUNDKIT_TEST_PG_RESTORE_DB: fundkit_restore_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Isolated PostgreSQL schema and separate roles
+        run: |
+          command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+          umask 077
+          for role in postgres fundkit_worker fundkit_reader fundkit_backup fundkit_restore; do
+            printf '127.0.0.1:5432:*:%s:isolated-ci-only\n' "$role" >> "$RUNNER_TEMP/fundkit.pgpass"
+          done
+          export PGPASSFILE="$RUNNER_TEMP/fundkit.pgpass"
+          echo "PGPASSFILE=$PGPASSFILE" >> "$GITHUB_ENV"
+          PGUSER=postgres psql -X -w -v ON_ERROR_STOP=1 <<'SQL'
+          SHOW server_version;
+          CREATE ROLE fundkit_worker LOGIN NOINHERIT PASSWORD 'isolated-ci-only';
+          CREATE ROLE fundkit_reader LOGIN NOINHERIT PASSWORD 'isolated-ci-only';
+          CREATE ROLE fundkit_backup LOGIN NOINHERIT PASSWORD 'isolated-ci-only';
+          CREATE ROLE fundkit_restore LOGIN NOINHERIT PASSWORD 'isolated-ci-only';
+          CREATE DATABASE fundkit_restore_test;
+          SQL
+          for db in fundkit_test fundkit_restore_test; do
+            PGUSER=postgres PGDATABASE="$db" psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/001_schema.sql
+            PGUSER=postgres PGDATABASE="$db" psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/002_grants.sql
+          done
+      - run: npm ci
+      - run: npm run test:resilience
+      - run: npm run test:postgres
+      - name: Actual FundKit contracts + PostgreSQL on local Amsterdam
+        env:
+          FUNDKIT_TEST_HARDFORK: amsterdam
+          FUNDKIT_GAS_MODE: amsterdam
+        run: |
+          forge build
+          npm run build:abis
+          npm run smoke
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: resilient-local-evidence
+          path: reports/glamsterdam-runs/amsterdam/
+          if-no-files-found: ignore
