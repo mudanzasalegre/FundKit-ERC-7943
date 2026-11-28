@@ -32,6 +32,7 @@ line_length = 110
 
 # Experimental compiler target, not the default production bytecode.
 [profile.amsterdam]
+experimental = true
 evm_version = "amsterdam"
 out = "out-amsterdam"
 cache_path = "cache-amsterdam"

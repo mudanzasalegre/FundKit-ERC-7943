@@ -119,8 +119,8 @@
     },
     {
       "path": "docs/RELEASE_STATUS.md",
-      "bytes": 1424,
-      "sha256": "bc120669c0e4a8882e8d1bd52a47e0f0db5b87541828b3f3a314e81eb590f67f"
+      "bytes": 1904,
+      "sha256": "6066208ae522f56e78b7928ade9b5ae6cdf7940408d7c35767ca2f1fe6f9d99b"
     },
     {
       "path": "docs/SDK_API_DEPLOYMENT.md",
@@ -144,8 +144,8 @@
     },
     {
       "path": "foundry.toml",
-      "bytes": 633,
-      "sha256": "415efec89eaaffb8b31a14b8f70de37b0aa23e247b1aac760cb07e0dbcd6bd40"
+      "bytes": 653,
+      "sha256": "57b5d849e65191500ed34ff1c3ac7c3b5fc2e399859826f17e8d346491f746c1"
     },
     {
       "path": "lib/forge-std/LICENSE-APACHE",
@@ -459,8 +459,8 @@
     },
     {
       "path": "scripts/verify-glamsterdam.js",
-      "bytes": 4010,
-      "sha256": "4ec410b5c3b5284c053d767a50962b6a3326dc3942a52759d2240c43ba39a181"
+      "bytes": 4029,
+      "sha256": "27c220f782ffc9dcb1d4733161814350b10b5617d515b75feea6d78cd51cd2d3"
     },
     {
       "path": "sdk/README.md",

@@ -32,9 +32,9 @@ try {
   run('Regenerate portable ABIs',process.execPath,['scripts/export-abis.js']);
   for(const fork of selected){
     const dir=resolve(reportDir,fork);rmSync(dir,{recursive:true,force:true});
-    // Forge uses the named EVM target for compilation and execution. The smoke test below instead
-    // uses identical Cancun bytecode in all three Anvil execution environments.
-    run(`Solidity tests (${fork})`,'forge',['test','--evm-version',fork,'--out',`out-fork-${fork}`,'--cache-path',`cache-fork-${fork}`,'--fuzz-seed','7943212026'],{FOUNDRY_PROFILE:'ci'});
+    // Compile portable bytecode; select the execution hardfork independently of solc.
+    // Amsterdam compilation is experimental and is not required for compatible bytecode.
+    run(`Solidity tests (${fork})`,'forge',['test','--evm-version','cancun','--hardfork',fork,'--out',`out-fork-${fork}`,'--cache-path',`cache-fork-${fork}`,'--fuzz-seed','7943212026'],{FOUNDRY_PROFILE:'ci'});
     run(`Portable bytecode integration (${fork})`,process.execPath,['scripts/smoke-local.js'],{FUNDKIT_TEST_HARDFORK:fork,FUNDKIT_GAS_MODE:fork==='amsterdam'?'amsterdam':'portable',FUNDKIT_GAS_MARGIN_BPS:'2000',FUNDKIT_RECEIPT_FINALITY:'confirmations',FUNDKIT_CONFIRMATIONS:'1'});
     const evidence=JSON.parse(readFileSync(resolve(dir,'results.json'),'utf8'));
     const probe=JSON.parse(readFileSync(resolve(dir,'fork-pricing.json'),'utf8'));

@@ -11,3 +11,7 @@ Release gates:
 - public testnet integration with an authorized funded test wallet, followed by independent review and an operational custody/valuation plan.
 
 No credentials, no mainnet transaction, no automatic production tag. A successful standalone test run or a positive RPC probe is not full fork compatibility. Previous accounting scope limits (queued redemption + yield disabled; performance fees only for supported closed periods) remain.
+
+## CI correction
+
+The initial portable build and 65 SDK/API tests passed in GitHub Actions. The first Amsterdam job failed at solc's experimental compiler gate. The full fork matrix now compiles Cancun bytecode and selects the runtime hardfork separately via `forge test --hardfork`; the optional Amsterdam compiler profile explicitly enables experimental mode. Results must be measured on the new commit. No change to production Solidity or audited classifications in this fix.
