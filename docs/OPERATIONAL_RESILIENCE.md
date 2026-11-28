@@ -19,6 +19,7 @@ Create a dedicated UTF-8 database and four LOGIN NOINHERIT roles named fundkit_w
 ```bash
 psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/001_schema.sql
 psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/002_grants.sql
+psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/003_ready_guard.sql
 ```
 
 Use PostgreSQL environment PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSFILE, PGSSLROOTCERT and PGSSLMODE=verify-full. Restrict passfile permissions (0600 POSIX), keep outside repo. Do not place credentials in arguments, Git, reports or shell history. The local JSON mode remains for legacy demo use; choose the new resilience CLI explicitly.
@@ -47,3 +48,7 @@ Set FUNDKIT_OPS_TOKEN to a random 32+ character secret in the service's private 
 ## Verification
 
 npm run test:resilience is dependency-free unit/fault injection; npm run test:postgres requires the explicit isolated local test database pair and separate roles (see .github/workflows/resilience.yml). Never point it at a real database. The workflow tests database transactions and grants, exclusive/expired leases, failure recovery, backup/restore, and a real local Amsterdam FundKit lifecycle through PostgreSQL. Local Anvil smoke uses two readers of one node to test consistency plumbing, not independent-node deployment. The unchanged Solidity/SMT/fork matrix and mandatory static review remain separate checks. Public Sepolia preflight remains read-only. No funded public wallets, production deployment, independent security audit, or performance certification supplied.
+
+## 2.6 migration
+
+Apply 003 once to an existing 2.5 database as schema owner during an approved maintenance window. Stop workers and wait for active leases. Migration refuses active writers, fences expired generations and invalidates previous readiness while retaining ledger history/revision. Re-run reconciliation before restoring operational readiness. The trigger binds a ready report to the persisted head hash, all twelve true financial checks and actual event/request counts. This is defense in depth against inconsistent report construction; it cannot prove that a trusted worker or RPC is truthful.

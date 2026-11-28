@@ -1,0 +1,76 @@
+name: FundKit audit and release engineering
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproducible-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - name: Manifest, dependency policy and negative controls
+        run: |
+          python3 -m unittest discover -s ci -p test_release.py
+          python3 ci/release_bundle.py check
+          python3 ci/release_bundle.py bundle
+      - name: Fetch and verify pinned Foundry distribution
+        run: |
+          mkdir -p "$RUNNER_TEMP/fk-foundry"
+          curl -fLsS --proto '=https' --tlsv1.2 --retry 2 https://github.com/foundry-rs/foundry/releases/download/v1.10.1/foundry_v1.10.1_linux_amd64.tar.gz -o "$RUNNER_TEMP/foundry.tar.gz"
+          printf '%s  %s\n' '577ba5548f74748c7e75bd324a98084b8812b1a34001b5c9527c832975ad06bc' "$RUNNER_TEMP/foundry.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/foundry.tar.gz" -C "$RUNNER_TEMP/fk-foundry"
+          echo "$RUNNER_TEMP/fk-foundry" >> "$GITHUB_PATH"
+      - name: Rebuild exact source twice and record actual dependency evidence
+        env:
+          FOUNDRY_PROFILE: default
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=low --json > reports/release-candidate/npm-audit.json
+          npm ls --all --json > reports/release-candidate/npm-installed.json
+          forge build --force --out out-release-a --cache-path cache-release-a
+          printf '%s  %s\n' 'b8b0642d46838575d3177628b685564b52f51f2aee546cb4dce781951d23c666' "$HOME/.svm/0.8.39/solc-0.8.39" | sha256sum -c -
+          forge build --force --out out-release-b --cache-path cache-release-b
+          python3 ci/build_fingerprint.py out-release-a out-release-b reports/release-candidate/build-fingerprints.json
+          { forge --version; "$HOME/.svm/0.8.39/solc-0.8.39" --version; node --version; npm --version; python3 --version; } > reports/release-candidate/toolchain.txt
+          git diff --exit-code -- .
+          cd reports/release-candidate
+          sha256sum FundKit-2.6.0-rc.1.zip sbom.cdx.json provenance.json build-fingerprints.json npm-audit.json npm-installed.json toolchain.txt > SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-fundkit-2.6-candidate
+          path: reports/release-candidate/
+          if-no-files-found: error
+  symbolic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FOUNDRY_PROFILE: default
+      FOUNDRY_DYNAMIC_TEST_LINKING: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Run actual Math512 symbolic bytecode harness and negative control
+        run: |
+          mkdir -p reports/symbolic
+          python3 -m venv .symbolic-venv
+          .symbolic-venv/bin/pip install -r formal/requirements-symbolic.txt --report reports/symbolic/install.json
+          .symbolic-venv/bin/pip check
+          .symbolic-venv/bin/pip freeze > reports/symbolic/installed.txt
+          forge test --match-path 'test/audit/MathSymbolic.t.sol'
+          python3 ci/check_symbolic.py "$PWD/.symbolic-venv/bin/halmos"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: symbolic-evidence
+          path: reports/symbolic/
+          if-no-files-found: warn

@@ -71,6 +71,24 @@ test('PostgreSQL end-to-end: commit, rollback, fencing, role separation, outage,
    assert.equal(report.ready,true);assert.equal(report.resilience.degraded,true);
    assert((await read.incidents()).some(x=>x.code==='RPC_DEGRADED'));
  });
+ await t.test('SQL readiness guard rejects wrong canonical hash and missing financial checks atomically',async()=>{
+   const prior=await worker.load(),report=await read.readReport();
+   assert.equal(report.ready,true);
+   const lease=await worker.acquire();
+   for(const malformed of [
+     {...report,head:{...report.head,hash:'0x'+'f'.repeat(64)}},
+     {...report,checks:{...report.checks,SUPPLY_MATCH:false}},
+     {...report,checks:{}},
+     {...report,counts:{...report.counts,events:report.counts.events+1}}
+   ]){
+     await assert.rejects(worker.commit(lease,prior,prior.ledger,malformed),/DB_QUERY_FAILED/);
+     assert.equal((await worker.load()).revision,prior.revision);
+     assert.equal((await worker.load()).ledgerSha,prior.ledgerSha);
+     assert.equal((await read.readReport()).ready,false);
+   }
+   await worker.commit(lease,prior,prior.ledger,report);
+   assert.equal((await read.readReport()).ready,true);
+ });
  await t.test('backup restores only into a new database and cannot inherit readiness',async()=>{
    const dir=await mkdtemp(join(tmpdir(),'fundkit-pg-recovery-'));
    try{

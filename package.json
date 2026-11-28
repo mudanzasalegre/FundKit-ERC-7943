@@ -1,8 +1,8 @@
 {
   "name": "@fundkit/toolkit",
-  "version": "2.5.0-rc.1",
+  "version": "2.6.0-rc.1",
   "private": true,
-  "description": "FundKit financial RWA contracts, SDK, institutional testnet operations and resilient PostgreSQL/RPC infrastructure",
+  "description": "FundKit financial RWA contracts, SDK, institutional operations and audit/release engineering",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -41,7 +41,11 @@
     "resilience:watch": "node ops/resilience/cli.js watch",
     "resilience:serve": "node ops/resilience/cli.js serve",
     "resilience:backup": "node ops/resilience/cli.js backup",
-    "resilience:restore": "node ops/resilience/cli.js restore"
+    "resilience:restore": "node ops/resilience/cli.js restore",
+    "test:release": "python3 -m unittest discover -s ci -p test_release.py",
+    "release:check": "python3 ci/release_bundle.py check",
+    "release:bundle": "python3 ci/release_bundle.py bundle",
+    "test:symbolic": "python3 ci/check_symbolic.py"
   },
   "dependencies": {
     "ethers": "6.17.0"

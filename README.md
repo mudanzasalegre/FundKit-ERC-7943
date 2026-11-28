@@ -1,4 +1,4 @@
-# FundKit 2.5.0-rc.1 — Operational Security & Resilience
+# FundKit 2.6.0-rc.1 — Audit & Release Engineering
 
 Kit independiente para emitir y administrar participaciones de fondos y otros activos financieros
 tokenizados. Incluye contratos Solidity, gobernanza, herramientas de despliegue, SDK JavaScript con
@@ -205,3 +205,7 @@ Indexador financiero de solo lectura, conciliación por bloque canónico, checkp
 ## Resiliencia operativa (2.5)
 
 Persistencia PostgreSQL con tablas normalizadas de checkpoints/eventos, escritura atómica con concesión temporal y generación, verificación de hashes, quórum RPC fijo por sesión, incidentes persistentes, API de lectura, copia y restauración sin sobrescritura. Consulta [Operational Security & Resilience](docs/OPERATIONAL_RESILIENCE.md). Ejecuta `npm run test:resilience` y, solo con dos bases PostgreSQL de prueba aisladas, `npm run test:postgres`. Sin aprobación de producción ni despliegue público certificado.
+
+## Audit & Release Engineering (2.6)
+
+Revisión interna incremental de los 158 avisos de Slither con evidencia individual y bloqueo por fuente/configuración, análisis simbólico acotado de Math512, comprobaciones SQL de readiness, política de dependencias, SBOM CycloneDX y ZIP reproducible con huellas de compilación. Ejecuta `npm run test:release`, `npm run release:check` y `npm run release:bundle`. Consulta [Audit & Release Engineering](docs/AUDIT_RELEASE_ENGINEERING.md). El resultado sigue siendo una candidata no firmada y no aprobada para producción.

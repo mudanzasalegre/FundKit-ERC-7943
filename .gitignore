@@ -35,3 +35,11 @@ reports/sepolia/
 operations-backups/
 reports/resilience/
 *.pgpass
+
+.symbolic-venv/
+out-release-*/
+cache-release-*/
+reports/release-candidate/
+reports/symbolic/
+reports/audit-install.json
+reports/audit-freeze.txt

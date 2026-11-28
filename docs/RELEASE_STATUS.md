@@ -1,3 +1,7 @@
+# FundKit 2.6.0-rc.1 — Audit & Release Engineering
+
+Candidate, **not production-approved**. The updated Slither triage is an incremental internal engineering review of exact source deltas, not an independent audit. Passing the fresh gate requires a matching analyzer/configuration/source and individual dispositions. No Solidity production source changes from 2.5. The SQL migration requires an approved maintenance window and new reconciliation. Candidate artifacts are unsigned. Public testnet fund deployment and independent audit remain outstanding. See AUDIT_RELEASE_ENGINEERING.md and exact-commit CI.
+
 # FundKit 2.5.0-rc.1 — Operational Security & Resilience
 
 Candidate, **not production-approved**. No Solidity source changes from 2.4. The PostgreSQL/RPC operating layer is additive; historical JSON mode remains for local testing. CI evidence belongs to the exact commit. No public fund deployment or independent audit is claimed. The mandatory Slither review gate remains unresolved. See OPERATIONAL_RESILIENCE.md.

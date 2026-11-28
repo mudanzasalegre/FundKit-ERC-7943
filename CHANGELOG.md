@@ -1,3 +1,11 @@
+# Cambios FundKit 2.6.0-rc.1
+
+- Revisión incremental trazable de 158 hallazgos y sus fuentes/configuración exactas; 19 identidades reubicadas sin hallazgo semántico nuevo.
+- Refuerzo del gate de Slither, procedencia de análisis y pruebas de mutación del gate.
+- Migración PostgreSQL 003: hash de bloque, comprobaciones financieras completas y recuentos del historial obligatorios para readiness.
+- Análisis simbólico de Math512 con control negativo; dependencias y herramientas fijadas, SBOM, ZIP determinista y verificación de compilación reproducible.
+- No modifica los contratos Solidity de producción; revisión externa y despliegue público siguen pendientes.
+
 # Cambios FundKit 2.5.0-rc.1
 
 - Persistencia PostgreSQL normalizada y validación de digest en base de datos, actualización de sufijos y fencing de escritores.

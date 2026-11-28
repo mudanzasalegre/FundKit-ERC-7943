@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 25
     services:
       postgres:
-        image: postgres:16
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
         env:
           POSTGRES_PASSWORD: isolated-ci-only
           POSTGRES_DB: fundkit_test
@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: '22'
+          node-version: '22.23.5'
           cache: npm
       - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
         with:
@@ -56,8 +56,9 @@ jobs:
           for db in fundkit_test fundkit_restore_test; do
             PGUSER=postgres PGDATABASE="$db" psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/001_schema.sql
             PGUSER=postgres PGDATABASE="$db" psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/002_grants.sql
+            PGUSER=postgres PGDATABASE="$db" psql -X -w -v ON_ERROR_STOP=1 -f ops/resilience/sql/003_ready_guard.sql
           done
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run test:resilience
       - run: npm run test:postgres
       - name: Actual FundKit contracts + PostgreSQL on local Amsterdam
