@@ -1,6 +1,6 @@
 {
   "name": "@fundkit/toolkit",
-  "version": "2.2.0-rc.3",
+  "version": "2.3.0-rc.1",
   "private": true,
   "description": "FundKit financial RWA contracts, SDK, read-only API and deployment tools",
   "type": "module",
@@ -27,7 +27,9 @@
     "attest": "node scripts/attest.js",
     "test:glamsterdam:unit": "node --test sdk/test/glamsterdam-policy.test.js sdk/test/runtime-code.test.js sdk/test/fork-readiness.test.mjs",
     "test:glamsterdam": "node scripts/verify-glamsterdam.js",
-    "rpc:glamsterdam": "node scripts/check-glamsterdam-rpc.mjs"
+    "rpc:glamsterdam": "node scripts/check-glamsterdam-rpc.mjs",
+    "verify:formal": "python3 formal/verify.py",
+    "verify:vectors": "python3 formal/vectors.py --check"
   },
   "dependencies": {
     "ethers": "6.17.0"

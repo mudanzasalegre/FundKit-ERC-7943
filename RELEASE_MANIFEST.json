@@ -1,6 +1,6 @@
 {
-  "release": "2.2.0-rc.3",
-  "status": "candidate_unverified_solidity",
+  "release": "2.3.0-rc.1",
+  "status": "candidate-not-production-approved",
   "files": [
     {
       "path": ".env.example",
@@ -9,18 +9,18 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 2707,
-      "sha256": "08441b4412ddc5b3f6fd89f9367aaa5d73b2843f243297b4094312886eaf4a64"
+      "bytes": 4168,
+      "sha256": "af6bcd960b9d32ff09289cda64c579f3d678b7f16f6ca7840332ebe1c6871c18"
     },
     {
       "path": ".gitignore",
-      "bytes": 316,
-      "sha256": "9ca9dad305e1652293face7f31dc61d65aa8b771e9a364028f437d9c1a2204d0"
+      "bytes": 414,
+      "sha256": "db968ef105268af20a475c69a0d7220e9d3fc87b40fd8cd49b35cbba8cbb514e"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2859,
-      "sha256": "2a6ff212154c82241fae8452a074366bbf0954bc926f6e7d642cd82d2bf00540"
+      "bytes": 3255,
+      "sha256": "8da44692580ff698c21d685360059b297963c0140e32b77f32c2842c411639a2"
     },
     {
       "path": "LICENSE",
@@ -29,8 +29,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11946,
-      "sha256": "1b4063934f23b5f5c21f5adc3ea4a5ae41fc61874b48ff541f1685425f2d8c40"
+      "bytes": 12335,
+      "sha256": "9cf78a5e6340a287cb0b2b291521cbc09b09df9b83eb16a8779ac6d9fc4e4529"
     },
     {
       "path": "api/README.md",
@@ -40,7 +40,7 @@
     {
       "path": "api/openapi.yaml",
       "bytes": 9315,
-      "sha256": "7e1d5bed7d0721124e978663d20d15470f9152f1571d4f018b34f37c8b2a438f"
+      "sha256": "47a736cdd49c26520b12c02d093c4e00e2ca4c4ca6063c65267365f87d716cf3"
     },
     {
       "path": "api/server.js",
@@ -66,6 +66,11 @@
       "path": "ci/requirements-audit.txt",
       "bytes": 25,
       "sha256": "944d8fe30a8bf056029509caf9ed0bd4b3069dcaff654fe7579f7f526f8ecace"
+    },
+    {
+      "path": "ci/review_delta.py",
+      "bytes": 2476,
+      "sha256": "634f0ff9885bfb757671873dbd38c30d0581da94a5d24e4687df3f630b675d31"
     },
     {
       "path": "ci/run_static_analysis.py",
@@ -103,6 +108,11 @@
       "sha256": "01c8efd2941af5811a91e136158caaf1571674bb37ee96258eb581ba4d203efc"
     },
     {
+      "path": "docs/FORMAL_VERIFICATION.md",
+      "bytes": 6341,
+      "sha256": "4eb372fae924d4e63daf49f73232db3d2de55a5684ff79311146345b7ed265d6"
+    },
+    {
       "path": "docs/FUND_ACCOUNTING_REVIEW.md",
       "bytes": 13194,
       "sha256": "cf2c08e3a8b8af73f4088cdc381eac8902700d118059ad5d3d3c30c9d0af23c6"
@@ -119,8 +129,8 @@
     },
     {
       "path": "docs/RELEASE_STATUS.md",
-      "bytes": 1904,
-      "sha256": "6066208ae522f56e78b7928ade9b5ae6cdf7940408d7c35767ca2f1fe6f9d99b"
+      "bytes": 2257,
+      "sha256": "ad4afd8c5a211fcbb480ae1e25ce44b00e5a38781c54e396ef23f3ccbbb52d8a"
     },
     {
       "path": "docs/SDK_API_DEPLOYMENT.md",
@@ -138,14 +148,29 @@
       "sha256": "ae5eb411fd59340210668fdc90c37bd54592160b847fef3db9e43101ffdc9e4e"
     },
     {
+      "path": "formal/requirements.txt",
+      "bytes": 20,
+      "sha256": "ade954f8657d115039c0c462a51655096fa9fdaa6c867dfcfe95e97ad5ad274d"
+    },
+    {
+      "path": "formal/vectors.py",
+      "bytes": 1815,
+      "sha256": "4d439540f55d1ebbb050474ce2ed9baa259f1d2187b265fe7f451852f1f02eda"
+    },
+    {
+      "path": "formal/verify.py",
+      "bytes": 12925,
+      "sha256": "ac121e1fc4655d16c894f124fad6a63460f0a5d962dd3e94f4cc790482832323"
+    },
+    {
       "path": "foundry.lock",
       "bytes": 83,
       "sha256": "ffe6dbd9331560a2f5be8733ec21950f7907a7048de7543e508431cb7771f4d6"
     },
     {
       "path": "foundry.toml",
-      "bytes": 653,
-      "sha256": "57b5d849e65191500ed34ff1c3ac7c3b5fc2e399859826f17e8d346491f746c1"
+      "bytes": 728,
+      "sha256": "4f2443b3ca9a289bf6ffe160ab00320de5abb3e51cff54bd278c45cf9a620462"
     },
     {
       "path": "lib/forge-std/LICENSE-APACHE",
@@ -335,12 +360,12 @@
     {
       "path": "package-lock.json",
       "bytes": 16450,
-      "sha256": "5a5396c5d164792842eff99ad2589e4e21200004ddcfc9b0412b8dcc4776527a"
+      "sha256": "3a07a57d11b41e849ccd990b9742695e5f9bee2ff1d7ea397409fa3d82414ed9"
     },
     {
       "path": "package.json",
-      "bytes": 1268,
-      "sha256": "d04cf4bcbca3539a190ff490062e712e94247b8e28cb1d077149a2e24f3f4db4"
+      "bytes": 1376,
+      "sha256": "c8f108cbca8d5835ec24ee64f28f9c5bc2a99f7ff07397d9e2275e19c0b26473"
     },
     {
       "path": "reports/README.md",
@@ -430,7 +455,7 @@
     {
       "path": "scripts/deploy.js",
       "bytes": 16492,
-      "sha256": "f283e1a6df4c53ba6988c00d2604d012cacb9c5952842bedce41e428fce5d733"
+      "sha256": "8c2c7c808e6120bf1928119859c394d5680af761ca1b192b744d075018ff77ba"
     },
     {
       "path": "scripts/export-abis.js",
@@ -460,7 +485,7 @@
     {
       "path": "scripts/verify-glamsterdam.js",
       "bytes": 4029,
-      "sha256": "27c220f782ffc9dcb1d4733161814350b10b5617d515b75feea6d78cd51cd2d3"
+      "sha256": "5f1eae659e501c3bdba75ba59977b56fc96eec8c68a183c65c2f615df5404b3a"
     },
     {
       "path": "sdk/README.md",
@@ -609,8 +634,8 @@
     },
     {
       "path": "src/fund/FundManager.sol",
-      "bytes": 36293,
-      "sha256": "ad32ef71c4f8f6015a8f483cb121a8ca6be05070d67a18ae131b625067a01364"
+      "bytes": 36578,
+      "sha256": "fc54240cd09b1aef79da870230d0950f036466e1b25be5259c6121a6b4b58e1e"
     },
     {
       "path": "src/governance/MultisigGuardian.sol",
@@ -783,6 +808,31 @@
       "sha256": "e1f13e88f3f1bbd0540d743011ba89e8209ea9fe8b776caa82aa9e4e886a288e"
     },
     {
+      "path": "test/formal/AccountingDifferential.t.sol",
+      "bytes": 7777,
+      "sha256": "3e1f138c5e06df27cf879defccd3b2236e27cc2c289883931f06f096e4009697"
+    },
+    {
+      "path": "test/formal/MathDifferential.t.sol",
+      "bytes": 1602,
+      "sha256": "40cc3e1cc55512e853e5aab290c58ee324b05932856ffe454cfba81e9ff826d2"
+    },
+    {
+      "path": "test/formal/PrivilegeHarnessControl.t.sol",
+      "bytes": 1648,
+      "sha256": "1c736cd2e5a7b4f42c76d86343e4c35cd8da668a1bb4795522895354dc9b972c"
+    },
+    {
+      "path": "test/formal/YieldDifferential.t.sol",
+      "bytes": 3432,
+      "sha256": "ae8057b9ee9904954c64beb01b341827c2c1480c0e3fc5bbdb909b8a3c6b72c5"
+    },
+    {
+      "path": "test/formal/math512.hex",
+      "bytes": 136002,
+      "sha256": "6ce8fad9637e12c81ddedb2c29ae70e99ff19d493acc880eb887050b1f035d4b"
+    },
+    {
       "path": "test/glamsterdam/GlamsterdamGasFixture.sol",
       "bytes": 296,
       "sha256": "773d462ee4623a3cbfa5c202ddda1fa2e599327f35f36418d419b84526c1d95c"
@@ -834,8 +884,8 @@
     },
     {
       "path": "test/invariant/NoPrivilegeEscalation.t.sol",
-      "bytes": 41080,
-      "sha256": "dc431f01d170083948221cafcdea2e1bc8cd0abd7f81accb82716d7e5b57cba6"
+      "bytes": 41848,
+      "sha256": "16a95c76034a754b4139d6860a41d41dcb977616a1bdc511d9f769cfa9bb6f47"
     },
     {
       "path": "test/invariant/NoRevertViews.t.sol",

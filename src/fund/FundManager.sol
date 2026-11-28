@@ -374,7 +374,13 @@ contract FundManager is IFundManager {
     }
 
     function setFeeRecipient(address recipient) external onlyOwner {
-        if (recipient == address(0) && (subscriptionFeeBps != 0 || redemptionFeeBps != 0)) {
+        // Outstanding requests retain their original fee rates even after a rate reset.
+        // Clearing the recipient while either escrow exists could strand settlement.
+        if (
+            recipient == address(0)
+                && (subscriptionFeeBps != 0 || redemptionFeeBps != 0 || totalEscrowAssets != 0
+                    || totalEscrowShares != 0)
+        ) {
             revert FundManager_InvalidParam();
         }
         address old = feeRecipient;

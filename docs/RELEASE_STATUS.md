@@ -1,3 +1,7 @@
+# FundKit 2.3.0-rc.1 — Security & Formal Verification
+
+**Not production-approved.** See [formal verification scope](FORMAL_VERIFICATION.md). Previous CI evidence is historical. New source, test and analysis results must be checked on the exact commit. The historical Slither triage remains intentionally invalid until renewed. No mainnet deployment.
+
 # FundKit 2.2.0-rc.3 — Full integration candidate
 
 Status: **not production-approved**. FundKit is independent of uAgri. The full source is recovered from rc.2, itself based on the validated 2.1.0-rc.1 archive. Source changes invalidate the old security review and prior test results. The existing reports are historical, not evidence for rc.3.

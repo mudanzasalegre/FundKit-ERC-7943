@@ -67,6 +67,7 @@ jobs:
       - name: Fresh analysis and mandatory review gate
         run: |
           SLITHER_BIN=.audit-venv/bin/slither python3 ci/run_static_analysis.py
+          python3 ci/review_delta.py
           python3 ci/check_slither.py reports/slither.json reports/slither-triage.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
@@ -76,3 +77,40 @@ jobs:
             reports/slither.json
             reports/slither.log
             reports/static-source-provenance.json
+            reports/review-delta.json
+
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify reproducible math fixture and solver obligations
+        run: |
+          python3 -m venv .formal-venv
+          .formal-venv/bin/pip install --only-binary=:all: -r formal/requirements.txt
+          .formal-venv/bin/python formal/vectors.py --check
+          .formal-venv/bin/python formal/verify.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: formal-smt-evidence
+          path: reports/formal/
+  strict-privileges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Differential tests and strict stateful privilege campaign
+        env:
+          FOUNDRY_PROFILE: ci
+          FOUNDRY_INVARIANT_FAIL_ON_REVERT: 'true'
+        run: |
+          forge test --match-path 'test/formal/*.t.sol' --fuzz-seed 7943232026
+          forge test --match-contract '^NoPrivilegeEscalationInvariant$' --fuzz-seed 7943232026

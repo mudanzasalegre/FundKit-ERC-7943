@@ -1,3 +1,10 @@
+# Cambios FundKit 2.3.0-rc.1
+
+- Obligaciones SMT con Z3, controles negativos y evidencias reproducibles.
+- Vectores de aritmética de 512 bits, modelos diferenciales de contabilidad y dividendos.
+- Monitor de privilegios persistente, campaña estricta y protección del destinatario de comisiones con solicitudes pendientes.
+- Worklist de análisis estático y validación bajo tres hard forks.
+
 # Cambios FundKit 2.2.0-rc.3
 
 - Integración íntegra de contratos, SDK/API y despliegue de rc.2.

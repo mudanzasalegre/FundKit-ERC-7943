@@ -1,10 +1,10 @@
-# FundKit 2.2.0-rc.3 — Full Integration
+# FundKit 2.3.0-rc.1 — Security & Formal Verification
 
 Kit independiente para emitir y administrar participaciones de fondos y otros activos financieros
 tokenizados. Incluye contratos Solidity, gobernanza, herramientas de despliegue, SDK JavaScript con
 tipos TypeScript, API HTTP y pruebas reproducibles. No contiene dependencias ni lógica de uAgri.
 
-**Estado:** candidata de integración Glamsterdam, sin certificación de producción. Los resultados de 2.1.0-rc.1 son históricos y no validan las fuentes modificadas.
+**Estado:** candidata de verificación financiera y de seguridad, sin certificación de producción. Los resultados de 2.1.0-rc.1 son históricos y no validan las fuentes modificadas.
 Las evidencias históricas resumidas de 2.1 están en [`reports/verification.json`](reports/verification.json)
 y el alcance de la revisión en [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md).
 
@@ -193,3 +193,7 @@ ni una auditoría externa independiente.
 ## Validación de Glamsterdam
 
 Ejecutar `npm run test:glamsterdam` para validar las tres EVM. El objetivo portable continúa siendo Cancun. Véase [estado de la release](docs/RELEASE_STATUS.md). Los scripts no autorizan mainnet en esta candidata.
+
+## Verificación formal y diferencial (2.3)
+
+Consulta [alcance, hipótesis y propiedades](docs/FORMAL_VERIFICATION.md). Ejecuta `python3 -m pip install -r formal/requirements.txt`, `python3 formal/verify.py`, `python3 formal/vectors.py --check` y `forge test --match-path 'test/formal/*.t.sol'`. La revisión estática anterior no aprueba las nuevas fuentes.

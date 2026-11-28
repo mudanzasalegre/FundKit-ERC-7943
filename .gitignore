@@ -22,3 +22,9 @@ cache-fork-*/
 reports/ci/
 .audit-venv/
 __pycache__/
+
+reports/formal/
+reports/review-delta.json
+reports/slither.json
+reports/slither.log
+.formal-venv/

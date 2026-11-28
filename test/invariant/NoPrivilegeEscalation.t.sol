@@ -22,7 +22,7 @@ We use a handler that:
 - Picks an attacker address deterministically from a small set
 - Performs low-level calls to privileged entrypoints with *valid parameters*
   so that "auth bypass" cannot be hidden by later parameter validation.
-- If any call unexpectedly succeeds, it reverts with a clear custom error.
+- Every unexpected success is recorded in handler state and asserted by the invariant.
 
 The invariant functions additionally assert that:
 - Owners / managers / module pointers remain unchanged
@@ -57,8 +57,6 @@ import {YieldAccumulator} from "src/yield/YieldAccumulator.sol";
 import {ComplianceAllowAll} from "../mocks/ComplianceMocks.sol";
 import {MockComplianceDenyOne} from "../mocks/MockComplianceDenyOne.sol";
 import {MockERC20} from "../mocks/MockERC20.sol";
-
-error PrivilegeEscalation(bytes32 op, address caller);
 
 contract NoPrivilegeEscalationHandler is Test {
     // Core system
@@ -209,16 +207,26 @@ contract NoPrivilegeEscalationHandler is Test {
         if (a == address(0)) a = address(1);
     }
 
-    function _fail(bytes32 op, address caller) internal pure {
-        revert PrivilegeEscalation(op, caller);
+    uint256 public attempts;
+    uint256 public violations;
+    bytes32 public lastViolation;
+    address public lastViolator;
+
+    function _recordViolation(bytes32 op, address caller) internal {
+        ++violations;
+        lastViolation = op;
+        lastViolator = caller;
     }
 
     function _callMustRevert(address caller, address target, bytes32 op, bytes memory data) internal {
+        // Do not revert here: fail_on_revert=false could discard the handler's
+        // state and hide a successful privilege escalation from the invariant.
+        if (violations != 0) return;
+        ++attempts;
         vm.startPrank(caller);
         (bool ok,) = target.call(data);
         vm.stopPrank();
-
-        if (ok) _fail(op, caller);
+        if (ok) _recordViolation(op, caller);
     }
 
     // ─────────────────────────────────────────────────────────────────────────────
@@ -1073,6 +1081,17 @@ contract NoPrivilegeEscalationInvariant is StdInvariant, Test {
     // ─────────────────────────────────────────────────────────────────────────────
     // Invariants: state must remain unchanged in privilege-sensitive dimensions.
     // ─────────────────────────────────────────────────────────────────────────────
+
+    function invariant_noUnexpectedPrivilegedSuccess() public view {
+        assertEq(handler.violations(), 0, "unauthorized privileged call succeeded");
+    }
+
+    function test_handlerActuallyAttemptsPrivilegedCalls() public {
+        handler.attacker_tokenMint(0, 1e18);
+        handler.attacker_tokenRewireCore(0);
+        assertGe(handler.attempts(), 4);
+        invariant_noUnexpectedPrivilegedSuccess();
+    }
 
     function invariant_attackersNeverGainCriticalRolesOrOperator() public view {
         for (uint256 i = 0; i < attackers.length; i++) {
