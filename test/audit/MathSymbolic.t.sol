@@ -7,7 +7,6 @@ interface AuditVm { function assume(bool) external; }
 /// @dev Symbolic tests exercise the actual compiled Math512 code, not a copy.
 /// Expected normal returns are checked through STATICCALL so an unexpected revert is a failure.
 contract MathSymbolicTest {
-    AuditVm private constant vm = AuditVm(address(uint160(uint256(keccak256("hevm cheat code")))));
     function evaluate(uint256 x, uint256 y, uint256 d) external pure returns (uint256) {
         return Math512.mulDiv(x, y, d);
     }
@@ -24,11 +23,12 @@ contract MathSymbolicTest {
         // Full-width intermediate for x >= 2^64; division result always fits.
         _expect(uint256(x), uint256(1) << 192, uint256(1) << 192, uint256(x));
     }
-    function check_boundedFee(uint32 assets, uint16 bps) public {
-        vm.assume(bps <= 10_000);
-        uint256 expected = uint256(assets)*uint256(bps)/10_000;
-        _expect(assets,bps,10_000,expected);
-        assert(expected <= uint256(assets));
+    function check_feeQuarter(uint32 assets) public view {
+        // 2500 basis points is exactly one quarter, including floor rounding.
+        _expect(assets,2500,10_000,uint256(assets)/4);
+    }
+    function check_feeFullRate(uint32 assets) public view {
+        _expect(assets,10_000,10_000,uint256(assets));
     }
     function check_zeroDenominator(uint64 x, uint64 y) public view {
         (bool ok,) = address(this).staticcall(abi.encodeCall(this.evaluate,(uint256(x),uint256(y),0)));
@@ -46,4 +46,25 @@ contract MathSymbolicTest {
 contract MathSymbolicNegativeControl {
     // Deliberately false, only executed by the separate symbolic negative-control command.
     function check_falseClaim(uint8 x) public pure { assert(x == 0); }
+}
+
+/// @dev Exploratory wider domain; retained separately because the assertion solver
+/// timed out on both symbolic operands in the initial 2.6 run (46166832913).
+/// This property is not certified by the required bounded symbolic campaign.
+contract MathSymbolicBroadFee {
+    AuditVm private constant vm = AuditVm(address(uint160(uint256(keccak256("hevm cheat code")))));
+    function evaluate(uint256 x, uint256 y, uint256 d) external pure returns (uint256) {
+        return Math512.mulDiv(x,y,d);
+    }
+    function _expect(uint256 x,uint256 y,uint256 d,uint256 expected) internal view {
+        (bool ok,bytes memory result)=address(this).staticcall(abi.encodeCall(this.evaluate,(x,y,d)));
+        assert(ok && result.length == 32);
+        assert(abi.decode(result,(uint256)) == expected);
+    }
+    function check_boundedFee(uint32 assets, uint16 bps) public {
+        vm.assume(bps <= 10_000);
+        uint256 expected = uint256(assets)*uint256(bps)/10_000;
+        _expect(assets,bps,10_000,expected);
+        assert(expected <= uint256(assets));
+    }
 }

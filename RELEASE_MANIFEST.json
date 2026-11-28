@@ -34,8 +34,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4928,
-      "sha256": "520138a67e5314f88fff75a1bbc670b3664315885e7c300982c295c9a927446b"
+      "bytes": 5053,
+      "sha256": "33e4930aa744e1cec0c0394401459f267342a12e6f1165fb499507cb61177308"
     },
     {
       "path": "LICENSE",
@@ -89,8 +89,8 @@
     },
     {
       "path": "ci/check_symbolic.py",
-      "bytes": 1876,
-      "sha256": "8b839abc3fd5f572630cd06ea75249d5bdd63b37fc2eb34ca8f34b37786ce90e"
+      "bytes": 2072,
+      "sha256": "a80ab0a32dedf59423bc1a88f5a73d5da5567bf30b9bb42948d717fedcfcc310"
     },
     {
       "path": "ci/constraints-audit.txt",
@@ -154,8 +154,8 @@
     },
     {
       "path": "docs/AUDIT_RELEASE_ENGINEERING.md",
-      "bytes": 7079,
-      "sha256": "db69e6bd85b63d75bc91b5f235ddc2d927427b42efaeaee9a9daab9ae676dd56"
+      "bytes": 7742,
+      "sha256": "92b7886834eff72ea1099cbf9afa9e6d76dc48e9de7e5a956f580b7c6301db4a"
     },
     {
       "path": "docs/CORE_SECURITY_REVIEW.md",
@@ -994,8 +994,8 @@
     },
     {
       "path": "test/audit/MathSymbolic.t.sol",
-      "bytes": 2453,
-      "sha256": "63f552f4f22117f1956179d1b30feb20092a9e5b50ee224b780613902ed30c12"
+      "bytes": 3476,
+      "sha256": "ab9d5e682570a39246e2cba5967dcedc78ec561ad8908fa95b38e717ae05a2e7"
     },
     {
       "path": "test/conformance/ERC7943Fungible.t.sol",

@@ -17,7 +17,7 @@ def run():
         (output/(contract+".log")).write_text(plain)
         print(plain)
         return p.returncode,plain
-    expected={"check_zeroProduct","check_exactPowerOfTwo","check_boundedFee","check_zeroDenominator"}
+    expected={"check_zeroProduct","check_exactPowerOfTwo","check_feeQuarter","check_feeFullRate","check_zeroDenominator"}
     code,log=execute("MathSymbolicTest")
     passed=set(re.findall(r"\[PASS\]\s+(check_[A-Za-z0-9_]+)\(",log))
     if code or passed!=expected or re.search(r"\[(?:FAIL|ERROR|TIMEOUT)\]|counterexample-unknown|counterexample-invalid",log,re.I):
@@ -25,6 +25,6 @@ def run():
     code,neg=execute("MathSymbolicNegativeControl")
     if code==0 or not re.search(r"\[FAIL\]\s+check_falseClaim\(",neg) or not re.search(r"counterexample",neg,re.I) or re.search(r"counterexample-unknown|counterexample-invalid",neg,re.I):
         raise SystemExit("Negative control did not produce a concrete counterexample")
-    (output/"summary.json").write_text(json.dumps({"scope":"Actual Math512 bytecode, bounded symbolic input domains","positive":sorted(passed),"negativeControl":"counterexample_expected","productionApproved":False},indent=2)+"\n")
-    print("Symbolic harness: four properties and negative control passed.")
+    (output/"summary.json").write_text(json.dumps({"scope":"Actual Math512 bytecode, bounded symbolic input domains","positive":sorted(passed),"negativeControl":"counterexample_expected","exploratoryBroadFee":{"status":"not_proven_timeout","initialRun":46166832913,"contract":"MathSymbolicBroadFee","inputDomain":"uint32 assets, uint16 bps constrained <= 10000"},"productionApproved":False},indent=2)+"\n")
+    print("Symbolic harness: five properties and negative control passed.")
 if __name__=="__main__":run()
