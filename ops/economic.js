@@ -14,16 +14,18 @@ export function economicExposure(on, state, head) {
   const supply = amount(on.totalSupply), nav = amount(on.nav1e18), liquidity = amount(on.availableLiquidity);
   const custody = amount(on.custodyAssets);
   if (!Number.isSafeInteger(head.timestamp) || head.timestamp < 0) throw Error('Invalid economic checkpoint timestamp');
-  let queuedShares = 0n, refundableShares = 0n, queuedGross = 0n, overflowingRequests = 0;
+  let queuedShares = 0n, refundableShares = 0n, inconsistentShares = 0n, queuedGross = 0n, overflowingRequests = 0;
   const usable = on.navUsable === true && nav !== 0n;
   for (const [id,r] of state.requests) {
     if (r.kind !== '1' || amount(r.reserved) === 0n) continue;
     const q = state.queues.get(id);
     if (!q) throw Error('Missing economic queue entry');
     const shares = amount(r.reserved), deadline = amount(q.deadline);
-    if (q.status !== 1 || (deadline !== 0n && BigInt(head.timestamp) > deadline)) {
+    if (q.status === 4 || (q.status === 1 && deadline !== 0n && BigInt(head.timestamp) > deadline)) {
       refundableShares += shares; continue;
     }
+    // Partial/processed state with a remaining manager reserve is not a supported lifecycle.
+    if (q.status !== 1) { inconsistentShares += shares; continue; }
     queuedShares += shares;
     if (usable) {
       const gross = shares * nav / scale;
@@ -40,7 +42,7 @@ export function economicExposure(on, state, head) {
     availableCashAssets:str(liquidity),
     cashGapAgainstAllShares:gross===null?null:str(gap(gross,liquidity)),
     reportedCustodyGap:gross===null||!freshCustody?null:str(gap(gross,custody)),
-    pendingRedemptionShares:str(queuedShares), refundableRedemptionShares:str(refundableShares),
+    pendingRedemptionShares:str(queuedShares), refundableRedemptionShares:str(refundableShares), inconsistentRedemptionShares:str(inconsistentShares),
     pendingRedemptionGross:usable?str(queuedGross):null,
     pendingRedemptionCashGap:usable?str(gap(queuedGross,liquidity)):null,
     overflowingRedemptionQuotes:usable?overflowingRequests:null,

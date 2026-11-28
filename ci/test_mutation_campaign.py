@@ -1,0 +1,51 @@
+import unittest
+from mutation_campaign import (CASES, BASELINE_TESTS, mutated, baseline_record, mutation_record,
+                               verify_report, build_report, MANAGER)
+from release_bundle import ROOT, MANIFEST
+
+
+class MutationCampaignTests(unittest.TestCase):
+    def setUp(self):
+        self.original = (ROOT / MANAGER).read_bytes()
+        self.source = {MANAGER:self.original, MANIFEST:b"fixture", "ci/mutation_campaign.py":b"fixture"}
+        self.ctx = {"source":self.source,"commit":"a"*40,"tree":"b"*40}
+        self.logs = {"baseline.log": ("\n".join("[PASS] "+n+"()" for n in BASELINE_TESTS)
+                     +"\nSuite result: ok. 7 passed; 0 failed; 0 skipped;\n").encode()}
+        for case in CASES:
+            self.logs[case[0]+".log"] = ("[FAIL: expected test assertion] "+case[3]
+                                        +"()\nSuite result: FAILED. 0 passed; 1 failed; 0 skipped;\n").encode()
+
+    def test_each_mutation_has_unique_anchor_and_changes_exactly_one_occurrence(self):
+        for case in CASES:
+            data = mutated(self.original, case)
+            self.assertNotEqual(data, self.original)
+            self.assertEqual(data, self.original.replace(case[1], case[2], 1))
+        with self.assertRaises(ValueError): mutated(b"no anchor", CASES[0])
+
+    def test_compile_failure_timeout_or_surviving_mutant_is_not_killed(self):
+        case = CASES[0]
+        for log,code in [(b"Compiler run failed",1),(self.logs[case[0]+".log"],-9),
+                         (("[PASS] "+case[3]+"()\n0 failed").encode(),0),
+                         (b"[FAIL] test_unrelated()\n0 passed; 1 failed; 0 skipped",1)]:
+            with self.subTest(log=log,code=code),self.assertRaises(ValueError):
+                mutation_record(self.original,case,log,code)
+
+    def test_report_checks_exact_source_log_hashes_and_expected_case_set(self):
+        baseline = baseline_record(self.logs["baseline.log"],0)
+        rows = [mutation_record(self.original,c,self.logs[c[0]+".log"],1) for c in CASES]
+        report = build_report(self.source,self.ctx["commit"],self.ctx["tree"],baseline,rows)
+        verify_report(report,self.logs.__getitem__,self.ctx)
+        for patch in [{"sourceCommit":"c"*40},{"mutations":rows[:-1]},{"killed":0},
+                      {"mutations":[{**rows[0],"mutatedSha256":"0"*64},*rows[1:]]}]:
+            with self.subTest(patch=patch),self.assertRaises(ValueError):
+                verify_report({**report,**patch},self.logs.__getitem__,self.ctx)
+        self.logs[CASES[0][0]+".log"] += b"tampered\n"
+        with self.assertRaises(ValueError): verify_report(report,self.logs.__getitem__,self.ctx)
+
+    def test_baseline_cannot_pass_with_missing_or_skipped_test(self):
+        with self.assertRaises(ValueError):
+            baseline_record(self.logs["baseline.log"].replace(b"7 passed",b"6 passed"),0)
+
+
+if __name__ == "__main__":
+    unittest.main()

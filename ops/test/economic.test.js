@@ -59,3 +59,10 @@ test('economic diagnostics are wired into a reconciled report without conflating
   assert.equal(r.economic.reportedCustodyGap,'25000000');
   assert.equal(r.economic.independentSolvencyVerified,false);
 });
+
+test('unsupported queue states with a reserve are explicitly separated from refundable and pending shares',()=>{
+  const r=economicExposure(base,make([red('1',20n,2),red('2',30n,3)]),head);
+  assert.equal(r.inconsistentRedemptionShares,'50');
+  assert.equal(r.refundableRedemptionShares,'0');
+  assert.equal(r.pendingRedemptionShares,'0');
+});

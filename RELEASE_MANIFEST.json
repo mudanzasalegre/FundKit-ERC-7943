@@ -29,8 +29,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 4718,
-      "sha256": "dd4c6f1d8c4f037d375b40fcbaf750a068c48e01993688d01feb2d23ab8abc01"
+      "bytes": 4904,
+      "sha256": "9e40d0552e7cc89d9b78c87012529c3b3c534535132d2b2afc77b4ebc50d4d02"
     },
     {
       "path": ".gitignore",
@@ -79,8 +79,8 @@
     },
     {
       "path": "ci/audit_packet.py",
-      "bytes": 16384,
-      "sha256": "83c90ad1a1c75c3d65d65f61fff5ecb80fc54c6bb7b88a7c026efe9b5d198e10"
+      "bytes": 16576,
+      "sha256": "f2fd40a4ae382aa1897dfe286cc8b125182b0fc3ec9a5c18bcb2783e9147373d"
     },
     {
       "path": "ci/build_fingerprint.py",
@@ -123,6 +123,11 @@
       "sha256": "6f75f08822c236c36b5ea05c412e48d191db35ac155c0704965c3e8950e0592d"
     },
     {
+      "path": "ci/mutation_campaign.py",
+      "bytes": 7565,
+      "sha256": "4e9bfdb19c074fc4d196953aea4cd1d198000e4e756894f52afb3e27fdb2088e"
+    },
+    {
       "path": "ci/release_bundle.py",
       "bytes": 11401,
       "sha256": "675c82e31a022e4bfb4ff45a807987f0c4ec0bc4d4c6fd6a6184529c7ff84d8d"
@@ -149,8 +154,8 @@
     },
     {
       "path": "ci/test_audit_packet.py",
-      "bytes": 19581,
-      "sha256": "5556a160faa30fecaa837618bc6ea8ae97fbbb6255f327fa741290238190d1dc"
+      "bytes": 20816,
+      "sha256": "c11a47307245a320b2455c40138c6b1b2dba388c216c6c56a005322c2fa3bb70"
     },
     {
       "path": "ci/test_candidate.py",
@@ -166,6 +171,11 @@
       "path": "ci/test_governance_model.py",
       "bytes": 3197,
       "sha256": "0b2fcf17657ad23263f159e6ec88571c98201a67f7997a8ba841f8fb22c0ecba"
+    },
+    {
+      "path": "ci/test_mutation_campaign.py",
+      "bytes": 2908,
+      "sha256": "91653665fdcf30c20e0c6b72e4fb1f9667ee2f961eed45e269226d64233178dc"
     },
     {
       "path": "ci/test_release.py",
@@ -534,8 +544,8 @@
     },
     {
       "path": "ops/economic.js",
-      "bytes": 2668,
-      "sha256": "709b902a8ea9a15d35702cbb1bb6340af924e318332a34a45b6b3059c754f0fe"
+      "bytes": 2927,
+      "sha256": "8c1541e3ee4240df00feed0befc0f2ecec3909b5fda89f3f1738b9d416f31f46"
     },
     {
       "path": "ops/ethereum.js",
@@ -644,8 +654,8 @@
     },
     {
       "path": "ops/test/economic.test.js",
-      "bytes": 4108,
-      "sha256": "d4cfaafb7baf6f73112e3b0165a1c897a1685dda11bb9642e039e9745ee78ddc"
+      "bytes": 4453,
+      "sha256": "18d90caaa9ba9124f37a3a38a9064a04259dccaf14e3dc8b6b9b5978f8450573"
     },
     {
       "path": "ops/test/operations.test.js",
