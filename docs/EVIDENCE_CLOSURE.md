@@ -21,17 +21,20 @@ The packet verifies collected engineering evidence under trust in GitHub and the
 
 ## Reproduce from WSL2 or Linux
 
-Use the exact reviewed commit, a clean checkout, the pinned toolchain when rebuilding contracts, and a GitHub token with read-only Actions access for the repository. Keep credentials in the process environment or your credential manager; never commit them or put them into command arguments.
+Use `main` as the canonical source branch, then pin the exact reviewed commit in a clean checkout. A branch name or package version is not an evidence identity. Use the pinned toolchain when rebuilding contracts and a GitHub token with read-only Actions access for the repository. Keep credentials in the process environment or your credential manager; never commit them or put them into command arguments.
 
 ```bash
-git fetch origin integration/3.0.0-rc.3
-git switch --detach origin/integration/3.0.0-rc.3
+git fetch origin main
+git switch --detach origin/main
+git rev-parse HEAD
 npm ci --ignore-scripts
 python3 -m unittest discover -s ci -p 'test_*.py'
 npm run test:validation
 npm run release:check
 npm run candidate:collect -- /private/fundkit-rc3-packet --wait-seconds 3300
 ```
+
+Before accepting a packet, compare the full 40-character commit printed above with its `sourceCommit`. To reproduce an earlier packet, check out that exact commit with `git switch --detach` instead of the moving `origin/main` reference. The pre-consolidation rc.3 baseline and its run links are recorded in [RELEASE_STATUS.md](RELEASE_STATUS.md); those results do not qualify a later `main` commit.
 
 `GH_TOKEN` or `GITHUB_TOKEN` is read by the collector. Download authentication is sent only to the fixed GitHub API endpoint. Signed HTTPS storage redirects are validated against GitHub's documented artifact storage host families and requested without the API token. Archive sizes, expansion and member counts are bounded. Any digest mismatch, expired/missing artifact, failed required job or unknown evidence schema rejects the packet; network availability does not weaken these checks.
 

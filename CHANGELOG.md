@@ -1,5 +1,15 @@
 # Cambios FundKit 3.0.0-rc.3
 
+## Main consolidation
+
+- Consolidate the complete development history from the nine integration branches into `main` through a merge commit. The historical heads and pull requests are recorded in [Repository history](docs/REPOSITORY_HISTORY.md), so their provenance remains available after the integrated branch references are removed.
+- Replace the root README with a complete English guide to the current 3.0 architecture, contracts, SDK, APIs, operational services, deployment tooling, verification workflows, and remaining approval requirements.
+- Make active checkout instructions point to `main`, require reviewers to pin an exact commit, and label earlier milestone reports as historical evidence.
+- Read the deployment manifest's `kitVersion` from `package.json` so generated manifests stay aligned with the installed kit.
+- Keep the package version at `3.0.0-rc.3` and require fresh evidence for the consolidated `main` commit. This consolidation does not grant production approval or create a stable release. No production Solidity source changes are introduced by this consolidation update.
+
+## Candidate engineering changes
+
 - Recolección automática de los once ZIP originales de CI y verificación conjunta del commit, árbol, manifiesto y contenido; publicación create-only y sin propagar credenciales a almacenamiento.
 - Cierre composicional de las identidades de comisiones al 25 % y al 100 % sobre todo el dominio `uint32`, con equivalencia de bytecode y dos lemas enteros independientes. Los timeouts históricos siguen registrados como resultados inconclusos.
 - Diagnóstico acotado de fallos de proveedores Sepolia, validación canónica y reintentos limitados para errores transitorios; todos los proveedores configurados deben coincidir.

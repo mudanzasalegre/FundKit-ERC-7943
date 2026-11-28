@@ -7,6 +7,7 @@ import { address, bytes32, createProvider, positive, toJSON, uint } from '../sdk
 import { deployEstimated, sendEstimated, confirmEstimated } from './tx-policy.js';
 import { receiptPolicyFromEnvironment } from '../sdk/src/receipt-policy.js';
 import { runtimeMatches } from './runtime-code.js';
+import packageInfo from '../package.json' with { type: 'json' };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LOCKED_OWNER = '0x0000000000000000000000000000000000000001';
@@ -144,13 +145,13 @@ export async function deployFundKit({ signer, input, artifactDir = resolve(root,
     if (code === '0x') throw new Error(`Missing fund module ${key}`);
     codeHashes[key] = keccak256(code);
   }
-  const manifest = toJSON({ schemaVersion: 1, kitVersion: '2.7.0-rc.1', evmTarget: 'cancun', chainId, deployer, factory: factoryAddress, registry: registryAddress, templates, compiler: '0.8.39', createdAt: new Date().toISOString(), configuration: config, fundCreation: { transactionHash: receipt.hash, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, gasUsed: receipt.gasUsed, effectiveGasPrice: receipt.gasPrice, runtimeCodeHashes: codeHashes }, deployments: records, funds: [fund], status: 'configured_paused' });
+  const manifest = toJSON({ schemaVersion: 1, kitVersion: packageInfo.version, evmTarget: 'cancun', chainId, deployer, factory: factoryAddress, registry: registryAddress, templates, compiler: '0.8.39', createdAt: new Date().toISOString(), configuration: config, fundCreation: { transactionHash: receipt.hash, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, gasUsed: receipt.gasUsed, effectiveGasPrice: receipt.gasPrice, runtimeCodeHashes: codeHashes }, deployments: records, funds: [fund], status: 'configured_paused' });
   await checkpoint(manifest);
   return manifest;
 }
 
 export async function connectSigner(provider, args) {
-  // This release candidate has not passed its new-fork security gate. CLI writes are test-only.
+  // Production approval is separate from engineering CI. Candidate CLI writes remain test-only.
   const connectedChain = BigInt(await provider.send('eth_chainId', []));
   if (![31337n, 11155111n, 560048n].includes(connectedChain)) throw new Error('Unreviewed release candidate: CLI signing is restricted to local, Sepolia and Hoodi test chains');
   if (args.includes('--local-unlocked')) {

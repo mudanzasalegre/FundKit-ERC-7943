@@ -39,8 +39,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 7800,
-      "sha256": "6b65f4f7c5c4117a3f233e0b7d47adaf8e1449677bff97e0bdd7613d0fe0234d"
+      "bytes": 8937,
+      "sha256": "cd18e1b92be06d87507d34fc193245141e2df7e0747db88cb8c69a66f8db2ec3"
     },
     {
       "path": "LICENSE",
@@ -49,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16924,
-      "sha256": "788472fac119ac67a8cdac395c7dae0749151ac91f3e9e35dfd533e9ae1f4578"
+      "bytes": 34108,
+      "sha256": "cebb3f4bca9d7f314bfd1ceb8034ce7619ebbda6fbae2c28c885cb1321bf6fbb"
     },
     {
       "path": "SECURITY.md",
@@ -219,8 +219,8 @@
     },
     {
       "path": "docs/AUDIT_READINESS.md",
-      "bytes": 4955,
-      "sha256": "b0525c491951c0514b58f5a1964bb810de6a3f5c374c5908485820519117e62f"
+      "bytes": 5383,
+      "sha256": "da1158c538ac684c7ff3a302aeb30a4695a4ea497902139f0fce3f7963313b96"
     },
     {
       "path": "docs/AUDIT_RELEASE_ENGINEERING.md",
@@ -234,13 +234,13 @@
     },
     {
       "path": "docs/EVIDENCE_CLOSURE.md",
-      "bytes": 8230,
-      "sha256": "9d9e10a2cf68c5108b0cb96ed02a97568a9e4306a024f598a22807c3a8dbb740"
+      "bytes": 8728,
+      "sha256": "a229c0be087255f22d4d21df42eca98b6c31a632321901a19f530c0ed3a0f518"
     },
     {
       "path": "docs/FORMAL_VERIFICATION.md",
-      "bytes": 6341,
-      "sha256": "4eb372fae924d4e63daf49f73232db3d2de55a5684ff79311146345b7ed265d6"
+      "bytes": 7092,
+      "sha256": "12e3fe2894ca71f2a670732ce06b7610aa39e6245ee530845d1c22ff9d090c02"
     },
     {
       "path": "docs/FUND_ACCOUNTING_REVIEW.md",
@@ -259,8 +259,8 @@
     },
     {
       "path": "docs/INSTITUTIONAL_VALIDATION.md",
-      "bytes": 10947,
-      "sha256": "6618680728f7eef7800ee2cf437e112246d093cb102e2326d56b5f80f5845081"
+      "bytes": 11608,
+      "sha256": "7efb1206c67b52b98e33b9b25770e9c37d6a7cbd9f0085a5d044cbd3b519bae9"
     },
     {
       "path": "docs/MIGRATION.md",
@@ -269,23 +269,28 @@
     },
     {
       "path": "docs/OPERATIONAL_RESILIENCE.md",
-      "bytes": 8428,
-      "sha256": "3424dfcc2b50f64e80eb2db93666b07c3198290af0be04de744be91d16a4dd72"
+      "bytes": 8460,
+      "sha256": "54e3bc0ac2ce5badd901a34ff688ab56c4432d79075312903c9e9da3fab55f00"
     },
     {
       "path": "docs/PUBLIC_AUDIT_CANDIDATE.md",
-      "bytes": 4760,
-      "sha256": "d777a0f4e5a6cddc7964a121327c72d0ad1f8958c369a705c1d2f16b76f790a9"
+      "bytes": 5676,
+      "sha256": "609359bed8190cc3c5a8af373115022d5bb986b74c4247fd428890cdb6443ea5"
     },
     {
       "path": "docs/RELEASE_STATUS.md",
-      "bytes": 6517,
-      "sha256": "8d17d3ebabdd98d3faa130f32a3d31b86217d94d1d534f9cc5a2cb23cdde4e3e"
+      "bytes": 8220,
+      "sha256": "ac9da345dc7aaa95a08c9c7dc240d1b8559e82a40e04e14779c1d2cc2ed0e840"
+    },
+    {
+      "path": "docs/REPOSITORY_HISTORY.md",
+      "bytes": 5412,
+      "sha256": "26ec452a18ff91b75bb2a1bcf71daaa120d76723a897154774295bcb833c1299"
     },
     {
       "path": "docs/SDK_API_DEPLOYMENT.md",
-      "bytes": 9514,
-      "sha256": "c108afe65c62e9cfda819cf70cfdb3c2bba26e40ea571bf223a8c8d2d4918eb1"
+      "bytes": 10054,
+      "sha256": "8051b8dfab5a983490ae44ed9011a6b88751e36872bb924cd672799b6f9869d7"
     },
     {
       "path": "docs/SDK_API_SECURITY_REVIEW.md",
@@ -644,8 +649,8 @@
     },
     {
       "path": "reports/README.md",
-      "bytes": 329,
-      "sha256": "946ff559b5e33472ec04debd45f5960eec54eb09a7496bd158596569bcbdd99a"
+      "bytes": 2831,
+      "sha256": "28729e49fb92196a2e44158ec13986489fefb2956ba72d4c260c9c7c755ccad0"
     },
     {
       "path": "reports/audit-delta-2.6.json",
@@ -734,8 +739,8 @@
     },
     {
       "path": "scripts/deploy.js",
-      "bytes": 16492,
-      "sha256": "23ca84ccf8ffce4f8f9721b8cbdf4322aec04a21125a11913605ba875e03fdb3"
+      "bytes": 16564,
+      "sha256": "d6def656dadc4b045bb9fb7d239631947b1fcfa3e753dabf1975e423fc36de16"
     },
     {
       "path": "scripts/export-abis.js",

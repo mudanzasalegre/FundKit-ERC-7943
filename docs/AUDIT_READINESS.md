@@ -1,10 +1,12 @@
 # FundKit 3.0.0-rc.2 — Public Testnet & Audit Readiness
 
+> Introduced in rc.2; the current engineering candidate is `3.0.0-rc.3` on `main`. Use the exact reviewed current commit and [EVIDENCE_CLOSURE.md](EVIDENCE_CLOSURE.md) for collection commands and the additional fixed-rate proof obligations. This guide retains the historical-checkpoint and wide-fee scope introduced in rc.2.
+
 **Engineering candidate, not certified for production.** No production Solidity changes, no mainnet, no automatic signing. This release adds evidence verification, not an auditor opinion.
 
 ## Verify CI artifacts end to end
 
-Check out the reviewed rc.2 commit. Run npm ci --ignore-scripts, npm run test:candidate, npm run test:packet, npm run test:checkpoint and npm run release:check. Run npm run candidate:ci -- /private/ci-gates.json. It queries GitHub; only fresh successful exact-head push/dispatch runs with attempt 1 qualify. If any job is pending, missing or failed, stop and remediate; never substitute older runs.
+Check out the exact reviewed commit from `main`; use an older packet's exact `sourceCommit` only when reproducing that historical packet. Run npm ci --ignore-scripts, npm run test:candidate, npm run test:packet, npm run test:checkpoint and npm run release:check. Run npm run candidate:ci -- /private/ci-gates.json. It queries GitHub; only fresh successful exact-head push/dispatch runs with attempt 1 qualify. If any job is pending, missing or failed, stop and remediate; never substitute older runs.
 
 Download the original ZIP bytes for each artifact ID (do not extract or rezip them). With GitHub CLI authenticated using read-only Actions access, for each ID from ci-gates.json use:
 

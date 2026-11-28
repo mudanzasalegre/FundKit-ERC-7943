@@ -1,6 +1,8 @@
 # FundKit 2.7.0-rc.1 — Institutional Validation & Deployment
 
-**Release candidate only.** FundKit is independent of uAgri. The 44 production Solidity files are unchanged from 2.6. No public deployment, actual assets or production certification follows from a local rehearsal. The previous full Halmos fee-domain check and both narrowed uint32 fee checks timed out without a reported counterexample (runs 46166832913 and 46167230264). Keep the symbolic gate unchanged; the 425 differential arithmetic vectors and 34 SMT obligations remain separate evidence.
+> The operator ceremony and bounded verifier described here remain relevant to the current `3.0.0-rc.3` source on `main`. The introduction records the 2.7 baseline, including its then-open solver timeouts and 34-obligation inventory. The current campaign has 36 SMT obligations and compositional fee checks; see [EVIDENCE_CLOSURE.md](EVIDENCE_CLOSURE.md) and [RELEASE_STATUS.md](RELEASE_STATUS.md) for current scope and exact-commit results. Public lifecycle and external approval requirements remain open until separately evidenced.
+
+**Historical 2.7 baseline — release candidate only.** FundKit is independent of uAgri. The 44 production Solidity files are unchanged from 2.6. No public deployment, actual assets or production certification follows from a local rehearsal. The previous full Halmos fee-domain check and both narrowed uint32 fee checks timed out without a reported counterexample (runs 46166832913 and 46167230264). At that milestone, the symbolic gate remained unchanged; the 425 differential arithmetic vectors and 34 SMT obligations remain separate evidence.
 
 ## What the independent verifier establishes
 
@@ -40,7 +42,7 @@ The resilience workflow generates institutional-evidence.json, institutional-jou
 ## Remaining gates
 
 - Funded operator-controlled Sepolia wallets and actual public lifecycle.
-- Resolve symbolic fee solver timeouts or formally document accepted scope with independent auditor.
+- Verify the current compositional fee checks and SMT lemmas on the exact reviewed commit; retain earlier monolithic solver timeouts as historical limitations for the auditor.
 - Independent audit (contracts, SDK/API, database, deployments and key ceremonies), remediation and explicit approval.
 - Representative independent RPC/load/HA/physical DR, legal and governance validation.
 - Signed production release and verified deployment authorization.

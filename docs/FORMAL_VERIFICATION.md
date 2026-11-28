@@ -1,5 +1,7 @@
 # FundKit 2.3.0-rc.1 — Security & Formal Verification
 
+> This document records the verification architecture introduced in 2.3. The current `3.0.0-rc.3` source is maintained on `main`; its 36 SMT obligations include the rc.3 additions identified below. Current compositional bytecode requirements and exact-commit evidence policy are in [EVIDENCE_CLOSURE.md](EVIDENCE_CLOSURE.md). Older run results and security changes remain historical.
+
 **Scope:** financial protocol verification candidate. No production or audit approval. FundKit is independent of uAgri. The last verified 2.2.0-rc.3 commit `623df6f0e8c38926df714b5d6f289cf25db63f60` passed 271 Solidity tests and 26 integration checks on each of Cancun, Osaka and Amsterdam (GitHub Actions run 46156732927). Its static review gate failed as intended. These are historical results, not proof of this revision.
 
 ## Verification layers
@@ -16,6 +18,7 @@
 |---|---|---|
 | MATH-01..06 | `src/libraries/Math512.sol` | Limb reconstruction, overflow threshold, subtraction borrow, modular inverse seed and algebraic Newton step. Six iterations double precision from four to 256 bits. The factor-of-two removal and complete assembly equivalence are tested, not fully machine-proven. |
 | FIN-01..04 | `src/fund/FundManager.sol`, `src/fees/FeeManager.sol` | Positive NAV and conversion scale; Euclidean division; basis points <= 10,000; fees use fixed request rates. Round-trip at constant NAV cannot create cash. No assumption of NAV accuracy or future solvency. |
+| FIN-05..06 (added in 3.0.0-rc.3) | Fixed-rate `Math512` harness composition | Exact-integer identities for all `uint32` asset amounts: `floor(assets * 2500 / 10000) = floor(assets / 4)` and `floor(assets * 10000 / 10000) = assets`. The required bytecode-equivalence campaign is separate; both layers must succeed on the reviewed source. |
 | ACC-01..10 | FundManager, SettlementQueue, CompliantFundShare | Model transitions for exact non-rebasing assets, internal treasury, external fee recipient, successful atomic operations, tracked shares, finite claim lifecycle. Equations do not themselves prove that the deployed code implements every transition. Status values are abstract rather than the ABI enum. |
 | YIELD-01..06 | YieldAccumulator | Positive supply; bounded scaled residues; exact payouts; transfer at same index; funded liabilities. Proves arithmetic conservation and fraction bounds under these assumptions, not integration with arbitrary hooks. |
 | SEC-01..05 | Manager, guardian, timelock, fees | Explicit guard specifications for owner, consumed approval, delay, HWM monotonicity and recipient availability. These are model checks, not cryptographic or source/bytecode authorization proofs. Actual contract regressions and strict stateful fuzzing exercise enforcement. |
@@ -23,7 +26,7 @@
 
 The model uses mathematical integers (not implicit EVM wraparound) except for the explicit inverse seed bitvector. Nonlinear solver results are bounded by a 15s timeout; any UNKNOWN fails. Some state-model obligations encode guards directly; their value is specification consistency, not proof that Solidity enforces the guard. Trusted dependencies: compiler, EVM, solver, governance, KYC/NAV/custody attestations, exact settlement/reward tokens and correct module wiring. No claim of full bytecode formal verification, liveness, proof of asset ownership, absence of all exploits or regulatory compliance. The previously documented queued-dividend exclusion and closed-period fee limitation remain.
 
-## New security change
+## Historical security change introduced in 2.3
 
 `setFeeRecipient(address(0))` now rejects while either aggregate escrow is nonzero even after current rates are set to zero. Pending requests may retain nonzero historical rates; clearing the recipient would otherwise prevent settlement until governance repairs the configuration. This is a conservative liveness protection, not a reported theft. A nonzero recipient can still be changed by governance; that routing decision is not fixed per request. Users retain cancellation/refund rights subject to the existing policy. Tests create outstanding deposit and redemption requests, reset current fees, reject clearing, process both and then allow clearing. A new deployment is required; no proxy migration is claimed.
 
