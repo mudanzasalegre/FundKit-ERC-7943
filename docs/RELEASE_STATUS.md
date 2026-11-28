@@ -1,3 +1,7 @@
+# FundKit 3.0.0-rc.2 — Public Testnet & Audit Readiness
+
+Candidate, **not production-approved**. The audit packet checks original artifact archives against GitHub API metadata and exact-source evidence. The compositional wide-fee gate requires actual bytecode equivalence plus FIN-01. Neither is claimed passed before fresh CI. Public replay requires operator-owned Sepolia receipts, independent endpoints and fresh finality; historical replay does not imply current readiness. Independent audit, legal/infrastructure readiness and production authorization remain separate. See AUDIT_READINESS.md.
+
 # FundKit 3.0.0-rc.1 — Public Validation & Audit Candidate
 
 **Not production-approved.** The candidate gate requires fresh exact-commit CI, including the broad symbolic fee campaign; the latter is not proven until its own run succeeds. Public validation must be replayed against operator-provided Sepolia manifests and receipts. Neither a local report nor successful CI proves independent audit or legal custody. See PUBLIC_AUDIT_CANDIDATE.md.

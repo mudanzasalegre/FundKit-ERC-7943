@@ -1,3 +1,10 @@
+# Cambios FundKit 3.0.0-rc.2
+
+- Verificación de ZIP originales por digest publicado en GitHub, inventario seguro, manifiesto de fuente, procedencia y contenidos esenciales de los once artefactos CI.
+- Reproducción Sepolia por altura y hash revisados, bajo un quórum finalizado actual, con semántica explícita de evidencia histórica.
+- Descomposición de la prueba amplia de comisión en equivalencia de bytecode y la obligación matemática FIN-01 existente, sin estrechar el dominio; la prueba monolítica histórica se conserva.
+- No se modifican fuentes Solidity de producción ni se concede aprobación de producción.
+
 # Cambios FundKit 3.0.0-rc.1
 
 - Gate CI de commit exacto: consulta de ejecuciones, jobs y artefactos no caducados; rechaza omisiones, fallos, ejecuciones ajenas y árboles modificados.

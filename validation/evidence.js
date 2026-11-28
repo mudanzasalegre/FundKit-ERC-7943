@@ -8,6 +8,7 @@ import {QuorumReader} from '../ops/resilience/quorum.js';
 import {addr,hash,number,blankLedger,syncLedger,digest} from '../ops/ledger.js';
 import {reconcile} from '../ops/reconcile.js';
 import {assert,cloneRuntime,validateJournal,checkJourney} from './policy.js';
+import {selectCheckpoint} from './checkpoint.js';
 const MODULES={share:['share','CompliantFundShare'],manager:['manager','FundManager'],compliance:['compliance','ComplianceModule'],identity:['identity','IdentityAttestation'],navOracle:['nav','NavOracle'],custodyOracle:['custody','CustodyOracle'],queue:['queue','SettlementQueue'],freeze:['freeze','FreezeManager'],forced:['forced','ForcedTransferController'],roles:['roles','RoleManager'],guardian:['guardian','MultisigGuardian'],timelock:['timelock','TimelockController'],documents:['documents','DocumentRegistry'],proofs:['proofs','ProofRegistry']};
 const TEST_SOURCE='test/validation/InstitutionalTestAsset.sol';
 export async function loadTestAsset(){
@@ -70,22 +71,25 @@ export function governanceCalls(binding,operator,activationReference){
  const manager=new Interface(abis.FundManager),registry=new Interface(abis.FundRegistry);const call=(method,args)=>({target:binding.manager,data:manager.encodeFunctionData(method,args)});
  return {activation:[call('setPaused',[false]),{target:binding.registry,data:registry.encodeFunctionData('setStatus',[binding.fundId,2,hash(activationReference)])}],queued:[call('setPaused',[true]),call('setMode',[1]),call('setOperator',[addr(operator),true]),call('setPaused',[false])]};
 }
-export async function verifyInstitutional({providers,manifest,journal,local=false,now,chunkSize=512,maxRounds=8}){
+export async function verifyInstitutional({providers,manifest,journal,local=false,now,checkpoint,chunkSize=512,maxRounds=8}){
  const binding=createBinding(manifest),j=validateJournal(journal,binding);assert(j.roles.operator===addr(manifest.deployer),'Ceremony operator must be original deployer');assert(binding.chainId==='11155111'||local&&binding.chainId==='31337','Only Sepolia or explicitly isolated local execution');
  assert(local=== (binding.chainId==='31337'),'Local/public label mismatch');assert(Number.isInteger(maxRounds)&&maxRounds>=1&&maxRounds<=8,'Invalid scan rounds');
  const readers=providers.map(p=>new EvidenceReader(p,binding,manifest)),quorum=new QuorumReader(readers,{maxHeadSkew:128});await quorum.open(binding);assert(!quorum.evidence().degraded,'Full validation requires every configured RPC');
- const tag=local?'latest':'finalized',head=await quorum.block(tag),deployment=await quorum.equal('deployment',[head,j.txs.assetCreation,j.roles.issuer]);
+ assert(!local||checkpoint===undefined,'Historical replay is a public-only option');
+ const tag=local?'latest':'finalized',selection=local?{head:await quorum.block(tag),at:now??Math.floor(Date.now()/1000),historical:false}:await selectCheckpoint(quorum,{checkpoint,start:binding.start,now});
+ const {head}=selection,deployment=await quorum.equal('deployment',[head,j.txs.assetCreation,j.roles.issuer]);
  const receipts=[];for(const h of j.all)receipts.push(await quorum.equal('receipt',[h,head]));
  const journey=checkJourney(binding,manifest.configuration,journal,receipts,head,governanceCalls(binding,j.roles.operator,journal.activationReference));
  // Freeze the common head for the entire replay, then verify its canonical hash again.
  const pinned=Object.create(quorum);pinned.block=t=>typeof t==='string'?Promise.resolve(head):quorum.block(t);
  let old=blankLedger(binding),result;for(let i=0;i<maxRounds;i++){result=await syncLedger(pinned,old,{tag,allowLocalLatest:local,chunkSize,maxChunks:128});if(result.complete)break;old=result.ledger;}
- assert(result.complete,'Validation replay backlog exceeds bounded scan; re-run with a fresh test fund');const report=await reconcile(pinned,result,{now:now??Math.floor(Date.now()/1000)});
+ assert(result.complete,'Validation replay backlog exceeds bounded scan; re-run with a fresh test fund');const report=await reconcile(pinned,result,{now:selection.at});
  assert(report.ready&&report.financial.reservedAssets==='0'&&report.financial.reservedShares==='0'&&BigInt(report.financial.totalSupply)>0n,'Finalized reconciliation failed or reserves remain');
  for(const id of journey.distinctRequests)assert(result.state.requests.has(id)&&result.state.requests.get(id).reserved==='0','Journal request missing in ledger');
  // Every manager event in the demonstration must also exist in the replayed canonical history.
  const seen=new Set(result.ledger.chunks.flatMap(c=>c.events.map(e=>e.tx)));
  for(const key of ['deposit','redeem','requestDeposit','processDeposit','requestRedeem','processRedeem','requestCancelDeposit','cancelDeposit','refundDeposit','requestCancelRedeem','cancelRedeem','refundRedeem'])assert(seen.has(j.txs[key]),'Journal transaction omitted from event replay: '+key);
  assert((await quorum.block(head.number)).hash===head.hash,'Validation head changed');await quorum.assertBinding(binding);
- return toJSON({schemaVersion:1,scope:local?'isolated-local-anvil':'sepolia-finalized-test-asset',chainId:binding.chainId,fundId:binding.fundId,head,journey,deployment,receipts,reconciliation:report,ledgerSha256:digest(result.ledger),rpc:quorum.evidence(),independentOperatorsVerified:false,publicFundLifecycleVerified:!local,productionApproved:false});
+ if(!local){const end=await quorum.block('finalized');assert(end.number>=head.number&&(await quorum.block(head.number)).hash===head.hash,'Finality or checkpoint changed');}
+ return toJSON({schemaVersion:1,scope:local?'isolated-local-anvil':'sepolia-finalized-test-asset',chainId:binding.chainId,fundId:binding.fundId,head,readinessAt:selection.historical?'historical-block':local?'local-head':'current-finalized-block',currentReadinessVerified:!local&&!selection.historical,finalizedAtReplay:selection.finalized??null,journey,deployment,receipts,reconciliation:report,ledgerSha256:digest(result.ledger),rpc:quorum.evidence(),independentOperatorsVerified:false,publicFundLifecycleVerified:!local,productionApproved:false});
 }

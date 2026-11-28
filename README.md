@@ -1,4 +1,4 @@
-# FundKit 3.0.0-rc.1 — Public Validation & Audit Candidate
+# FundKit 3.0.0-rc.2 — Public Testnet & Audit Readiness
 
 Kit independiente para emitir y administrar participaciones de fondos y otros activos financieros
 tokenizados. Incluye contratos Solidity, gobernanza, herramientas de despliegue, SDK JavaScript con
@@ -217,3 +217,7 @@ Ciclo financiero demostrable con activo de liquidación exclusivo de pruebas, di
 ## Public Validation & Audit Candidate (3.0)
 
 Consulta [procedimiento y gates](docs/PUBLIC_AUDIT_CANDIDATE.md). Ejecuta `npm run test:candidate`, `npm run candidate:ci -- /private/ci-gates.json` y `npm run validation:public-audit -- /private/manifest.json /private/journal.json /private/public-evidence.json`. El último comando vuelve a consultar Sepolia y no firma ni transmite transacciones. El comprobador CI consulta GitHub para el commit exacto, no acepta como aprobación un JSON suministrado por terceros. Ningún comando concede permiso de producción.
+
+## Public Testnet & Audit Readiness (3.0-rc.2)
+
+La [guía rc.2](docs/AUDIT_READINESS.md) describe el control de contenido de artefactos de CI, la reproducción histórica por bloque finalizado y la descomposición de la prueba de comisiones. `npm run test:packet` y `npm run test:checkpoint` ejecutan los nuevos controles. `npm run candidate:packet -- /private/raw-artifacts /private/audit-packet.json` consulta GitHub y contrasta los ZIP originales con el árbol exacto. La revalidación Sepolia acepta `--checkpoint NUMBER HASH`; no afirma readiness actual si el bloque es histórico. No autoriza mainnet.

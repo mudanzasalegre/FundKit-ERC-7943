@@ -61,6 +61,18 @@ contract MathSymbolicBroadFee {
         assert(ok && result.length == 32);
         assert(abi.decode(result,(uint256)) == expected);
     }
+    // Bytecode equivalence over the original domain. The inequality is discharged by
+    // FIN-01-fee-bounded using exact integer multiplication and Euclidean division.
+    function check_feeEquivalence(uint32 assets, uint16 bps) public {
+        vm.assume(bps <= 10_000);
+        _expect(assets,bps,10_000,uint256(assets)*uint256(bps)/10_000);
+    }
+    function test_feeEquivalenceWitnesses() public {
+        check_feeEquivalence(0,0);
+        check_feeEquivalence(type(uint32).max,10_000);
+        check_feeEquivalence(type(uint32).max,9_999);
+    }
+    // Retained monolithic exploratory check, including its expensive nonlinear inequality.
     function check_boundedFee(uint32 assets, uint16 bps) public {
         vm.assume(bps <= 10_000);
         uint256 expected = uint256(assets)*uint256(bps)/10_000;

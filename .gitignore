@@ -47,3 +47,6 @@ reports/audit-freeze.txt
 reports/institutional/
 reports/sepolia-quorum/
 validation-private/
+
+reports/broad-fee-symbolic/
+audit-private/
