@@ -65,6 +65,8 @@ contract MultisigGuardian is IGuardian {
     // approvals are stored under key = keccak256(opHash, configEpoch)
     mapping(bytes32 => uint256) private _bitmap;
     mapping(bytes32 => uint16) private _count;
+    // A revoked vote cannot be restored by a relayed signature in the same epoch.
+    mapping(bytes32 => uint256) private _signatureRevoked;
     // 0 = none/in-progress, 1 = approved, 2 = consumed
     mapping(bytes32 => uint8) private _status;
 
@@ -169,6 +171,8 @@ contract MultisigGuardian is IGuardian {
         return true;
     }
 
+    /// @notice Remove an active vote or preemptively invalidate an unsubmitted signature.
+    /// @dev Veto lasts for this operation and config epoch; direct reapproval is allowed.
     function revoke(bytes32 opHash) external returns (bool) {
         _revokeFrom(opHash, msg.sender);
         return true;
@@ -210,7 +214,14 @@ contract MultisigGuardian is IGuardian {
 
         uint256 bit = 1 << (idx1 - 1);
         uint256 bm = _bitmap[k];
-        if (bm & bit == 0) revert MultisigGuardian_InvalidParam();
+        if (bm & bit == 0) {
+            // Invalidate even an unsubmitted signature.
+            if (_signatureRevoked[k] & bit != 0) revert MultisigGuardian_InvalidParam();
+            _signatureRevoked[k] |= bit;
+            emit Revoked(signer, opHash, _count[k], threshold);
+            return;
+        }
+        _signatureRevoked[k] |= bit;
 
         bm &= ~bit;
         _bitmap[k] = bm;
@@ -260,6 +271,7 @@ contract MultisigGuardian is IGuardian {
                 revert MultisigGuardian_DuplicateSignerInBundle();
             }
             seen |= bit;
+            if (_signatureRevoked[k] & bit != 0) revert MultisigGuardian_BadSignature();
 
             // if already approved on-chain, skip (don’t revert)
             uint256 bm = _bitmap[k];
@@ -343,6 +355,7 @@ contract MultisigGuardian is IGuardian {
         _status[k] = 2;
         delete _bitmap[k];
         delete _count[k];
+        delete _signatureRevoked[k]; // consumed status blocks reuse in this epoch
 
         emit Consumed(opHash);
     }

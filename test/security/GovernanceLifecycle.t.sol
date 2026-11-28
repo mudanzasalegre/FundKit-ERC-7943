@@ -381,6 +381,76 @@ contract MultisigLifecycleTest is Test {
         assertEq(probe.count(), 1);
     }
 
+    function test_revokedRelayedSignatureCannotRestoreThreshold() public {
+        bytes memory data = abi.encodeCall(probe.step, ());
+        bytes32 salt = keccak256("SIGNATURE_REVOKE");
+        bytes32 op = guardian.hashCall(address(probe), 0, data, 0, salt);
+        bytes[] memory signatures = _bundle(op, 0);
+        guardian.approveBySigs(op, 0, signatures);
+        vm.prank(signerA);
+        guardian.revoke(op);
+        vm.expectRevert(MultisigGuardian.MultisigGuardian_BadSignature.selector);
+        guardian.approveBySigs(op, 0, signatures);
+        (uint16 count, uint8 status) = guardian.approvalsOf(op);
+        assertEq(count, 1);
+        assertEq(status, 0);
+        vm.expectRevert(MultisigGuardian.MultisigGuardian_NotApproved.selector);
+        guardian.execute(address(probe), 0, data, 0, salt);
+        vm.prank(signerA);
+        guardian.approve(op);
+        guardian.execute(address(probe), 0, data, 0, salt);
+        assertEq(probe.count(), 1);
+    }
+
+    function test_preemptiveRevocationRejectsEntireRelayerBundle() public {
+        bytes32 op = keccak256("PREEMPTIVE");
+        bytes[] memory signatures = _bundle(op, 0);
+        vm.prank(signerB);
+        guardian.revoke(op);
+        vm.expectRevert(MultisigGuardian.MultisigGuardian_BadSignature.selector);
+        guardian.approveBySigs(op, 0, signatures);
+        (uint16 count, uint8 status) = guardian.approvalsOf(op);
+        assertEq(count, 0);
+        assertEq(status, 0);
+        vm.prank(signerB);
+        vm.expectRevert(MultisigGuardian.MultisigGuardian_InvalidParam.selector);
+        guardian.revoke(op);
+        vm.prank(signerB);
+        guardian.approve(op);
+        vm.prank(signerB);
+        guardian.revoke(op);
+        vm.expectRevert(MultisigGuardian.MultisigGuardian_BadSignature.selector);
+        guardian.approveBySigs(op, 0, signatures);
+    }
+
+    function test_revocationIsScopedToOperationAndConfigurationEpoch() public {
+        bytes32 op = keccak256("SCOPED_VETO");
+        bytes32 other = keccak256("OTHER_OPERATION");
+        bytes[] memory stale = _bundle(op, 0);
+        vm.prank(signerA);
+        guardian.revoke(op);
+        assertEq(guardian.approveBySigs(other, 0, _bundle(other, 0)), 2);
+        _self(abi.encodeCall(guardian.setThreshold, (uint16(3))));
+        vm.expectRevert(MultisigGuardian.MultisigGuardian_BadSignature.selector);
+        guardian.approveBySigs(op, 0, stale);
+        assertEq(guardian.approveBySigs(op, 0, _bundle(op, 0)), 2);
+        assertFalse(guardian.isApproved(op));
+        vm.prank(signerC);
+        guardian.approve(op);
+        assertTrue(guardian.isApproved(op));
+    }
+
+    function testFuzz_revocationCannotBeUndoneByAnyNewDeadline(uint64 rawDeadline) public {
+        uint64 deadline = uint64(bound(rawDeadline, vm.getBlockTimestamp(), type(uint64).max));
+        bytes32 op = keccak256("VETO_DEADLINE");
+        vm.prank(signerA);
+        guardian.revoke(op);
+        bytes[] memory signatures = _bundle(op, deadline);
+        vm.expectRevert(MultisigGuardian.MultisigGuardian_BadSignature.selector);
+        guardian.approveBySigs(op, deadline, signatures);
+        assertFalse(guardian.isApproved(op));
+    }
+
     function test_expiredMalformedNonSignerAndHighSSignaturesDoNotCreateApprovals() public {
         bytes32 operation = keccak256("INVALID_SIGNATURES");
         uint64 deadline = uint64(vm.getBlockTimestamp() - 1);

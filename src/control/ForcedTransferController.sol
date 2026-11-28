@@ -47,7 +47,7 @@ contract ForcedTransferController is IForcedTransferModule {
     /// @notice If true, forcedTransfer requires guardian approval (consumeApproval).
     bool public requireGuardianApproval;
 
-    /// @notice Monotonic nonce to make opHash unique (anti-replay).
+    /// @notice Monotonic nonce for transfers and changes of approval configuration.
     uint256 public nonce;
 
     bool private _initialized;
@@ -152,11 +152,14 @@ contract ForcedTransferController is IForcedTransferModule {
 
     function setGuardian(address newGuardian) external onlyOwner {
         address old = guardian;
+        // Rotation back to a former guardian must not resurrect old approvals.
+        if (newGuardian != old) ++nonce;
         guardian = newGuardian;
         emit GuardianUpdated(old, newGuardian);
     }
 
     function setRequireGuardianApproval(bool required) external onlyOwner {
+        if (required != requireGuardianApproval) ++nonce;
         requireGuardianApproval = required;
         emit RequireGuardianApprovalUpdated(required);
     }

@@ -116,5 +116,8 @@ jobs:
           FOUNDRY_PROFILE: ci
           FOUNDRY_INVARIANT_FAIL_ON_REVERT: 'true'
         run: |
+          python3 -m unittest discover -s ci -p test_governance_model.py
+          forge test --match-path 'test/security/GovernanceLifecycle.t.sol' --fuzz-seed 7943262026
+          forge test --match-path 'test/security/FinalHardening.t.sol' --fuzz-seed 7943262026
           forge test --match-path 'test/formal/*.t.sol' --fuzz-seed 7943232026
           forge test --match-contract '^NoPrivilegeEscalationInvariant$' --fuzz-seed 7943232026

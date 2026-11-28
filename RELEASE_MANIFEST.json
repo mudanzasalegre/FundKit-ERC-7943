@@ -29,8 +29,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 4452,
-      "sha256": "0ef2c4873802afb8a472bc970410c3d8d326c38faff090d5e72c0dfec7ca1b14"
+      "bytes": 4718,
+      "sha256": "dd4c6f1d8c4f037d375b40fcbaf750a068c48e01993688d01feb2d23ab8abc01"
     },
     {
       "path": ".gitignore",
@@ -161,6 +161,11 @@
       "path": "ci/test_collect_candidate.py",
       "bytes": 7381,
       "sha256": "0ee2494f8fd296d4db30d742f4721964a87f14de689c8ce60e0e2be544193f62"
+    },
+    {
+      "path": "ci/test_governance_model.py",
+      "bytes": 3197,
+      "sha256": "0b2fcf17657ad23263f159e6ec88571c98201a67f7997a8ba841f8fb22c0ecba"
     },
     {
       "path": "ci/test_release.py",
@@ -879,8 +884,8 @@
     },
     {
       "path": "src/control/ForcedTransferController.sol",
-      "bytes": 11933,
-      "sha256": "f70f87c058f1d3830b6a229eb18767d41ec7b0860dfca7463a1afc173eab0fba"
+      "bytes": 12128,
+      "sha256": "924df06043f7f1f36d56a2b0355c261f5c1e73b7b262b8b57fd2a7d4d7d6e83b"
     },
     {
       "path": "src/control/FreezeManager.sol",
@@ -924,8 +929,8 @@
     },
     {
       "path": "src/governance/MultisigGuardian.sol",
-      "bytes": 22623,
-      "sha256": "d331a52633c18737b20a40a6dc4f3ed223099f6b5721c918f8cc929dba8143fd"
+      "bytes": 23399,
+      "sha256": "a5ef2e5812c92f5cc856a1043d69daec0680528dc7c9ef2a162061be4260cc93"
     },
     {
       "path": "src/governance/TimelockController.sol",
@@ -1238,6 +1243,11 @@
       "sha256": "ae638a273b5723c31ec3904490d52cf913a9d1993eea2431280fe32401bb2dc4"
     },
     {
+      "path": "test/security/FinalHardening.t.sol",
+      "bytes": 5067,
+      "sha256": "3b149ddc956cf7ce2c3636660d5078d9c22d35fc102c6d0667857ab3ebcc877e"
+    },
+    {
       "path": "test/security/FundAccountingSecurity.t.sol",
       "bytes": 20212,
       "sha256": "4579b739503fb8921e35ac7bf96ff3b96bb2eac51f02266246cc9bcf8b4fcd74"
@@ -1254,8 +1264,8 @@
     },
     {
       "path": "test/security/GovernanceLifecycle.t.sol",
-      "bytes": 43119,
-      "sha256": "02d0cd1cd0d13509435fcbeb0291a554c5c921e5e3882c7185edde758bc4b165"
+      "bytes": 46294,
+      "sha256": "15f3ac2484a5ab36562ac58c01606f1edeab72f484dc3e98c23a2a1bbc44199f"
     },
     {
       "path": "test/utils/FundKitTestBase.t.sol",
