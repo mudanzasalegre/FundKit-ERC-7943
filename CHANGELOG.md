@@ -1,3 +1,10 @@
+# Cambios FundKit 3.0.0-rc.3
+
+- Recolección automática de los once ZIP originales de CI y verificación conjunta del commit, árbol, manifiesto y contenido; publicación create-only y sin propagar credenciales a almacenamiento.
+- Cierre composicional de las identidades de comisiones al 25 % y al 100 % sobre todo el dominio `uint32`, con equivalencia de bytecode y dos lemas enteros independientes. Los timeouts históricos siguen registrados como resultados inconclusos.
+- Diagnóstico acotado de fallos de proveedores Sepolia, validación canónica y reintentos limitados para errores transitorios; todos los proveedores configurados deben coincidir.
+- Pruebas de integración del verificador completo y controles de manipulación, descarga incompleta, cambios de CI y publicación parcial. Sin cambios de Solidity en `src/`.
+
 # Cambios FundKit 3.0.0-rc.2
 
 - Verificación de ZIP originales por digest publicado en GitHub, inventario seguro, manifiesto de fuente, procedencia y contenidos esenciales de los once artefactos CI.

@@ -24,11 +24,12 @@ contract MathSymbolicTest {
         _expect(uint256(x), uint256(1) << 192, uint256(1) << 192, uint256(x));
     }
     function check_feeQuarter(uint32 assets) public view {
-        // 2500 basis points is exactly one quarter, including floor rounding.
-        _expect(assets,2500,10_000,uint256(assets)/4);
+        // Bytecode equivalence; FIN-05 proves this expression equals floor(assets/4).
+        _expect(assets,2500,10_000,uint256(assets)*2500/10_000);
     }
     function check_feeFullRate(uint32 assets) public view {
-        _expect(assets,10_000,10_000,uint256(assets));
+        // FIN-06 separately proves this expression equals assets without overflow.
+        _expect(assets,10_000,10_000,uint256(assets)*10_000/10_000);
     }
     function check_zeroDenominator(uint64 x, uint64 y) public view {
         (bool ok,) = address(this).staticcall(abi.encodeCall(this.evaluate,(uint256(x),uint256(y),0)));
@@ -39,8 +40,33 @@ contract MathSymbolicTest {
         _expect(type(uint128).max,uint256(1)<<192,uint256(1)<<192,type(uint128).max);
         _expect(type(uint256).max,0,1,0);
         _expect(100,2500,10_000,25);
+        uint32[6] memory assets = [uint32(0),1,3,4,100,type(uint32).max];
+        for (uint256 i; i < assets.length; ++i) {
+            _expect(assets[i],2500,10_000,uint256(assets[i])/4);
+            _expect(assets[i],10_000,10_000,assets[i]);
+        }
         (bool ok,) = address(this).staticcall(abi.encodeCall(this.evaluate,(1,1,0)));
         assert(!ok);
+    }
+}
+
+/// @dev Original direct identities remain available for solver investigation.
+/// They timed out in rc.2; required certification composes bytecode equivalence
+/// above with FIN-05/FIN-06 instead of treating these timeouts as proofs.
+contract MathSymbolicFixedFeeExploratory {
+    function evaluate(uint256 x, uint256 y, uint256 d) external pure returns (uint256) {
+        return Math512.mulDiv(x,y,d);
+    }
+    function _expect(uint256 x,uint256 y,uint256 d,uint256 expected) internal view {
+        (bool ok,bytes memory result)=address(this).staticcall(abi.encodeCall(this.evaluate,(x,y,d)));
+        assert(ok && result.length == 32);
+        assert(abi.decode(result,(uint256)) == expected);
+    }
+    function check_feeQuarterIdentity(uint32 assets) public view {
+        _expect(assets,2500,10_000,uint256(assets)/4);
+    }
+    function check_feeFullRateIdentity(uint32 assets) public view {
+        _expect(assets,10_000,10_000,uint256(assets));
     }
 }
 contract MathSymbolicNegativeControl {

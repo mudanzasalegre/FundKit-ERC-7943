@@ -14,7 +14,7 @@ mkdirSync(reportDir,{recursive:true});
 const walk = dir => readdirSync(resolve(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${dir}/${e.name}`):[`${dir}/${e.name}`]);
 const files = [...['src','test','sdk/src','sdk/test','api','ops','validation','scripts','script','lib/forge-std/src'].flatMap(walk),'foundry.toml','package.json','package-lock.json'];
 const hashes = Object.fromEntries(files.sort().map(f=>[f,createHash('sha256').update(readFileSync(resolve(root,f))).digest('hex')]));
-const summary={release:'3.0.0-rc.2',portableCompilerTarget:'cancun',selected,sourceSha256:hashes,started:new Date().toISOString(),status:'running',steps:[]};
+const summary={release:'3.0.0-rc.3',portableCompilerTarget:'cancun',selected,sourceSha256:hashes,started:new Date().toISOString(),status:'running',steps:[]};
 const summaryPath=resolve(reportDir,`matrix-${selected.join('-')}.json`);
 const save=()=>writeFileSync(summaryPath,JSON.stringify(summary,null,2)+'\n');
 const run=(label,command,argv,extraEnv={})=>{

@@ -1,5 +1,8 @@
-import copy, unittest
-from candidate_gate import REPO, WORKFLOWS, evaluate, validate_run, validate_jobs, validate_artifacts
+import copy, threading, unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.error import HTTPError
+from urllib.request import Request, build_opener
+from candidate_gate import REPO, WORKFLOWS, NoApiRedirect, evaluate, validate_run, validate_jobs, validate_artifacts
 SHA="a"*40
 def mock():
     data={}
@@ -14,6 +17,27 @@ def mock():
 def run(data):
     return evaluate(SHA,lambda path,**_:copy.deepcopy(data[path.split("/actions/")[1]]))
 class CandidateGateTests(unittest.TestCase):
+    def test_api_redirect_cannot_forward_authorization(self):
+        calls=[]
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self,*args): pass
+            def do_GET(self):
+                calls.append((self.path,self.headers.get("Authorization")))
+                self.send_response(302)
+                self.send_header("Location",f"http://127.0.0.1:{self.server.server_port}/untrusted")
+                self.end_headers()
+        with ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
+            thread=threading.Thread(target=server.serve_forever,kwargs={"poll_interval":0.01},daemon=True)
+            thread.start()
+            try:
+                request=Request(f"http://127.0.0.1:{server.server_port}/api",headers={"Authorization":"Bearer sentinel"})
+                with self.assertRaises(HTTPError) as failure:
+                    build_opener(NoApiRedirect()).open(request,timeout=2)
+                self.assertEqual(failure.exception.code,302)
+                failure.exception.close()
+                self.assertEqual(calls,[("/api","Bearer sentinel")])
+            finally:
+                server.shutdown();thread.join()
     def test_complete(self):
         self.assertTrue(all(r["passed"] for r in run(mock())))
     def test_newer_failed_run_blocks(self):

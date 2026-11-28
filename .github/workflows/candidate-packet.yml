@@ -1,0 +1,24 @@
+name: FundKit verified audit packet
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test bounded collection and artifact validation
+        run: python3 -m unittest discover -s ci -p 'test_*.py'
+      - name: Collect original archives and verify exact-source evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 ci/collect_candidate.py reports/verified-audit-packet --wait-seconds 3300
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-fundkit-3.0-rc3-audit-packet
+          path: reports/verified-audit-packet/
+          if-no-files-found: error

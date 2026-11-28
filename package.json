@@ -1,6 +1,6 @@
 {
   "name": "@fundkit/toolkit",
-  "version": "3.0.0-rc.2",
+  "version": "3.0.0-rc.3",
   "private": true,
   "description": "FundKit financial RWA contracts, SDK, institutional operations, audit and testnet validation",
   "type": "module",
@@ -56,7 +56,9 @@
     "validation:public-audit": "node validation/public-audit.js",
     "candidate:packet": "python3 ci/audit_packet.py",
     "test:packet": "python3 -m unittest discover -s ci -p test_audit_packet.py",
-    "test:checkpoint": "node --test validation/test/checkpoint.test.js"
+    "test:checkpoint": "node --test validation/test/checkpoint.test.js",
+    "candidate:collect": "python3 ci/collect_candidate.py",
+    "test:collector": "python3 -m unittest discover -s ci -p test_collect_candidate.py"
   },
   "dependencies": {
     "ethers": "6.17.0"

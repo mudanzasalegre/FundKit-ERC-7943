@@ -1,5 +1,5 @@
 {
-  "release": "3.0.0-rc.2",
+  "release": "3.0.0-rc.3",
   "status": "candidate-not-production-approved",
   "files": [
     {
@@ -8,9 +8,14 @@
       "sha256": "8e4569da6c916aef2c6d1e2cfdfd41a8286f61e730012af55391c9945255ff4b"
     },
     {
+      "path": ".github/workflows/candidate-packet.yml",
+      "bytes": 903,
+      "sha256": "e60dd34a661e84c9668d26b23670447bf9bac2438cd9e3984d6bbc824f4ce26e"
+    },
+    {
       "path": ".github/workflows/release-candidate.yml",
-      "bytes": 5239,
-      "sha256": "6ee15714c29a1c32e80b494cc1f29481a71054bc9c44eae5cdb4fa163f18d736"
+      "bytes": 5091,
+      "sha256": "d20c6dccd3514f71f3a611fff60eddf61dd220e322c956983108049644c5729d"
     },
     {
       "path": ".github/workflows/resilience.yml",
@@ -19,8 +24,8 @@
     },
     {
       "path": ".github/workflows/sepolia-readonly.yml",
-      "bytes": 1953,
-      "sha256": "e9bd68d22a760185e28dfeaa2e649883ef48a80bc8e564e10e0e5bed1f7714a7"
+      "bytes": 2071,
+      "sha256": "6d51285a0ce2b63fe1ba3d7879fc64eb6507dc8c38fe69cf914cd10ac5c0fc83"
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -29,13 +34,13 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 757,
-      "sha256": "a4c63df862d6aebe5ccbca847bb27a7537841c2d6d88a5589dee454cd13f98bd"
+      "bytes": 788,
+      "sha256": "22b06c19213e26bef2dc63210d3eafe575ccce69ce8e760b70fa75224cbf29ff"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 6968,
-      "sha256": "e3642ba3297641edaf43c42b62ca74d2ee99aada1687a3dc515be33c9b0e9927"
+      "bytes": 7800,
+      "sha256": "6b65f4f7c5c4117a3f233e0b7d47adaf8e1449677bff97e0bdd7613d0fe0234d"
     },
     {
       "path": "LICENSE",
@@ -44,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16247,
-      "sha256": "40d871b331d96adf9204484fab03109597c570927088b8c08d0de6c32527b8b8"
+      "bytes": 16924,
+      "sha256": "788472fac119ac67a8cdac395c7dae0749151ac91f3e9e35dfd533e9ae1f4578"
     },
     {
       "path": "SECURITY.md",
@@ -60,7 +65,7 @@
     {
       "path": "api/openapi.yaml",
       "bytes": 9315,
-      "sha256": "0b6ba0cba7e6edb0e3ca1c9d9cd8b2af9644a05b0d539596fb6873134aed7063"
+      "sha256": "a942072be0c25c6cfde76d10d348f845cdeae6cb3a6b5e8273a7116e5d798a93"
     },
     {
       "path": "api/server.js",
@@ -74,8 +79,8 @@
     },
     {
       "path": "ci/audit_packet.py",
-      "bytes": 15449,
-      "sha256": "dd447ce9f79cc588d320eb0f3623c2281691f91da6b777e72b6439b8072e74e3"
+      "bytes": 16384,
+      "sha256": "7f091993bcd1cdb84e7c7adf126991774b31374ef38e49ded981ec356211c45f"
     },
     {
       "path": "ci/build_fingerprint.py",
@@ -84,8 +89,8 @@
     },
     {
       "path": "ci/candidate_gate.py",
-      "bytes": 7211,
-      "sha256": "b014c66bda7dff0a4c0efcfe304a7fecf4e7ce1ea89e70610b54694186bcd25a"
+      "bytes": 7529,
+      "sha256": "5d58334d4d698859ba8040d1d596e1863b35ab024e11fb7623ba9febd240ec0d"
     },
     {
       "path": "ci/check_broad_fee.py",
@@ -104,8 +109,13 @@
     },
     {
       "path": "ci/check_symbolic.py",
-      "bytes": 2072,
-      "sha256": "a80ab0a32dedf59423bc1a88f5a73d5da5567bf30b9bb42948d717fedcfcc310"
+      "bytes": 4190,
+      "sha256": "214b72fec70ee734e8005a021a54d10cd001a904fe7b5debc93cbe7ede91f5a1"
+    },
+    {
+      "path": "ci/collect_candidate.py",
+      "bytes": 8732,
+      "sha256": "6dac568cac464b74715af81fc440715d12111007126dc3a06ebd6d7af32beff7"
     },
     {
       "path": "ci/constraints-audit.txt",
@@ -115,7 +125,7 @@
     {
       "path": "ci/release_bundle.py",
       "bytes": 11401,
-      "sha256": "8e8ab6d2be122a91bd0e736ab2f2102c680dbc630f4297f2e57fa3e1609123a5"
+      "sha256": "b74935352e29acc9c95812b9250c787a3f50807f813d77c1101bffa07ade17ba"
     },
     {
       "path": "ci/requirements-audit.txt",
@@ -139,18 +149,28 @@
     },
     {
       "path": "ci/test_audit_packet.py",
-      "bytes": 3588,
-      "sha256": "f846a8319c5b04925d9160e44a13d8c020aa7fc851fbe8e1c23642ee957cfbd1"
+      "bytes": 19581,
+      "sha256": "5556a160faa30fecaa837618bc6ea8ae97fbbb6255f327fa741290238190d1dc"
     },
     {
       "path": "ci/test_candidate.py",
-      "bytes": 3858,
-      "sha256": "dd02b82299bf098fa71956965c42ec8434f023b75c8f8792eb466428a19c03cf"
+      "bytes": 5209,
+      "sha256": "64ca3738dfa4e8877f0af8350a5aa92aa708ec5796f4ec543ecdcd7bcc226873"
+    },
+    {
+      "path": "ci/test_collect_candidate.py",
+      "bytes": 7381,
+      "sha256": "0ee2494f8fd296d4db30d742f4721964a87f14de689c8ce60e0e2be544193f62"
     },
     {
       "path": "ci/test_release.py",
       "bytes": 4484,
       "sha256": "b90f33374defc26274cbd7c4243fe702499e41a11e955b043aa87e19ec38a925"
+    },
+    {
+      "path": "ci/test_symbolic.py",
+      "bytes": 2816,
+      "sha256": "9a4ea34601753097ed7e67201893c1bf559dc30f8a54a75605c32bf00f6f6445"
     },
     {
       "path": "config/activation.example.json",
@@ -213,6 +233,11 @@
       "sha256": "01c8efd2941af5811a91e136158caaf1571674bb37ee96258eb581ba4d203efc"
     },
     {
+      "path": "docs/EVIDENCE_CLOSURE.md",
+      "bytes": 8230,
+      "sha256": "9d9e10a2cf68c5108b0cb96ed02a97568a9e4306a024f598a22807c3a8dbb740"
+    },
+    {
       "path": "docs/FORMAL_VERIFICATION.md",
       "bytes": 6341,
       "sha256": "4eb372fae924d4e63daf49f73232db3d2de55a5684ff79311146345b7ed265d6"
@@ -254,8 +279,8 @@
     },
     {
       "path": "docs/RELEASE_STATUS.md",
-      "bytes": 5347,
-      "sha256": "d597dcc1b191a828a0f27f4fdaa497dc555b84e899e21c3057e0eeff7a483145"
+      "bytes": 6517,
+      "sha256": "8d17d3ebabdd98d3faa130f32a3d31b86217d94d1d534f9cc5a2cb23cdde4e3e"
     },
     {
       "path": "docs/SDK_API_DEPLOYMENT.md",
@@ -289,8 +314,8 @@
     },
     {
       "path": "formal/verify.py",
-      "bytes": 13140,
-      "sha256": "43b763f3f22c5b56dd408481ee3693ebf256dd466085cd432bb27d1e8c9250fd"
+      "bytes": 13692,
+      "sha256": "fb9a97d4f27c1767b6086b6a8efb4a1da28d084e7382b3446f828301a2b09664"
     },
     {
       "path": "foundry.lock",
@@ -610,12 +635,12 @@
     {
       "path": "package-lock.json",
       "bytes": 16450,
-      "sha256": "f0713123fb4b9a855244de7074a42c70fa4fb9cf75098b4b30c134747fad6f82"
+      "sha256": "5393b0b4e39642569a82136d65b7bd6d2751b4b308089726500beb6f9de06f68"
     },
     {
       "path": "package.json",
-      "bytes": 3098,
-      "sha256": "be6b9ea53d6cf9b9c0839be20d1f05dcc51f719e486567103347386e6dfee45d"
+      "bytes": 3247,
+      "sha256": "ab598aec955591c04457a05778116e678ffb440f8a6fe39869465cbbf7251d3c"
     },
     {
       "path": "reports/README.md",
@@ -740,7 +765,7 @@
     {
       "path": "scripts/verify-glamsterdam.js",
       "bytes": 4048,
-      "sha256": "9931162bd9cfaa15ae9967e119a392f43cfaaed5f339964c012b5a8bee7b00b9"
+      "sha256": "314a718c2dbb87135b0e1b7ea9e512a066679ff75b22f2aceafbeba849fb3707"
     },
     {
       "path": "sdk/README.md",
@@ -1054,8 +1079,8 @@
     },
     {
       "path": "test/audit/MathSymbolic.t.sol",
-      "bytes": 4124,
-      "sha256": "5da804aa6d7d7cc39eff1e3d3aa5bb4b422b0bf060e23a7aaecf41ade0f16b17"
+      "bytes": 5461,
+      "sha256": "c06035c60a9583c011d54722bfe32e75f6807e40cded3e9faef34c6e053ab422"
     },
     {
       "path": "test/conformance/ERC7943Fungible.t.sol",
@@ -1255,7 +1280,7 @@
     {
       "path": "validation/dossier.js",
       "bytes": 2917,
-      "sha256": "da45ced3b51264b5638f9e16d497ec4d06aece83e2503040e8c4bdb9d362fd25"
+      "sha256": "dae7b5be91dd487ea56e0db2a79cdfee7ed5935d7ec2d4ce94b110ec735d9398"
     },
     {
       "path": "validation/evidence.js",
@@ -1275,12 +1300,12 @@
     {
       "path": "validation/public-audit.js",
       "bytes": 3795,
-      "sha256": "521e0270162980cc76b05b8094b4fada3a2e7e85fb0662bf24885711f00a05c2"
+      "sha256": "f088c860486d3c97eb6e81fe80f84a01a044b59a838aeb8ecc2f39b72df7594c"
     },
     {
       "path": "validation/sepolia-quorum.js",
-      "bytes": 2589,
-      "sha256": "cea182b6cc8bbc30f3bbb0c0890af61f683c902080f358274458e9a1e1d08625"
+      "bytes": 6995,
+      "sha256": "3393a329690e31fbf3a57b669e52a3b86cddc4ad1e4825c0f7170c5d02addfb4"
     },
     {
       "path": "validation/test/checkpoint.test.js",
@@ -1291,6 +1316,11 @@
       "path": "validation/test/policy.test.js",
       "bytes": 7076,
       "sha256": "bdf0328cb2d929c5ac54f025d1c839a6b2f425fb762a227dda1389edf0406581"
+    },
+    {
+      "path": "validation/test/sepolia-quorum.test.js",
+      "bytes": 6076,
+      "sha256": "053dfe6cb3631b7df1786351b4a71dded7910ac1217ce42300c051f50bf1f1ea"
     }
   ]
 }

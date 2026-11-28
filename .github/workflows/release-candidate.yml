@@ -16,10 +16,8 @@ jobs:
           cache: npm
       - name: Manifest, dependency policy and negative controls
         run: |
-          python3 -m unittest discover -s ci -p test_release.py
-          python3 -m unittest discover -s ci -p test_candidate.py
-          python3 -m unittest discover -s ci -p test_audit_packet.py
-          node --test validation/test/checkpoint.test.js
+          python3 -m unittest discover -s ci -p 'test_*.py'
+          node --test validation/test/*.test.js
           python3 ci/release_bundle.py check
           python3 ci/release_bundle.py bundle
       - name: Fetch and verify pinned Foundry distribution
@@ -43,10 +41,10 @@ jobs:
           { forge --version; "$HOME/.svm/0.8.39/solc-0.8.39" --version; node --version; npm --version; python3 --version; } > reports/release-candidate/toolchain.txt
           git diff --exit-code -- .
           cd reports/release-candidate
-          sha256sum FundKit-3.0.0-rc.2.zip sbom.cdx.json provenance.json build-fingerprints.json npm-audit.json npm-installed.json toolchain.txt > SHA256SUMS.txt
+          sha256sum FundKit-3.0.0-rc.3.zip sbom.cdx.json provenance.json build-fingerprints.json npm-audit.json npm-installed.json toolchain.txt > SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: unsigned-fundkit-3.0-rc2-candidate
+          name: unsigned-fundkit-3.0-rc3-candidate
           path: reports/release-candidate/
           if-no-files-found: error
   symbolic:

@@ -1,3 +1,11 @@
+# FundKit 3.0.0-rc.3 — Evidence Closure & Audit Handoff
+
+**Engineering candidate; production approval remains false.** The current source must pass all four required exact-commit push/dispatch workflows and the separate collection workflow. The latter publishes the eleven original artifacts and `audit-packet.json` only after live metadata, original ZIP digests, exact source and selected evidence semantics agree. A packet for an older commit cannot qualify this source. See [EVIDENCE_CLOSURE.md](EVIDENCE_CLOSURE.md).
+
+The rc.2 push at `5f7c966a8c132978ee085c20226a5c5d6182f51b` passed verification, resilience, reproducible build and wide-fee equivalence, but the fixed-rate symbolic identities timed out and the independent Sepolia endpoint job failed. Those historical failures are not approvals. rc.3 adds compositional fixed-rate proofs and bounded, sanitized endpoint diagnostics. Its actual status is the result of its own fresh workflows and packet, not this document.
+
+Public deployment receipts and replay, independent audit, operational/legal readiness and explicit production authorization remain open prerequisites. No self-issued packet closes them.
+
 # FundKit 3.0.0-rc.2 — Public Testnet & Audit Readiness
 
 Candidate, **not production-approved**. The audit packet checks original artifact archives against GitHub API metadata and exact-source evidence. The compositional wide-fee gate requires actual bytecode equivalence plus FIN-01. Neither is claimed passed before fresh CI. Public replay requires operator-owned Sepolia receipts, independent endpoints and fresh finality; historical replay does not imply current readiness. Independent audit, legal/infrastructure readiness and production authorization remain separate. See AUDIT_READINESS.md.

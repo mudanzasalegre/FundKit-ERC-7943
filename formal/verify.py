@@ -111,6 +111,13 @@ theorem('MATH-06-inverse-lift-factorization', 'e k m', ['(= e (* m k))'],
 theorem('FIN-01-fee-bounded', 'a b fee r',
         ['(>= a 0)', '(and (>= b 0) (<= b 10000))', '(>= fee 0)', '(and (>= r 0) (< r 10000))', '(= (* a b) (+ (* 10000 fee) r))'],
         '(and (<= fee a) (>= (- a fee) 0))', logic='QF_NIA')
+# These fixed-rate identities complete the corresponding MathSymbolicTest
+# bytecode-equivalence checks over every uint32 asset input. The product bounds
+# establish that the harness's uint256 multiplication is exact, not modular.
+theorem('FIN-05-fee-quarter', 'a', [f'(and (<= 0 a) (< a {2**32}))'],
+        f'(and (<= 0 (* a 2500)) (< (* a 2500) {U}) (= (div (* a 2500) 10000) (div a 4)))')
+theorem('FIN-06-fee-full-rate', 'a', [f'(and (<= 0 a) (< a {2**32}))'],
+        f'(and (<= 0 (* a 10000)) (< (* a 10000) {U}) (= (div (* a 10000) 10000) a))')
 theorem('FIN-02-conversion-round-trip', 'a s nav minted paid r1 r2',
         ['(and (>= a 0) (> s 0) (> nav 0) (>= minted 0) (>= paid 0))',
          '(and (<= 0 r1) (< r1 nav) (<= 0 r2) (< r2 s))',

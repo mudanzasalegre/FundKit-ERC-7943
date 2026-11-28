@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.error import HTTPError, URLError
 from release_bundle import ROOT, VERSION, MANIFEST, sha
 
@@ -12,20 +12,24 @@ REPO = "mudanzasalegre/FundKit-ERC-7943"
 WORKFLOWS = {
     "verify.yml": ({"sdk", "forks (cancun)", "forks (osaka)", "forks (amsterdam)", "audit", "formal", "strict-privileges"}, {"fork-cancun", "fork-osaka", "fork-amsterdam", "security-analysis", "formal-smt-evidence"}),
     "resilience.yml": ({"postgres"}, {"resilient-local-evidence"}),
-    "release-candidate.yml": ({"reproducible-candidate", "symbolic", "broad-fee-symbolic"}, {"unsigned-fundkit-3.0-rc2-candidate", "symbolic-evidence", "broad-fee-symbolic-evidence"}),
+    "release-candidate.yml": ({"reproducible-candidate", "symbolic", "broad-fee-symbolic"}, {"unsigned-fundkit-3.0-rc3-candidate", "symbolic-evidence", "broad-fee-symbolic-evidence"}),
     "sepolia-readonly.yml": ({"preflight", "independent-endpoints"}, {"sepolia-readonly-evidence", "sepolia-independent-endpoint-evidence"}),
 }
 def require(ok, message):
     if not ok: raise ValueError(message)
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
+class NoApiRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Repository identity is fixed. Never forward the API token on redirects.
+        return None
 def api(path, **params):
     require(path.startswith("/repos/"+REPO+"/"), "Unexpected GitHub API path")
     headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"FundKit-candidate-gate"}
     token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if token: headers["Authorization"]="Bearer "+token
     url="https://api.github.com"+path+("?" + urlencode(params) if params else "")
-    with urlopen(Request(url,headers=headers), timeout=20) as response:
+    with build_opener(NoApiRedirect()).open(Request(url,headers=headers), timeout=20) as response:
         raw=response.read(8*1024*1024+1)
     require(len(raw)<=8*1024*1024,"GitHub response exceeds bound")
     return json.loads(raw)
@@ -39,7 +43,8 @@ def complete_list(response, key):
 def validate_run(run, commit):
     require(run.get("head_sha")==commit and (run.get("head_repository") or {}).get("full_name")==REPO,"Wrong run repository or commit")
     require(run.get("event") in {"push","workflow_dispatch"},"Only exact-head push or workflow_dispatch runs are accepted")
-    require(run.get("status")=="completed" and run.get("conclusion")=="success","Latest exact-commit run is not successful")
+    require(run.get("status")=="completed","Latest exact-commit run is not completed")
+    require(run.get("conclusion")=="success","Latest exact-commit run is not successful")
     return positive_id(run["id"]), positive_id(run["run_attempt"])
 def validate_jobs(rows, expected, run_id, attempt, commit):
     require(len({j["name"] for j in rows})==len(rows),"Duplicate job names")

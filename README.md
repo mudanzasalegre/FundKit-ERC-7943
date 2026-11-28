@@ -1,4 +1,8 @@
-# FundKit 3.0.0-rc.2 — Public Testnet & Audit Readiness
+# FundKit 3.0.0-rc.3 — Evidence Closure & Audit Handoff
+
+The current candidate adds automatic collection and verification of all eleven original CI artifact archives. The `FundKit verified audit packet` workflow waits for the four required exact-commit workflows, downloads bounded archives without forwarding GitHub credentials to storage, and publishes a packet only after source, digest and semantic verification. See [the rc.3 verification and handoff guide](docs/EVIDENCE_CLOSURE.md) for commands, compositional fee proof scope, failure diagnostics and remaining public deployment requirements.
+
+The report is engineering evidence. Public lifecycle verification, independent audit and production approval remain separate gates.
 
 Kit independiente para emitir y administrar participaciones de fondos y otros activos financieros
 tokenizados. Incluye contratos Solidity, gobernanza, herramientas de despliegue, SDK JavaScript con
