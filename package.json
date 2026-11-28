@@ -1,8 +1,8 @@
 {
   "name": "@fundkit/toolkit",
-  "version": "2.6.0-rc.1",
+  "version": "2.7.0-rc.1",
   "private": true,
-  "description": "FundKit financial RWA contracts, SDK, institutional operations and audit/release engineering",
+  "description": "FundKit financial RWA contracts, SDK, institutional operations, audit and testnet validation",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -15,7 +15,7 @@
   },
   "scripts": {
     "build:abis": "node scripts/export-abis.js",
-    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js ops/test/*.test.js ops/resilience/test/*.test.js",
+    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js ops/test/*.test.js ops/resilience/test/*.test.js validation/test/*.test.js",
     "test:sdk": "node --test sdk/test/*.test.js",
     "test:api": "node --test api/test/*.test.js",
     "api": "node api/server.js",
@@ -45,7 +45,12 @@
     "test:release": "python3 -m unittest discover -s ci -p test_release.py",
     "release:check": "python3 ci/release_bundle.py check",
     "release:bundle": "python3 ci/release_bundle.py bundle",
-    "test:symbolic": "python3 ci/check_symbolic.py"
+    "test:symbolic": "python3 ci/check_symbolic.py",
+    "test:validation": "node --test validation/test/*.test.js",
+    "validation:ceremony": "node validation/ceremony.js",
+    "validation:quorum": "node validation/sepolia-quorum.js",
+    "validation:load": "node validation/load.js",
+    "validation:dossier": "node validation/dossier.js"
   },
   "dependencies": {
     "ethers": "6.17.0"

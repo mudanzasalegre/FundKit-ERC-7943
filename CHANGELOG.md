@@ -1,3 +1,11 @@
+# Cambios FundKit 2.7.0-rc.1
+
+- Activo de liquidación test-only con red restringida, emisor y suministro máximo; fuera de src/.
+- Verificador de ciclo institucional: 14 clones y templates exactos, fábrica/registro, recibos, gobernanza y conciliación por quórum.
+- Ceremonia Sepolia de operaciones explícitas, autorizadas por hash, con finalidad y sin custodia automática de claves.
+- Carga sintética y recuperación PostgreSQL para 250 y 1.000 inversores; expediente de evidencias locales y comparación pública de RPC.
+- Sin cambios de Solidity de producción. Los timeouts simbólicos de comisiones de 2.6 siguen abiertos; auditoría independiente y ciclo público pendientes de evidencia.
+
 # Cambios FundKit 2.6.0-rc.1
 
 - Revisión incremental trazable de 158 hallazgos y sus fuentes/configuración exactas; 19 identidades reubicadas sin hallazgo semántico nuevo.

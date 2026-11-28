@@ -1,3 +1,4 @@
+import { verifyInstitutional } from '../validation/evidence.js';
 import { operationsSmoke } from '../ops/smoke.js';
 import { postgresSmoke } from '../ops/resilience/smoke.js';
 import assert from 'node:assert/strict';
@@ -62,13 +63,15 @@ try {
   check('Mined constructor receipts match expected state-creation pricing family', pricingMatches(stateGasDelta,hardfork));
   await mkdir(reportDir, {recursive:true});
   await writeFile(resolve(reportDir, 'fork-pricing.json'), JSON.stringify(toJSON({...forkFingerprint, receiptDelta:stateGasDelta, baselineTx:baselineReceipt.hash, writeTx:writeReceipt.hash}),null,2)+'\n');
-  const fixture = JSON.parse(await readFile(resolve(root, 'out/SDKFixtures.sol/SDKSettlementAsset.json'), 'utf8'));
-  const asset = await new ContractFactory(fixture.abi, fixture.bytecode.object, deployer).deploy();
+  const fixture = JSON.parse(await readFile(resolve(root, 'out/InstitutionalTestAsset.sol/InstitutionalTestAsset.json'), 'utf8'));
+  const asset = await new ContractFactory(fixture.abi, fixture.bytecode.object, deployer).deploy(addresses[0]);
   await asset.waitForDeployment();
   const input = { chainId: '31337', salt: id('FundKit local smoke v2.1'), fund: { name: 'FundKit Local RWA', symbol: 'FKLOCAL', settlementAsset: await asset.getAddress(), navSigner: navAddress, custodySigner: custodyAddress, identitySigner: identityAddress, feeRecipient: feeAddress, guardians: [addresses[1], addresses[2]], threshold: '2', governanceDelay: '86400', navMaxAge: '172800', custodyMaxAge: '172800', mode: '0', subscriptionFeeBps: '25', redemptionFeeBps: '35', maturity: '0', offeringHash: id('Local demonstration only: no real assets or investment offering') } };
   await mkdir(reportDir, { recursive: true });
   const manifest = await deployFundKit({ signer: deployer, input, checkpoint: value => writeFile(resolve(reportDir, 'deployment.json'), JSON.stringify(value, null, 2) + '\n') });
   const fund = manifest.funds[0];
+  const journal={schemaVersion:1,chainId:'31337',fundId:fund.id,assetCreation:asset.deploymentTransaction().hash,roles:{issuer:addresses[0],operator:addresses[0],investorA:aliceAddress,investorB:bobAddress},activationReference:id('activated'),transactions:{},governance:{}};
+  const record=async(key,promise)=>{const receipt=await confirmed(promise);journal.transactions[key]=receipt.hash;return receipt;};
   const client = new FundKitClient({ provider, chainId: '31337', fund, gasPolicy:gasPolicyFromEnvironment() });
   const manager = new Contract(fund.manager, abis.FundManager, deployer);
   const share = new Contract(fund.share, abis.CompliantFundShare, deployer);
@@ -81,9 +84,9 @@ try {
   const attest = async epoch => {
     const now = BigInt((await provider.getBlock('latest')).timestamp);
     const signedNav = await signAttestation({ kind: 'nav', provider, signer: navSigner, manifest, fundId: fund.id, input: { nav1e18: '2500000000000000000', timestamp: now.toString(), epoch: epoch.toString(), validUntil: (now + 7n * 86400n).toString(), sigDeadline: (now + 3600n).toString() } });
-    await confirmed(nav.submitSignedNav(signedNav.encoded, id(`nav-${epoch}`)));
+    const navReceipt=await confirmed(nav.submitSignedNav(signedNav.encoded, id(`nav-${epoch}`)));if(epoch===1)journal.transactions.nav=navReceipt.hash;
     const signedCustody = await signAttestation({ kind: 'custody', provider, signer: custodySigner, manifest, fundId: fund.id, input: { totalUnderlyingAssets: '1000000000000', asOfTimestamp: now.toString(), reportHash: id(`custody-report-${epoch}`), sigDeadline: (now + 3600n).toString() } });
-    await confirmed(custody.submitSignedCustody(signedCustody.encoded, id(`custody-${epoch}`)));
+    const custodyReceipt=await confirmed(custody.submitSignedCustody(signedCustody.encoded, id(`custody-${epoch}`)));if(epoch===1)journal.transactions.custody=custodyReceipt.hash;
     return { signedNav, signedCustody };
   };
   const firstSigned = await attest(1);
@@ -95,20 +98,21 @@ try {
   for (const account of [aliceAddress, bobAddress]) {
     const payload = packIdentity({ jurisdiction: '1', tier: '1', flags: '1', expiry: (now + 30n * 86400n).toString(), providerId: '1' });
     const signed = await signAttestation({ kind: 'identity', provider, signer: identitySigner, manifest, fundId: fund.id, input: { account, payload: payload.toString(), deadline: (now + 3600n).toString() } });
-    await confirmed(identity.register(account, { data: payload }, signed.register.deadline, signed.signature));
+    await record(account===aliceAddress?'identityA':'identityB',identity.register(account, { data: payload }, signed.register.deadline, signed.signature));
   }
   check('Opaque identity nonce signatures produce eligible investors', await share.canSend(aliceAddress) && await share.canReceive(bobAddress));
 
   const govern = async (label, calls) => {
     const plan = await createGovernancePlan(provider, manifest, { fundId: fund.id, salt: id(label), calls });
     const { tl, guardian } = await verifyGovernancePlan(provider, plan);
-    await confirmed(guardian.connect(guardian1).approve(plan.guardianHash));
+    const approval1=await confirmed(guardian.connect(guardian1).approve(plan.guardianHash));
     await assert.rejects(guardian.connect(deployer).execute(plan.timelock, 0, plan.scheduleData, plan.validUntil, plan.salt));
-    await confirmed(guardian.connect(guardian2).approve(plan.guardianHash));
-    await confirmed(guardian.connect(deployer).execute(plan.timelock, 0, plan.scheduleData, plan.validUntil, plan.salt));
+    const approval2=await confirmed(guardian.connect(guardian2).approve(plan.guardianHash));
+    const scheduleReceipt=await confirmed(guardian.connect(deployer).execute(plan.timelock, 0, plan.scheduleData, plan.validUntil, plan.salt));
     await assert.rejects(tl.connect(deployer).executeBatch(plan.targets, plan.values, plan.datas, plan.predecessor, plan.salt));
     await provider.send('evm_increaseTime', [Number(plan.delay) + 1]); await provider.send('evm_mine', []);
-    await confirmed(tl.connect(deployer).executeBatch(plan.targets, plan.values, plan.datas, plan.predecessor, plan.salt));
+    const executionReceipt=await confirmed(tl.connect(deployer).executeBatch(plan.targets, plan.values, plan.datas, plan.predecessor, plan.salt));
+    journal.governance[label==='activation'?'activation':'queued']={approvals:[approval1.hash,approval2.hash],schedule:scheduleReceipt.hash,execute:executionReceipt.hash};
     check(`${label}: two approvals and elapsed timelock enforced`, await tl.isOperationDone(plan.operationId));
     await writeFile(resolve(reportDir, `${label}.json`), JSON.stringify(plan, null, 2) + '\n');
   };
@@ -118,11 +122,11 @@ try {
   await confirmed(client.sendPrepared(alice, client.prepare('approveAsset', { sender: aliceAddress, amount: '100000000' })));
   const depositQuote = await client.quote('deposit', '100000000');
   assert.equal(depositQuote.output, 39900000000000000000n);
-  await confirmed(client.sendPrepared(alice, client.prepare('deposit', { sender: aliceAddress, receiver: aliceAddress, assets: '100000000', minSharesOut: depositQuote.output })));
+  await record('deposit',client.sendPrepared(alice, client.prepare('deposit', { sender: aliceAddress, receiver: aliceAddress, assets: '100000000', minSharesOut: depositQuote.output })));
   check('Six-decimal subscription and 25bps fee accounted exactly', await share.balanceOf(aliceAddress) === depositQuote.output && await asset.balanceOf(feeAddress) === 250000n);
   await confirmed(client.sendPrepared(alice, client.prepare('approveShares', { sender: aliceAddress, amount: '10000000000000000000' })));
   const redeemQuote = await client.quote('redeem', '10000000000000000000');
-  await confirmed(client.sendPrepared(alice, client.prepare('redeem', { sender: aliceAddress, receiver: bobAddress, shares: '10000000000000000000', minAssetsOut: redeemQuote.output })));
+  await record('redeem',client.sendPrepared(alice, client.prepare('redeem', { sender: aliceAddress, receiver: bobAddress, shares: '10000000000000000000', minAssetsOut: redeemQuote.output })));
   check('Redemption pays authorized recipient after 35bps fee', await asset.balanceOf(bobAddress) === 24912500n);
   const permit = await client.permitTypedData(aliceAddress, '1000000000000000000', (BigInt((await provider.getBlock('latest')).timestamp) + 3600n).toString());
   const sig = Signature.from(await alice.signTypedData(permit.domain, permit.types, permit.value));
@@ -136,26 +140,26 @@ try {
   const queue = new Contract(fund.queue, abis.SettlementQueue, provider);
   const depositId = await queue.nextId();
   const queuedQuote = await client.quote('deposit', '10000000');
-  await confirmed(client.sendPrepared(alice, client.prepare('requestDeposit', { sender: aliceAddress, receiver: bobAddress, assets: '10000000', minSharesOut: queuedQuote.output, deadline })));
+  await record('requestDeposit',client.sendPrepared(alice, client.prepare('requestDeposit', { sender: aliceAddress, receiver: bobAddress, assets: '10000000', minSharesOut: queuedQuote.output, deadline })));
   const request = await client.request(depositId);
   check('Queued payer/beneficiary and reserve tracking read through SDK', request.payer === aliceAddress && request.account === bobAddress && request.escrowAssets === 10000000n);
-  await confirmed(client.sendPrepared(deployer, client.prepare('processDeposit', { sender: addresses[0], requestId: depositId, output: (await client.quoteRequest(depositId)).output, reference: id('settled') })));
+  await record('processDeposit',client.sendPrepared(deployer, client.prepare('processDeposit', { sender: addresses[0], requestId: depositId, output: (await client.quoteRequest(depositId)).output, reference: id('settled') })));
   check('Operator settles exact queued deposit output', await share.balanceOf(bobAddress) === queuedQuote.output && await manager.totalEscrowAssets() === 0n);
   const canceledId = await queue.nextId(), aliceBefore = await asset.balanceOf(aliceAddress);
-  await confirmed(client.sendPrepared(alice, client.prepare('requestDeposit', { sender: aliceAddress, receiver: bobAddress, assets: '7000000', minSharesOut: '0', deadline })));
-  await confirmed(client.sendPrepared(alice, client.prepare('cancelDeposit', { sender: aliceAddress, requestId: canceledId })));
-  await confirmed(client.sendPrepared(alice, client.prepare('claimCanceledDeposit', { sender: aliceAddress, requestId: canceledId })));
+  await record('requestCancelDeposit',client.sendPrepared(alice, client.prepare('requestDeposit', { sender: aliceAddress, receiver: bobAddress, assets: '7000000', minSharesOut: '0', deadline })));
+  await record('cancelDeposit',client.sendPrepared(alice, client.prepare('cancelDeposit', { sender: aliceAddress, requestId: canceledId })));
+  await record('refundDeposit',client.sendPrepared(alice, client.prepare('claimCanceledDeposit', { sender: aliceAddress, requestId: canceledId })));
   check('Canceled deposit refunds original payer, including different beneficiary', await asset.balanceOf(aliceAddress) === aliceBefore && await manager.totalEscrowAssets() === 0n);
   await confirmed(client.sendPrepared(alice, client.prepare('approveShares', { sender: aliceAddress, amount: '2000000000000000000' })));
   const redeemId = await queue.nextId();
   const queuedRedeem = await client.quote('redeem', '1000000000000000000');
-  await confirmed(client.sendPrepared(alice, client.prepare('requestRedeem', { sender: aliceAddress, receiver: bobAddress, shares: '1000000000000000000', minAssetsOut: queuedRedeem.output, deadline })));
-  await confirmed(client.sendPrepared(deployer, client.prepare('processRedeem', { sender: addresses[0], requestId: redeemId, output: (await client.quoteRequest(redeemId)).output, reference: id('redeemed') })));
+  await record('requestRedeem',client.sendPrepared(alice, client.prepare('requestRedeem', { sender: aliceAddress, receiver: bobAddress, shares: '1000000000000000000', minAssetsOut: queuedRedeem.output, deadline })));
+  await record('processRedeem',client.sendPrepared(deployer, client.prepare('processRedeem', { sender: addresses[0], requestId: redeemId, output: (await client.quoteRequest(redeemId)).output, reference: id('redeemed') })));
   check('Queued redemption burns reserved shares and releases reserve', await manager.totalEscrowShares() === 0n);
   const cancelRedeemId = await queue.nextId(), beforeShares = await share.balanceOf(aliceAddress);
-  await confirmed(client.sendPrepared(alice, client.prepare('requestRedeem', { sender: aliceAddress, receiver: bobAddress, shares: '1000000000000000000', minAssetsOut: '0', deadline })));
-  await confirmed(client.sendPrepared(alice, client.prepare('cancelRedeem', { sender: aliceAddress, requestId: cancelRedeemId })));
-  await confirmed(client.sendPrepared(alice, client.prepare('claimCanceledRedeem', { sender: aliceAddress, requestId: cancelRedeemId })));
+  await record('requestCancelRedeem',client.sendPrepared(alice, client.prepare('requestRedeem', { sender: aliceAddress, receiver: bobAddress, shares: '1000000000000000000', minAssetsOut: '0', deadline })));
+  await record('cancelRedeem',client.sendPrepared(alice, client.prepare('cancelRedeem', { sender: aliceAddress, requestId: cancelRedeemId })));
+  await record('refundRedeem',client.sendPrepared(alice, client.prepare('claimCanceledRedeem', { sender: aliceAddress, requestId: cancelRedeemId })));
   check('Canceled redemption returns original owner shares', await share.balanceOf(aliceAddress) === beforeShares && await manager.totalEscrowShares() === 0n);
 
   apiServer = createApiServer({ clients: new Map([[fund.id, client]]) });
@@ -201,6 +205,13 @@ try {
   check('Governance resumes the core and emergency getters track live state', !await emergency.transfersPaused() && !await emergency.fundOpsPaused() && !await emergency.oraclePaused() && await secondManager.paused());
   await attest(3);
   await operationsSmoke({provider,manifest,client,manager,asset,alice,aliceAddress,bobAddress,confirmed,check,reportDir});
+  const institutional=await verifyInstitutional({providers:[provider,provider],manifest,journal,local:true,now:(await provider.getBlock('latest')).timestamp});
+  check('Institutional evidence verifies all fourteen clones, canonical receipts, governance and financial reconciliation',institutional.journey.distinctRequests.length===4&&institutional.reconciliation.ready&&institutional.publicFundLifecycleVerified===false);
+  const wrongJournal=structuredClone(journal);wrongJournal.transactions.refundDeposit=journal.transactions.deposit;
+  await assert.rejects(verifyInstitutional({providers:[provider,provider],manifest,journal:wrongJournal,local:true}),/Duplicate transaction hash/);
+  check('Institutional verifier rejects a reused transaction receipt',true);
+  await writeFile(resolve(reportDir,'institutional-journal.json'),JSON.stringify(journal,null,2)+'\n');
+  await writeFile(resolve(reportDir,'institutional-evidence.json'),JSON.stringify(institutional,null,2)+'\n');
   if(process.env.FUNDKIT_RUN_PG_TESTS==='1') await postgresSmoke({provider,manifest,check,reportDir});
   await writeFile(resolve(reportDir, 'addons.manifest.json'), JSON.stringify(addon.manifest, null, 2) + '\n');
   await writeFile(resolve(reportDir, 'addons.wiring-plan.json'), JSON.stringify(plan, null, 2) + '\n');

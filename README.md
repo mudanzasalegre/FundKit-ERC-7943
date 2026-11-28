@@ -1,4 +1,4 @@
-# FundKit 2.6.0-rc.1 — Audit & Release Engineering
+# FundKit 2.7.0-rc.1 — Institutional Validation & Deployment
 
 Kit independiente para emitir y administrar participaciones de fondos y otros activos financieros
 tokenizados. Incluye contratos Solidity, gobernanza, herramientas de despliegue, SDK JavaScript con
@@ -209,3 +209,7 @@ Persistencia PostgreSQL con tablas normalizadas de checkpoints/eventos, escritur
 ## Audit & Release Engineering (2.6)
 
 Revisión interna incremental de los 158 avisos de Slither con evidencia individual y bloqueo por fuente/configuración, análisis simbólico acotado de Math512, comprobaciones SQL de readiness, política de dependencias, SBOM CycloneDX y ZIP reproducible con huellas de compilación. Ejecuta `npm run test:release`, `npm run release:check` y `npm run release:bundle`. Consulta [Audit & Release Engineering](docs/AUDIT_RELEASE_ENGINEERING.md). El resultado sigue siendo una candidata no firmada y no aprobada para producción.
+
+## Institutional Validation & Deployment (2.7)
+
+Ciclo financiero demostrable con activo de liquidación exclusivo de pruebas, diario de recibos, verificación de fábrica y clones contra artefactos de compilación, aprobación multisig/timelock y conciliación a un bloque canónico común. Ceremonia Sepolia explícita por operación, sin secretos en CI. Pruebas de carga sintética y recuperación contra PostgreSQL real. Consulta [Institutional Validation](docs/INSTITUTIONAL_VALIDATION.md). `npm run test:validation` ejecuta controles negativos; `npm run validation:ceremony` prepara, ejecuta con autorización explícita o verifica el ciclo. Ningún despliegue público, auditoría independiente ni certificación de producción se presume por generar evidencias locales.

@@ -1,3 +1,7 @@
+# FundKit 2.7.0-rc.1 — Institutional Validation & Deployment
+
+Candidate, **not production-approved**. Production Solidity sources remain unchanged. A successful local lifecycle evidence report is not a public testnet deployment; public receipt and canonical finalized reconciliation evidence must be supplied by an operator. The initial and second 2.6 Halmos campaigns timed out on fee properties; keep these unresolved and the full symbolic gate enabled. See INSTITUTIONAL_VALIDATION.md for the staged ceremony, scope and load/recovery limits.
+
 # FundKit 2.6.0-rc.1 — Audit & Release Engineering
 
 Candidate, **not production-approved**. The updated Slither triage is an incremental internal engineering review of exact source deltas, not an independent audit. Passing the fresh gate requires a matching analyzer/configuration/source and individual dispositions. No Solidity production source changes from 2.5. The SQL migration requires an approved maintenance window and new reconciliation. Candidate artifacts are unsigned. Public testnet fund deployment and independent audit remain outstanding. See AUDIT_RELEASE_ENGINEERING.md and exact-commit CI.
