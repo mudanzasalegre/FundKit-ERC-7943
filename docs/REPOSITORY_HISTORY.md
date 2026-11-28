@@ -1,6 +1,6 @@
 # Repository history and main consolidation
 
-`main` is the canonical development branch for FundKit 3.0. The current package version is **`3.0.0-rc.3`**, an engineering candidate that has not been approved for production. Consolidation is tracked in [pull request #8](https://github.com/mudanzasalegre/FundKit-ERC-7943/pull/8).
+`main` is the canonical development branch for FundKit 3.0. The consolidation baseline was **`3.0.0-rc.3`**, an engineering candidate that was not approved for production. Subsequent hardening begins on `main`; see the current package manifest and release status. Consolidation is tracked in [pull request #8](https://github.com/mudanzasalegre/FundKit-ERC-7943/pull/8).
 
 ## Preserved integration history
 

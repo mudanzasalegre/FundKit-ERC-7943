@@ -1,6 +1,6 @@
 {
   "name": "@fundkit/toolkit",
-  "version": "3.0.0-rc.3",
+  "version": "3.0.0-rc.6",
   "private": true,
   "description": "FundKit financial RWA contracts, SDK, institutional operations, audit and testnet validation",
   "type": "module",

@@ -1,3 +1,11 @@
+# FundKit 3.0.0-rc.6 — Final Security Hardening
+
+- Prevent off-chain signature replay after revocation, including preemptive revocation before relay. Direct on-chain reapproval is retained.
+- Invalidate outstanding forced-transfer authorization hashes when the guardian or dual-control requirement changes.
+- Add eight Solidity adversarial regression/fuzz tests and three bounded governance reference-model tests; EVM tests must pass on the exact commit.
+- Record internal findings, scope boundaries and an external audit/remediation checklist; do not reuse the rc.3 Slither dispositions for changed production sources.
+- Defer public deployment and production infrastructure milestones. No broadcast, external audit or production approval.
+
 # Cambios FundKit 3.0.0-rc.3
 
 ## Main consolidation
