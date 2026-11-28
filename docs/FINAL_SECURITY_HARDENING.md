@@ -11,8 +11,8 @@ Severity is provisional and based on a valid signer/authorized enforcer threat m
 
 | ID | Severity | Finding | Remediation status |
 | --- | --- | --- | --- |
-| FK-SEC-001 | High | A previously issued approval signature can restore a revoked vote in the same configuration epoch; a signer cannot preemptively revoke an unsubmitted signature. | Patch authored; EVM regression, fresh static review and external review required. |
-| FK-SEC-002 | Medium | Pending forced-transfer approvals can become usable again after guardian round-trip rotation or dual-control policy toggling, without fresh consent for the new configuration. Requires an authorized forced-transfer caller and earlier approval. | Patch authored; cross-module EVM regression, fresh static review and external review required. |
+| FK-SEC-001 | High | A previously issued approval signature can restore a revoked vote in the same configuration epoch; a signer cannot preemptively revoke an unsubmitted signature. | Patched; eight-regression baseline passed, fresh internal review recorded; exact-commit rerun and external review required. |
+| FK-SEC-002 | Medium | Pending forced-transfer approvals can become usable again after guardian round-trip rotation or dual-control policy toggling, without fresh consent for the new configuration. Requires an authorized forced-transfer caller and earlier approval. | Patched; cross-module baseline passed, fresh internal review recorded; exact-commit rerun and external review required. |
 | FK-RISK-003 | Design/trust | Multisig and timelock may collectively change their thresholds, delay and roles; the factory's initial minimum is not a permanent protocol constraint. | External governance review needed. |
 | FK-RISK-004 | Design/trust | NAV, custody, KYC assertions depend on attesting authorities; exact-transfer accounting assumes truthful balances and supported token behavior. | Existing safeguards; external economic and integration review needed. |
 | FK-RISK-005 | Functional boundary | Queued redemption and yield modules are incompatible; continuous fund fee equalization, custody integration and cross-chain bridges remain out of scope. | Scope frozen; no new financial modules. |
@@ -60,6 +60,14 @@ The strict-privileges job explicitly runs the new campaigns alongside the differ
 
 All original CI gates remain mandatory. The static analyzer must produce a fresh source-bound report; review_delta.py creates a worklist. Old classifications cannot be copied to changed source hashes without fresh inspection. A red audit gate is correct until dispositions and evidence are updated. The candidate packet must fail closed. Do not modify the verifier merely to get a green badge.
 
+## Recorded rc.6 evidence and static review
+
+The first hardening source commit [25a35f8](https://github.com/mudanzasalegre/FundKit-ERC-7943/commit/25a35f849a14c85dd37daba6770897acdc2b3391) passed all eight newly added Solidity regressions, the two 2,048-input fuzz campaigns, 34 governance lifecycle tests, four forced-transfer tests, five formal differential tests and the strict privilege invariant job. The three runtime fork jobs, SDK, formal solver, resilience, release engineering and Sepolia read-only jobs also passed. The static gate correctly failed on the changed production source, so that commit did not qualify for a verified candidate packet.
+
+The original [analysis run](https://github.com/mudanzasalegre/FundKit-ERC-7943/actions/runs/46178230945) produced artifact 15275808814 (SHA-256 de01eb4cca32fbbf872e3ff0752cfd007f8d1865be5e3c82c9782019f5e7163c). Its original ZIP and report digest were checked against the CI metadata; its 44 production-source hashes and four analyzer-configuration hashes matched the reproducible source archive. All 157 fresh alert identities and normalized descriptions, severities, confidence and implicated source sets were reconciled: 149 exact IDs, eight unique semantic matches with changed IDs, one retired detector. The nine current alerts implicating changed source were individually reassessed. The retired missing-zero-check detector is not evidence of remediation: the zero guardian must fail closed when dual approval is required. A ninth Solidity regression now covers that boundary. The other 148 dispositions are carried forward only for identical implicated source hashes and matched analyzer semantics. The updated `reports/slither-triage.json` retains traceability to the prior review; the historical file remains in Git. Current counts: 84 intentional behaviors, 51 false positives, 22 documented limitations; these are internal classifications, not an external audit verdict.
+
+Re-run the entire exact-commit CI and candidate-packet gate for the review update. The ninth regression is new to this commit. No source or dependency is changed by the review update. A green gate must not be interpreted as a production approval or independent auditor sign-off.
+
 ## Independent audit and remediation (rc.7 entry criteria, not completed)
 
 1. Pin a reviewed full commit SHA, release manifest, compiler settings, dependencies and exact-source artifacts. Supply source and the new Slither worklist, retaining the previous source-bound review as historical context.
@@ -68,4 +76,4 @@ All original CI gates remain mandatory. The static analyzer must produce a fresh
 4. For each independently raised finding, reproduce, patch, add regression, re-run the complete gate and obtain independent retest. Freeze a new source identity for the report. Do not silently close findings from a previous commit.
 5. Require actual auditor identity, authenticated external report and independent acceptance. Public lifecycle, physical infrastructure, legal/custody readiness and production authorization remain separate and deferred. No stable tag, deployment, certification or production approval is issued.
 
-The checked-in historical static-review record is intentionally not rewritten. The package remains an engineering candidate.
+The previous source-bound review is preserved in Git history. The updated internal triage covers this production-source snapshot; a fresh exact-commit CI report remains mandatory. The package remains an engineering candidate.

@@ -1,4 +1,4 @@
-# FundKit 3.0.0-rc.3 — Evidence Closure & Audit Handoff
+# FundKit 3.0 — Evidence Closure & Audit Handoff
 
 This milestone makes the CI evidence pipeline reproducible from the reviewed commit through the original artifact bytes to a verified report. It does not authorize production or assert that a public fund has been deployed.
 
@@ -8,7 +8,7 @@ The required gate still comprises four workflows: `verify.yml`, `resilience.yml`
 
 The separate `candidate-packet.yml` workflow starts on push/dispatch, waits up to 55 minutes for pending required workflows, and stops immediately on a known failed gate. It is deliberately outside the required set to avoid waiting on its own completion. It downloads all eleven original artifact ZIPs by immutable artifact ID using Actions read permission, then invokes the same verifier used by an external reviewer.
 
-The output artifact `verified-fundkit-3.0-rc3-audit-packet` contains:
+The output artifact `verified-fundkit-3.0-rc6-audit-packet` contains:
 
 | Path | Meaning |
 | --- | --- |
@@ -31,7 +31,7 @@ npm ci --ignore-scripts
 python3 -m unittest discover -s ci -p 'test_*.py'
 npm run test:validation
 npm run release:check
-npm run candidate:collect -- /private/fundkit-rc3-packet --wait-seconds 3300
+npm run candidate:collect -- /private/fundkit-rc6-packet --wait-seconds 3300
 ```
 
 Before accepting a packet, compare the full 40-character commit printed above with its `sourceCommit`. To reproduce an earlier packet, check out that exact commit with `git switch --detach` instead of the moving `origin/main` reference. The pre-consolidation rc.3 baseline and its run links are recorded in [RELEASE_STATUS.md](RELEASE_STATUS.md); those results do not qualify a later `main` commit.
@@ -41,7 +41,7 @@ Before accepting a packet, compare the full 40-character commit printed above wi
 An independently downloaded packet can be checked again on the same source checkout:
 
 ```bash
-npm run candidate:packet -- /private/fundkit-rc3-packet/raw /private/fundkit-rc3-rechecked.json
+npm run candidate:packet -- /private/fundkit-rc6-packet/raw /private/fundkit-rc6-rechecked.json
 ```
 
 The output report must not already exist. Review `sourceCommit`, `sourceTree`, `releaseManifestSha256`, artifact digests and their run IDs. Rechecking needs live GitHub metadata and unexpired artifacts; retaining a packet preserves the bytes but does not extend their availability in GitHub.
@@ -52,7 +52,7 @@ The original direct symbolic claims that a 2500-basis-point fee equals `floor(as
 
 The required campaign now proves actual `Math512` bytecode equivalence to the explicit product-and-division expression for those fixed rates, with every `uint32` asset value still included. The exact-integer SMT obligations `FIN-05-fee-quarter` and `FIN-06-fee-full-rate` establish the quarter and full-rate identities. The product is below 2^46 for this domain, so the composition does not rely on overflowing arithmetic. The artifact verifier requires both the bytecode results and the named integer lemmas; neither alone closes the claim. The wide variable-rate campaign continues to require bytecode equivalence plus `FIN-01-fee-bounded` over `uint32 assets` and `0 <= bps <= 10000`.
 
-There are 36 SMT obligations and negative controls after adding the two fixed-rate identities. The three deliberately false controls must still produce satisfiable counterexamples. Concrete witness tests exercise endpoints and rounding. Production `src/**/*.sol` is unchanged; the proof remains scoped to these domains and stated mathematical/state-model assumptions.
+There are 36 SMT obligations and negative controls after adding the two fixed-rate identities. The three deliberately false controls must still produce satisfiable counterexamples. Concrete witness tests exercise endpoints and rounding. Production arithmetic was unchanged during that rc.3 proof milestone; the proof remains scoped to these domains and stated mathematical/state-model assumptions.
 
 ## Sepolia failure handling
 
@@ -62,7 +62,7 @@ Failure diagnostics record only bounded categories, phase, method, provider inde
 
 ## Public lifecycle and external review
 
-Complete the operator-owned Sepolia ceremony in [INSTITUTIONAL_VALIDATION.md](INSTITUTIONAL_VALIDATION.md), with real testnet receipts and the required governance delays. Review the private deployment manifest and journal hashes. The current rc.3 public replay verifier requires their hashes and independent RPC endpoints. The historical checkpoint option described in [AUDIT_READINESS.md](AUDIT_READINESS.md) remains available, with `currentReadinessVerified: false` for historical replay. Use the current rc.3 checkout and manifest when applying those instructions.
+Complete the operator-owned Sepolia ceremony in [INSTITUTIONAL_VALIDATION.md](INSTITUTIONAL_VALIDATION.md), with real testnet receipts and the required governance delays. Review the private deployment manifest and journal hashes. The current public replay verifier requires their hashes and independent RPC endpoints. The historical checkpoint option described in [AUDIT_READINESS.md](AUDIT_READINESS.md) remains available, with `currentReadinessVerified: false` for historical replay. Use the current exact checkout and manifest when applying those instructions.
 
 No operator receipts, public replay or independent auditor identity can be inferred from CI. External reviewers should independently rebuild/rerun the tools, inspect findings and domain limits, replay the real public evidence, and assess custody, valuation, signer separation, incident recovery and deployment controls. Merge, production signing and mainnet authorization remain separate decisions.
 

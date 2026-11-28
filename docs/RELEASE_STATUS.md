@@ -2,7 +2,7 @@
 
 ## Current main: 3.0.0-rc.6 — Final Security Hardening
 
-**Engineering candidate; production approval remains false.** `main` is the canonical development branch. The deployment-dependent rc.4 and rc.5 milestones are deferred, not completed. Two production Solidity files changed: the prior static-analysis review is intentionally stale and must be refreshed against the exact source before the candidate packet may pass. See [FINAL_SECURITY_HARDENING.md](FINAL_SECURITY_HARDENING.md). No external auditor is engaged and no public chain transaction is required by this iteration.
+**Engineering candidate; production approval remains false.** `main` is the canonical development branch. The deployment-dependent rc.4 and rc.5 milestones are deferred, not completed. Two production Solidity files changed. The first rc.6 static gate correctly rejected stale dispositions; the fresh internal review now records all 157 current alerts, including the nine affected by source changes. The updated commit requires its own complete CI and verified packet. See [FINAL_SECURITY_HARDENING.md](FINAL_SECURITY_HARDENING.md). No external auditor is engaged and no public chain transaction is required by this iteration.
 
 Every source commit must pass the four required exact-commit `push` or `workflow_dispatch` workflows and the separate collection workflow. The collector publishes eleven original artifact archives and `audit-packet.json` only after live metadata, original ZIP digests, exact source and selected evidence semantics agree. A packet for an older commit cannot qualify a newer checkout, including a documentation or deployment-metadata update. See [EVIDENCE_CLOSURE.md](EVIDENCE_CLOSURE.md).
 

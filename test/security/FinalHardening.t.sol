@@ -91,6 +91,21 @@ contract ForcedTransferFinalHardeningTest is FundKitTestBase {
         assertFalse(first.isApproved(op));
     }
 
+    function test_zeroGuardianFailsClosedWhenDualApprovalRequired() public {
+        controller.setGuardian(address(0));
+        assertEq(controller.nonce(), 1);
+        vm.expectRevert(FundKitErrors.FundKit_InvalidModule.selector);
+        token.forcedTransfer(ALICE, BOB, 10);
+        assertEq(controller.nonce(), 1);
+        assertEq(token.balanceOf(ALICE), 100);
+        assertEq(token.balanceOf(BOB), 0);
+        controller.setRequireGuardianApproval(false);
+        assertTrue(token.forcedTransfer(ALICE, BOB, 10));
+        assertEq(controller.nonce(), 3);
+        assertEq(token.balanceOf(ALICE), 90);
+        assertEq(token.balanceOf(BOB), 10);
+    }
+
     function testFuzz_rotationPreservesSupplyAndFailedAttemptIsAtomic(uint96 rawAmount) public {
         uint256 amount = bound(rawAmount, 1, 100);
         bytes32 stale = controller.operationHash(ALICE, BOB, amount);

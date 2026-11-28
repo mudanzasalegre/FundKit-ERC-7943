@@ -49,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 34893,
-      "sha256": "1af8c44dccc9ed5e94001d55231a84bb9ad7980c8442c0a0d07c157e2834d6b2"
+      "bytes": 34933,
+      "sha256": "e29daa2c874e4ea4d7a5c49d991df24ef18b1526d01c5756d99dbe49855d2d68"
     },
     {
       "path": "SECURITY.md",
@@ -239,13 +239,13 @@
     },
     {
       "path": "docs/EVIDENCE_CLOSURE.md",
-      "bytes": 8728,
-      "sha256": "a229c0be087255f22d4d21df42eca98b6c31a632321901a19f530c0ed3a0f518"
+      "bytes": 8747,
+      "sha256": "1236c3c6fa47b5259260a8732aafc9afa4d06e040130650d09f2cbba681bbd4e"
     },
     {
       "path": "docs/FINAL_SECURITY_HARDENING.md",
-      "bytes": 8759,
-      "sha256": "3b150c363deb427d2928de9c0937905a4d6d64febf484b4d89aff9bddca9e7b0"
+      "bytes": 11148,
+      "sha256": "5d1d7c8813e8b18cd216df6f68846ecc5600bbf1558615f0b77deff39d6ba6df"
     },
     {
       "path": "docs/FORMAL_VERIFICATION.md",
@@ -289,8 +289,8 @@
     },
     {
       "path": "docs/RELEASE_STATUS.md",
-      "bytes": 8530,
-      "sha256": "c75b51b2104c4e646ecb1ef0e474fb2285fb5b7522a2eabe21132f50b02e9e3d"
+      "bytes": 8633,
+      "sha256": "68d81683f35b018c611f03be05d9aba4f21fa0fe332b98ac234de2af66b93ed4"
     },
     {
       "path": "docs/REPOSITORY_HISTORY.md",
@@ -659,8 +659,8 @@
     },
     {
       "path": "reports/README.md",
-      "bytes": 2831,
-      "sha256": "28729e49fb92196a2e44158ec13986489fefb2956ba72d4c260c9c7c755ccad0"
+      "bytes": 2993,
+      "sha256": "76a5bcb6b488f35ef77e879a4f3c8cd39b68554123af98ff539b11ae9aade590"
     },
     {
       "path": "reports/audit-delta-2.6.json",
@@ -704,8 +704,8 @@
     },
     {
       "path": "reports/slither-triage.json",
-      "bytes": 216114,
-      "sha256": "e5137203583eaeb2198659073ea50bbe160d078e1b5b3f89c1c0a0371fadda69"
+      "bytes": 246057,
+      "sha256": "a949053b7e523fb87a7400eb619893f72a5715d3164cfd56feaff88983ffd1ee"
     },
     {
       "path": "reports/static-source-provenance.json",
@@ -1249,8 +1249,8 @@
     },
     {
       "path": "test/security/FinalHardening.t.sol",
-      "bytes": 5067,
-      "sha256": "3b149ddc956cf7ce2c3636660d5078d9c22d35fc102c6d0667857ab3ebcc877e"
+      "bytes": 5727,
+      "sha256": "c7f5ec583f07f13360ca3b70e972ff3e32e55f0ddd591c9d38055144f71860d8"
     },
     {
       "path": "test/security/FundAccountingSecurity.t.sol",
