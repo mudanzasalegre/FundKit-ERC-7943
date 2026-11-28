@@ -74,8 +74,8 @@
     },
     {
       "path": "ci/audit_packet.py",
-      "bytes": 13665,
-      "sha256": "494071dd24c8d2da918e2514ba47d36d0f7147d673554c1e844911811692ca7c"
+      "bytes": 15449,
+      "sha256": "dd447ce9f79cc588d320eb0f3623c2281691f91da6b777e72b6439b8072e74e3"
     },
     {
       "path": "ci/build_fingerprint.py",
@@ -139,8 +139,8 @@
     },
     {
       "path": "ci/test_audit_packet.py",
-      "bytes": 2238,
-      "sha256": "c1fc5022a1150fe23f59286a418616e342b0f918a571e7d9cf9c7bb5b0822502"
+      "bytes": 3588,
+      "sha256": "f846a8319c5b04925d9160e44a13d8c020aa7fc851fbe8e1c23642ee957cfbd1"
     },
     {
       "path": "ci/test_candidate.py",
@@ -199,8 +199,8 @@
     },
     {
       "path": "docs/AUDIT_READINESS.md",
-      "bytes": 4735,
-      "sha256": "d27fd84c2c9c800fd186c20eeca9ac5f7123efbd5a1d9c47b0330d440099ffb2"
+      "bytes": 4955,
+      "sha256": "b0525c491951c0514b58f5a1964bb810de6a3f5c374c5908485820519117e62f"
     },
     {
       "path": "docs/AUDIT_RELEASE_ENGINEERING.md",
@@ -289,8 +289,8 @@
     },
     {
       "path": "formal/verify.py",
-      "bytes": 12925,
-      "sha256": "ac121e1fc4655d16c894f124fad6a63460f0a5d962dd3e94f4cc790482832323"
+      "bytes": 13140,
+      "sha256": "43b763f3f22c5b56dd408481ee3693ebf256dd466085cd432bb27d1e8c9250fd"
     },
     {
       "path": "foundry.lock",
@@ -1259,8 +1259,8 @@
     },
     {
       "path": "validation/evidence.js",
-      "bytes": 13964,
-      "sha256": "83534c6b7b6f774921c9b584c24a1aab40303f8fc66dc3d29b13a605289cfe58"
+      "bytes": 14252,
+      "sha256": "a58d5bfda2d99bc9aeb0060a20eed4b0cd71242b2ea5044bbb3bb377adab732a"
     },
     {
       "path": "validation/load.js",

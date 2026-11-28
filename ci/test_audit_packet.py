@@ -1,4 +1,4 @@
-import io, tempfile, unittest
+import io, json, tempfile, unittest
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 from audit_packet import Archive, verified_raw, json_data, verify_formal
@@ -39,4 +39,19 @@ class AuditPacketTests(unittest.TestCase):
     def test_formal_missing_rows(self):
         with Archive(archive([("proof-results.json",b'{"source_sha256":{},"passed":0,"failed":0,"obligations":[]}')])) as a:
             with self.assertRaises(ValueError):verify_formal(a,{"solidity":{}})
+    def test_file_directory_collision(self):
+        with self.assertRaises(ValueError):Archive(archive([("A",b"x"),("a/child",b"y")]))
+    def test_exact_smt_queries(self):
+        ids=["FIN-01-fee-bounded"]+[f"NEG-{i:02d}-control" for i in range(3)]+[f"ACC-{i:02d}-model" for i in range(30)]
+        obligations={i:{"id":i,"scope":"math","expected":"sat" if i.startswith("NEG") else "unsat","smt":"(check-sat)\n"} for i in ids}
+        rows=[{"id":i,"scope":o["scope"],"expected":o["expected"],"passed":True,"result":["sat",o["expected"]],"query_sha256":sha(o["smt"].encode())} for i,o in obligations.items()]
+        report={"source_sha256":{},"passed":34,"failed":0,"obligations":rows}
+        members=[("proof-results.json",json.dumps(report))]+[("smt/"+i+".smt2",o["smt"]+"(exit)\n") for i,o in obligations.items()]
+        with Archive(archive(members)) as a:verify_formal(a,{"solidity":{},"obligations":obligations})
+        # Even a self-consistent changed query and report digest must not pass.
+        rows[0]["query_sha256"]=sha(b"(assert false)\n")
+        members[0]=("proof-results.json",json.dumps(report))
+        members[1]=("smt/"+ids[0]+".smt2","(assert false)\n(exit)\n")
+        with Archive(archive(members)) as a:
+            with self.assertRaises(ValueError):verify_formal(a,{"solidity":{},"obligations":obligations})
 if __name__=="__main__":unittest.main()

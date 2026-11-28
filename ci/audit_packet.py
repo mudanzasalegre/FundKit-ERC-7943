@@ -3,12 +3,12 @@
 
 No artifact extraction, signing, chain writes or production authorization.
 """
-import hashlib, io, json, os, re, stat, subprocess, sys, tempfile
+import hashlib, io, json, os, re, runpy, stat, subprocess, sys, tempfile
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile, BadZipFile
 from datetime import datetime, timezone
 from candidate_gate import evaluate, require, git, REPO
-from release_bundle import ROOT, VERSION, MANIFEST, checked_files, tracked_paths, sha
+from release_bundle import ROOT, VERSION, MANIFEST, checked_files, tracked_paths, sha, canonical, sbom, supply_policy
 from check_slither import validate as validate_slither
 
 MAX_ARCHIVE=128*1024*1024
@@ -18,7 +18,7 @@ MAX_FILES=4096
 HEX=re.compile(r"[0-9a-f]{64}")
 def valid_path(name):
     p=PurePosixPath(name)
-    return bool(name) and not p.is_absolute() and str(p)==name and ".." not in p.parts and "\\" not in name and ":" not in name and not any(ord(c)<32 for c in name)
+    return bool(name) and name!="." and not p.is_absolute() and str(p)==name and ".." not in p.parts and "\\" not in name and ":" not in name and not any(ord(c)<32 for c in name)
 def unique_json(pairs):
     result={}
     for key,value in pairs:
@@ -38,6 +38,7 @@ class Archive:
             infos=self.z.infolist()
             require(len(infos)<=MAX_FILES,"Too many ZIP members")
             for i in infos:
+                require(i.orig_filename==i.filename,"Truncated ZIP member name")
                 name=i.filename.rstrip("/") if i.is_dir() else i.filename
                 mode=stat.S_IFMT(i.external_attr>>16)
                 require(valid_path(name) and name.casefold() not in seen,"Unsafe or duplicate ZIP path")
@@ -48,6 +49,8 @@ class Archive:
                 require(total<=MAX_EXPANDED,"Expanded ZIP exceeds limit")
                 if not i.is_dir(): self.entries[name]=i
             require(bool(self.entries),"Empty ZIP")
+            file_names={n.casefold() for n in self.entries}
+            require(not any(str(p).casefold() in file_names for n in self.entries for p in PurePosixPath(n).parents),"File-directory ZIP path collision")
         except Exception:
             self.z.close()
             raise
@@ -86,6 +89,7 @@ def verify_release(a,ctx,run):
         require(all(inner.read(prefix+n)==raw for n,raw in ctx["source"].items()),"Source archive content mismatch")
     sbom=a.json("sbom.cdx.json")
     require(sbom["bomFormat"]=="CycloneDX" and sbom["metadata"]["component"]["version"]==VERSION and bool(sbom["components"]),"Invalid SBOM")
+    require(a.read("sbom.cdx.json")==ctx["expected_sbom"],"SBOM differs from exact-source dependency policy")
     build=a.json("build-fingerprints.json")
     require(build["equal"] is True and build["productionContracts"]==len(build["fingerprints"])>=20 and all(HEX.fullmatch(v) for v in build["fingerprints"].values()),"Build comparison incomplete")
     audit=a.json("npm-audit.json")
@@ -103,16 +107,21 @@ def verify_fork(a,fork,ctx):
 def verify_formal(a,ctx):
     p=a.json("proof-results.json");rows=p["obligations"]
     require(p["source_sha256"]==ctx["solidity"] and p["passed"]==len(rows)==34 and p["failed"]==0,"Formal evidence incomplete")
+    expected_queries=ctx["obligations"]
+    require(len(expected_queries)==34,"Unexpected local SMT obligation count")
     ids=set()
     for row in rows:
         ident=row["id"]
         require(re.fullmatch(r"[A-Z]+-[0-9]+-[a-z0-9-]+",ident) and ident not in ids,"Invalid obligation identity")
         ids.add(ident)
+        require(ident in expected_queries,"Unknown SMT obligation")
+        local=expected_queries[ident]
         expected=row["expected"]
+        require(expected==local["expected"] and row["scope"]==local["scope"],"SMT obligation metadata mismatch")
         require(expected in ("sat","unsat") and row["passed"] is True and row["result"]==["sat",expected],"Unproved obligation")
         query=a.read("smt/"+ident+".smt2")
-        require(query.endswith(b"(exit)\n") and sha(query[:-7])==row["query_sha256"],"SMT query digest mismatch")
-    require("FIN-01-fee-bounded" in ids and next(r for r in rows if r["id"]=="FIN-01-fee-bounded")["expected"]=="unsat" and sum(r["expected"]=="sat" for r in rows)==3,"Missing fee proof or negative controls")
+        require(query==(local["smt"]+"(exit)\n").encode() and sha(query[:-7])==row["query_sha256"],"SMT query differs from exact source")
+    require(ids==set(expected_queries) and "FIN-01-fee-bounded" in ids and next(r for r in rows if r["id"]=="FIN-01-fee-bounded")["expected"]=="unsat" and sum(r["expected"]=="sat" for r in rows)==3,"Missing fee proof or negative controls")
 def verify_resilience(a,ctx,run):
     dossier=a.json("institutional/dossier.json")
     require(dossier["release"]==VERSION and dossier["sourceCommit"]==ctx["commit"] and str(dossier["ciRun"])==str(run) and dossier["localLifecycleVerified"] is True and dossier["publicFundLifecycleVerified"] is False and dossier["productionApproved"] is False,"Local dossier provenance mismatch")
@@ -139,10 +148,14 @@ def verify_artifact(name,a,ctx,run):
     elif name=="symbolic-evidence":
         p=a.json("summary.json")
         require(set(p["positive"])=={"check_zeroProduct","check_exactPowerOfTwo","check_feeQuarter","check_feeFullRate","check_zeroDenominator"} and p["negativeControl"]=="counterexample_expected" and p["productionApproved"] is False,"Symbolic evidence incomplete")
-        require(bool(a.read("MathSymbolicTest.log")) and bool(a.read("MathSymbolicNegativeControl.log")),"Missing symbolic logs")
+        positive=a.read("MathSymbolicTest.log").decode();negative=a.read("MathSymbolicNegativeControl.log").decode()
+        require(set(re.findall(r"\[PASS\]\s+(check_[A-Za-z0-9_]+)\(",positive))==set(p["positive"]) and not re.search(r"\[(?:FAIL|ERROR|TIMEOUT)\]|counterexample-unknown|counterexample-invalid",positive,re.I),"Positive symbolic log mismatch")
+        require(re.search(r"\[FAIL\]\s+check_falseClaim\(",negative) and re.search(r"counterexample",negative,re.I) and not re.search(r"counterexample-unknown|counterexample-invalid|\[TIMEOUT\]",negative,re.I),"Negative symbolic control missing")
     elif name=="broad-fee-symbolic-evidence":
         p=a.json("summary.json")
-        require(p["status"]=="equivalence_proved_in_stated_bounded_domain" and p["exitCode"]==0 and p["requiresSeparateMathObligation"]=="FIN-01-fee-bounded" and p["monolithicProofClaimed"] is False and p["productionApproved"] is False and b"[PASS]" in a.read("halmos.log"),"Broad fee equivalence not proved")
+        require(p["status"]=="equivalence_proved_in_stated_bounded_domain" and p["exitCode"]==0 and p["requiresSeparateMathObligation"]=="FIN-01-fee-bounded" and p["monolithicProofClaimed"] is False and p["productionApproved"] is False  ,"Broad fee equivalence not proved")
+        log=a.read("halmos.log").decode()
+        require(re.findall(r"\[PASS\]\s+(check_[A-Za-z0-9_]+)\(",log)==["check_feeEquivalence"] and not re.search(r"\[(?:FAIL|ERROR|TIMEOUT)\]|counterexample-unknown|counterexample-invalid|PROCESS TIMEOUT",log,re.I),"Broad fee symbolic log mismatch")
     elif name=="sepolia-readonly-evidence":
         p=a.json("preflight.json")
         require(p["chainId"]=="11155111" and p["readOnly"] is True and p["broadcast"] is False and p["publicDeploymentVerified"] is False and p["pricing"]["pricingFingerprint"] is True,"Sepolia pricing preflight incomplete")
@@ -156,6 +169,9 @@ def main():
     subprocess.run([sys.executable,str(ROOT/"ci/release_bundle.py"),"check"],cwd=ROOT,check=True)
     source=checked_files(ROOT,tracked_paths(ROOT));commit=git("rev-parse","HEAD");tree=git("rev-parse","HEAD^{tree}")
     ctx={"source":source,"commit":commit,"tree":tree,"solidity":{n:sha(b) for n,b in source.items() if n.startswith("src/") and n.endswith(".sol")}}
+    obligations=runpy.run_path(str(ROOT/"formal/verify.py"))["OBLIGATIONS"]
+    ctx["obligations"]={o["id"]:o for o in obligations}
+    ctx["expected_sbom"]=canonical(sbom(ROOT,supply_policy(ROOT)))
     workflows=evaluate(commit)
     require(all(w["passed"] for w in workflows),"Live exact-commit CI gate incomplete")
     records=[]

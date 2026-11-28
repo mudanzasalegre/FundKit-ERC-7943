@@ -38,20 +38,28 @@ def load_z3():
     raise RuntimeError('Install libz3 or the pinned z3-solver package')
 
 
-lib = load_z3()
-for name, types, result in [
-    ('Z3_mk_config', [], C.c_void_p),
-    ('Z3_del_config', [C.c_void_p], None),
-    ('Z3_mk_context', [C.c_void_p], C.c_void_p),
-    ('Z3_del_context', [C.c_void_p], None),
-    ('Z3_eval_smtlib2_string', [C.c_void_p, C.c_char_p], C.c_char_p),
-    ('Z3_get_full_version', [], C.c_char_p),
-]:
-    fn = getattr(lib, name)
-    fn.argtypes, fn.restype = types, result
+lib = None
+
+
+def solver_lib():
+    global lib
+    if lib is None:
+        lib = load_z3()
+        for name, types, result in [
+            ('Z3_mk_config', [], C.c_void_p),
+            ('Z3_del_config', [C.c_void_p], None),
+            ('Z3_mk_context', [C.c_void_p], C.c_void_p),
+            ('Z3_del_context', [C.c_void_p], None),
+            ('Z3_eval_smtlib2_string', [C.c_void_p, C.c_char_p], C.c_char_p),
+            ('Z3_get_full_version', [], C.c_char_p),
+        ]:
+            fn = getattr(lib, name)
+            fn.argtypes, fn.restype = types, result
+    return lib
 
 
 def solve(program):
+    lib = solver_lib()
     cfg = lib.Z3_mk_config()
     ctx = lib.Z3_mk_context(cfg)
     lib.Z3_del_config(cfg)
@@ -200,6 +208,7 @@ theorem('NEG-03-double-refund', 'b e a', ['(and (= b e) (>= e a) (> a 0))'],
 
 
 def main():
+    lib = solver_lib()
     report = {'solver': lib.Z3_get_full_version().decode(), 'scope': 'abstract arithmetic/state obligations; not full EVM equivalence', 'obligations': [], 'source_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'src').rglob('*.sol'))}}
     folder = ROOT / 'reports' / 'formal'; folder.mkdir(parents=True, exist_ok=True)
     smt = folder / 'smt'; smt.mkdir(exist_ok=True)
