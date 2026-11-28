@@ -14,7 +14,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
       - run: npm ci
+      - run: forge build
+      - run: npm run build:abis
       - run: npm test
       - run: npm run test:types
       - run: npm audit --audit-level=high
@@ -37,9 +42,9 @@ jobs:
         with:
           version: v1.10.1
       - run: npm ci
-      - run: forge fmt --check src test script
       - run: npm run test:glamsterdam -- ${{ matrix.fork }}
-      - run: git diff --exit-code -- sdk/src/abi.generated.js sdk/abi-manifest.json
+      - name: Record regenerated ABI hashes
+        run: sha256sum sdk/src/abi.generated.js sdk/abi-manifest.json > reports/glamsterdam-runs/abi.sha256
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

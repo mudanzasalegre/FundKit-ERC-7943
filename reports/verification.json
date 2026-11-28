@@ -1,0 +1,345 @@
+{
+  "release": "2.1.0-rc.1",
+  "generatedAt": "2026-11-28T12:12:05.623081+00:00",
+  "solidity": "0.8.39+commit.ce47f2c8",
+  "foundry": "1.10.1",
+  "evm": "cancun",
+  "optimizerRuns": 200,
+  "viaIR": true,
+  "seed": 7943212026,
+  "compilerErrors": 0,
+  "compilerWarnings": 0,
+  "foundry_tests": {
+    "suites": 27,
+    "passed": 264,
+    "failed": 0,
+    "skipped": 0,
+    "fuzz": [
+      {
+        "test": "testFuzzFeeQuoteNeverExceedsIntervalAssets(uint16,uint16)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_viewsNeverRevert(address,address,uint256)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_custodyVerificationMalformedInputDoesNotRevert(bytes)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_roundTripNeverCreatesSettlementAssets(uint96,uint96)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_fullWidthQuotientIsExactFloor(uint256,uint256,uint256)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_smallProductMatchesNativeDivision(uint128,uint128,uint256)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_accumulatorLargeSupplyDustConservation(uint160,uint64)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_accumulatorLiabilitiesNeverExceedFunding(uint96,uint96,uint96,uint96)",
+        "runs": 2048
+      },
+      {
+        "test": "testFuzz_snapshotTotalClaimsNeverExceedEpochRewards(uint96,uint96,uint96)",
+        "runs": 2048
+      }
+    ],
+    "invariant_campaigns": [
+      {
+        "suite": "test/invariant/FundAccounting.t.sol:FundAccountingInvariantTest",
+        "representative_test": "invariant_escrowSharesEqualsFundManagerBalance()",
+        "runs": 512,
+        "calls": 65536,
+        "reverts": 3386,
+        "metrics": {
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_requestRedeem": {
+            "calls": 5920,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_warp": {
+            "calls": 5897,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_instantRedeem": {
+            "calls": 6084,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_setFees": {
+            "calls": 5887,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_requestDeposit": {
+            "calls": 5870,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_claimCanceled": {
+            "calls": 5902,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_instantDeposit": {
+            "calls": 5948,
+            "reverts": 6,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_cancel": {
+            "calls": 6132,
+            "reverts": 218,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_process": {
+            "calls": 6076,
+            "reverts": 18,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_setMode": {
+            "calls": 5858,
+            "reverts": 3144,
+            "discards": 0
+          },
+          "test/invariant/FundAccounting.t.sol:FundAccountingHandler.op_setFeeRecipient": {
+            "calls": 5962,
+            "reverts": 0,
+            "discards": 0
+          }
+        }
+      },
+      {
+        "suite": "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationInvariant",
+        "representative_test": "invariant_attackersCannotPauseSystem()",
+        "runs": 512,
+        "calls": 65536,
+        "reverts": 0,
+        "metrics": {
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_navOracleAdmin": {
+            "calls": 2764,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_proofsAdmin": {
+            "calls": 2638,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_freezeAdmin": {
+            "calls": 2776,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_fmProcessRedeem": {
+            "calls": 2715,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_rolesGrantRevoke": {
+            "calls": 2790,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_queueProcessRedeem": {
+            "calls": 2694,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenForcedTransfer": {
+            "calls": 2771,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_yieldAdmin": {
+            "calls": 2724,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_docsAdmin": {
+            "calls": 2814,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenBurnVictim": {
+            "calls": 2786,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenPauseOracle": {
+            "calls": 2681,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenSetModules": {
+            "calls": 2732,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_custodyOracleAdmin": {
+            "calls": 2747,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenRewireCore": {
+            "calls": 2709,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenAdminFlags": {
+            "calls": 2803,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_queueProcessDeposit": {
+            "calls": 2713,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_fmProcessDeposit": {
+            "calls": 2675,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_fmAdmin": {
+            "calls": 2688,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenPauseFundOps": {
+            "calls": 2660,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenMint": {
+            "calls": 2782,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_queueAdmin": {
+            "calls": 2677,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenPauseTransfers": {
+            "calls": 2752,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_forcedAdmin": {
+            "calls": 2763,
+            "reverts": 0,
+            "discards": 0
+          },
+          "test/invariant/NoPrivilegeEscalation.t.sol:NoPrivilegeEscalationHandler.attacker_tokenSetFrozenTokens": {
+            "calls": 2682,
+            "reverts": 0,
+            "discards": 0
+          }
+        }
+      }
+    ],
+    "fuzz_runs_total": 18432,
+    "stateful_calls_total": 131072
+  },
+  "sdk_api_tests": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "local_chain_checks": 25,
+  "coverage": {
+    "LF": 3396,
+    "LH": 2974,
+    "FNF": 570,
+    "FNH": 503,
+    "BRF": 857,
+    "BRH": 428,
+    "lines_percent": 87.57,
+    "functions_percent": 88.25,
+    "branches_percent": 49.94
+  },
+  "slither": {
+    "version": "0.11.6",
+    "success": true,
+    "findings": 158,
+    "by_impact": {
+      "High": 21,
+      "Medium": 15,
+      "Low": 73,
+      "Informational": 48,
+      "Optimization": 1
+    },
+    "interpretation": "Tool alerts with individual recorded review; not confirmed vulnerability counts."
+  },
+  "npm_production_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "production_source_sha256": {
+    "src/access/RoleManager.sol": "5432ed7984b13601eebc89e38e551a7ff2565fbf73587aa7a0d71f9cc879e862",
+    "src/compliance/ComplianceModule.sol": "b5f14e0135d1b3bf7b04f95d44302b6b0ce49c6dec4c5db7b293212af940857a",
+    "src/compliance/IdentityAttestation.sol": "88bb6b6c40cebf4ed85084f280a85ed744e53396c78a53a5e85f557e3725cfa6",
+    "src/control/EmergencyPause.sol": "1d57757adf161745b39e31fe0838f6fdc4e8edd6dbc1766633911a991cff09a2",
+    "src/control/ForcedTransferController.sol": "f70f87c058f1d3830b6a229eb18767d41ec7b0860dfca7463a1afc173eab0fba",
+    "src/control/FreezeManager.sol": "c1b5977761e5dd653ced07699d26cc725be5c37bb9e81420a670a78e65da1366",
+    "src/core/CompliantFundShare.sol": "cbe5fbf4f7fb3a071e1e80349bfeae682c00c847d23feb53a5f1772b49499840",
+    "src/corporate/CorporateActions.sol": "94c7b22be79ce02e86abf8cb6001996502db648e1510a217904b624b05578b68",
+    "src/custody/CustodyVault.sol": "92de67909c8716d2381b85903514382b5f9b400c161d13de5aed479fb9d2c22f",
+    "src/factory/FundFactory.sol": "9cb2bbee9adbb614580b701146786348300c78038056d37c30f5ed124788863c",
+    "src/factory/FundRegistry.sol": "b0febd56debbc8453adf2a04d463c5fd2985ae9fb399c9bda4b10f40db7d6c01",
+    "src/fees/FeeManager.sol": "0a3065f3ac4419343e135b9763e3b3342b727d210f0038ea1c8bf8dd388acd8c",
+    "src/fund/FundManager.sol": "ad32ef71c4f8f6015a8f483cb121a8ca6be05070d67a18ae131b625067a01364",
+    "src/governance/MultisigGuardian.sol": "72b4c2b27e8256f7079a0edb38a79941a3559653860766d7c87e940cd58bc61d",
+    "src/governance/TimelockController.sol": "1e743558197dca9ae3335310d9fc3052abf251a12f2a63998fd096d8e127f8f4",
+    "src/interfaces/fundkit/FundKitErrors.sol": "e2e213f2d52cf07fdafb2971d58c416d47da9e802fd0f1953fdc4b9b037675ae",
+    "src/interfaces/fundkit/FundKitTypes.sol": "a60b552c1e165103d4dd30eec7178b5b4452d9ebb6dad34e274214eecbe277ac",
+    "src/interfaces/fundkit/IBridgeAdapter.sol": "7639f90be5836e47ac6abd1e4842df26b2e089f2196682704a70b88cf4171017",
+    "src/interfaces/fundkit/IComplianceModule.sol": "83a72b1d611ec03740da1a1cae588161ff1fd2e9c9f48c3be19a7eb6e9dc8e13",
+    "src/interfaces/fundkit/ICustodyOracle.sol": "e03a3fe903d578b45e458f3ec7f1d8c44005fb89d174e88266102dc7daa1e30d",
+    "src/interfaces/fundkit/IDocumentRegistry.sol": "60864be3cb7e709daa66d78d7d42abc63e70c81e74ded4ed6f0e311988fd4c25",
+    "src/interfaces/fundkit/IEmergencyPause.sol": "cf506a791fe27121f996e17a9e6e54831a46b92ba73cb0ae4d055bf539a28003",
+    "src/interfaces/fundkit/IForcedTransferModule.sol": "a06d3976eeda55bdf2c43b6fab7c0ba7e0258cc9fe2daba9a071b52879733b6b",
+    "src/interfaces/fundkit/IFreezeModule.sol": "38ca4c99e4458d58b3cbdcc716a4ff39114c5a4c4ab050d4e00ce55e315f687f",
+    "src/interfaces/fundkit/IFundKitCore.sol": "0b8e371dc2617a82dc16871ed0db55f00d42ef9567143e79969543411642bd84",
+    "src/interfaces/fundkit/IFundKitModule.sol": "145a171a1ffc8c564959ab0e4f356d0f87c249ead00c72cde2b34074afa83005",
+    "src/interfaces/fundkit/IFundManager.sol": "da1195af568c575ed1991333dd5ed73396c2cd9468482d134757ef18cb5fe12e",
+    "src/interfaces/fundkit/IGuardian.sol": "ea018258b131193eee83f22325761209050ec35f844deb50fc8923762e3fc9c1",
+    "src/interfaces/fundkit/IIdentityAttestation.sol": "f393c99d3d18b7e90052e8d469249d8edd11c44fda8917182d037febcc7f62bd",
+    "src/interfaces/fundkit/IMintBurnShare.sol": "79b44e58867a738c562ad4eb8f3d95a947c8bdf4e622d0d02d3790a125fe5e40",
+    "src/interfaces/fundkit/INavOracle.sol": "d4b5684602c03d795f740a7b20864f5d713a5d13f271d990aa3c0c8145577078",
+    "src/interfaces/fundkit/IProofRegistry.sol": "0da3347ba36e3cc7abc2bdf57420d30f0f833de1a436f96e988cc23ca63a6635",
+    "src/interfaces/fundkit/ISettlementQueue.sol": "d6ec670bedc6a5267c2ee8d1002b3a40b54e510b7996ad3d4f3c03f56a1b731b",
+    "src/interfaces/fundkit/IYieldModule.sol": "14286634b1af33e560c2e2991c25d5dd9816d65b8344977f8ad3ae9cbb9c44b2",
+    "src/libraries/Math512.sol": "d3b3f4727a60db6fccbb862c8c57726f61f3cea7a0c870cbaece979cf5659a9b",
+    "src/oracle/CustodyOracle.sol": "6d9d8792932682542037ae1cc5f4d184e6c3ad22dba71689cb45c2aa50a6c421",
+    "src/oracle/NavOracle.sol": "f9375efe73d646b4fa229e988353045880acc762e82b6691c7ca7eb423c53c64",
+    "src/policy/JurisdictionProfiles.sol": "ff700af1e48e7971cab3dff32741f2392067ba5c546bcc2c3c60d21d84a7d40e",
+    "src/registry/DocumentRegistry.sol": "f1a0f35fc5322aee5b29e60d1cae24f3b50d085423149cba6520a948322a1536",
+    "src/registry/ProofRegistry.sol": "b342a1bef6e202a89e77707b9deb0bed5655f12bf58587d4e3d62cd4e56d48b3",
+    "src/reporting/FundLens.sol": "dd651365768ad14241abb852d3dfe94e801e8706e0d5d4803381923fd122ff8e",
+    "src/settlement/SettlementQueue.sol": "4c22f87edb06c32ed2f3576bd43f4cda92fc74eb28417caead4915dfa440c38b",
+    "src/yield/SnapshotModule.sol": "413537fe97bfc86b0fcb876600383f0d7238f27c34412bce82e7439bf87872f7",
+    "src/yield/YieldAccumulator.sol": "fb275851ac2d9f57634edaa382bb21a2eaebe82dced46c563f3e05d4bbc2df97"
+  },
+  "limitations": [
+    "Internal engineering review, not independent external audit or formal verification.",
+    "Local Anvil execution only; no public-chain deployment.",
+    "Coverage uses viaIR source maps with known attribution limitations."
+  ]
+}

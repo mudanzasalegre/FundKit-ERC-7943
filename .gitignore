@@ -1,0 +1,24 @@
+# Build outputs and local credentials; docs and evidence stay versioned.
+out/
+cache/
+node_modules/
+broadcast/
+deployments/
+.env
+.env.*
+!.env.example
+*.keystore
+*.key
+*.pem
+coverage/
+lcov.info
+
+out-amsterdam/
+cache-amsterdam/
+reports/glamsterdam-runs/
+
+out-fork-*/
+cache-fork-*/
+reports/ci/
+.audit-venv/
+__pycache__/

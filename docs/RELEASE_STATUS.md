@@ -1,0 +1,13 @@
+# FundKit 2.2.0-rc.3 — Full integration candidate
+
+Status: **not production-approved**. FundKit is independent of uAgri. The full source is recovered from rc.2, itself based on the validated 2.1.0-rc.1 archive. Source changes invalidate the old security review and prior test results. The existing reports are historical, not evidence for rc.3.
+
+Portable build target: Cancun, Solidity 0.8.39, Foundry 1.10.1. The Amsterdam compiler profile is experimental. Use actual fork execution and receipt fingerprints, not names or chain IDs. EIP-8037/8038 may still be revised; re-test any new final specification. See https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038 and https://eips.ethereum.org/EIPS/eip-8037.
+
+Release gates:
+- source integrity, clean build, regenerated ABI, SDK/API and TypeScript tests;
+- Cancun/Osaka/Amsterdam full Solidity suites and portable-bytecode integration;
+- fresh static-analysis report and explicit review of all findings against exact source hashes;
+- public testnet integration with an authorized funded test wallet, followed by independent review and an operational custody/valuation plan.
+
+No credentials, no mainnet transaction, no automatic production tag. A successful standalone test run or a positive RPC probe is not full fork compatibility. Previous accounting scope limits (queued redemption + yield disabled; performance fees only for supported closed periods) remain.

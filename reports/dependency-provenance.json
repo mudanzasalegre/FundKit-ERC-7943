@@ -1,0 +1,8 @@
+{
+  "forge-std": {
+    "version": "v1.17.0",
+    "commit": "f3dae6e6ee381f25eb6a246f7da9b85c91a68219",
+    "archiveSha256": "79b96423c021a859afcc253707732f46dc8ffe32813b10b8b4ee0ce9833d7081",
+    "source": "https://github.com/foundry-rs/forge-std"
+  }
+}

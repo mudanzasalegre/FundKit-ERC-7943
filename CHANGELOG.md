@@ -1,0 +1,46 @@
+# Cambios FundKit 2.2.0-rc.3
+
+- Integración íntegra de contratos, SDK/API y despliegue de rc.2.
+- Simulación del presupuesto de gas sobre contexto canónico, protección de la intención de firma y validación de cadena al terminar las lecturas.
+- CI independiente de la aprobación de seguridad, que conserva como pendiente una revisión de fuentes modificadas.
+- Evidencias de 2.1 conservadas como históricas; no se heredan como resultados nuevos.
+
+# Cambios de FundKit 2.1.0-rc.1
+
+Fecha de la iteración: 28 de noviembre de 2026.
+
+## Base y compatibilidad
+
+La base verificable es el ZIP original `01-ERC7943-FundKit.zip`. Esta entrega implementa y valida
+las mejoras sobre esa base; no presupone que los cambios descritos en conversaciones anteriores
+estuvieran guardados en el archivo original. FundKit es independiente de uAgri.
+
+La migración usa Solidity 0.8.39, Foundry 1.10.1, forge-std 1.17.0 y objetivo Cancun. Los cambios
+de estado y de seguridad requieren nuevos despliegues. Se preservan las interfaces internas donde
+es posible y se añaden funciones explícitas; la interfaz ERC-7943 anunciada incluye la versión
+vigente y la anterior como compatibilidad.
+
+## Correcciones principales
+
+- Reembolsos autorizados por el titular, incluyendo la variante con permit.
+- Escrow separado del dinero disponible y recuperación final condicionada.
+- Conversión explícita entre decimales y aritmética de precisión completa.
+- Tarifas conservadas en solicitudes pendientes y cancelación por el pagador.
+- Emisor financiero único, permisos de arranque retirados y protecciones del depósito del gestor.
+- Dividendos con índices/fracciones y restos globales; cierres de snapshot inmutables.
+- Reentrancia, respuestas ABI malformadas, pausa, antigüedad y reutilización de firmas revisadas.
+- Revocación de identidad, cambios de proveedor y rotación de firmantes con generaciones de nonce.
+- Adaptador de emergencia enlazado al núcleo: pausa operativa real y reanudación exclusiva del gobierno.
+
+## Funciones implementadas
+
+- Factoría atómica de catorce clones por fondo y registro de estados.
+- Comisiones de períodos de oferta constante, custodia, perfiles de política, operaciones corporativas
+  y consultas agregadas.
+- SDK JavaScript con tipos, ABI verificada frente al código fuente y firmas EIP-712/EIP-2612.
+- API HTTP sin custodia de claves, validación de cantidades, límites de recursos y transacciones sin firmar.
+- Scripts de despliegue inicial, módulos opcionales, gobernanza, oráculos y simulación completa local.
+- Informes de compilación, pruebas, fuzz, invariantes, cobertura, gas y análisis estático revisado.
+
+Los informes de `docs/` detallan hallazgos y límites. `reports/verification.json` contiene los resultados
+exactos del paquete, sin sumar ejecuciones repetidas ni pruebas de generaciones anteriores.

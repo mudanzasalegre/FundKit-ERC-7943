@@ -1,0 +1,8 @@
+{
+  "filter_paths": "(^|/)(lib|test|script|out)/",
+  "exclude_dependencies": true,
+  "exclude_informational": false,
+  "exclude_low": false,
+  "exclude_optimization": false,
+  "fail_on": "none"
+}

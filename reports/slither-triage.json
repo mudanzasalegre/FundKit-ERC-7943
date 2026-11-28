@@ -1,0 +1,1988 @@
+{
+  "schemaVersion": 1,
+  "tool": "Slither 0.11.6",
+  "reviewDate": "2026-11-28",
+  "reviewed_source_sha256": {
+    "src/access/RoleManager.sol": "5432ed7984b13601eebc89e38e551a7ff2565fbf73587aa7a0d71f9cc879e862",
+    "src/compliance/ComplianceModule.sol": "b5f14e0135d1b3bf7b04f95d44302b6b0ce49c6dec4c5db7b293212af940857a",
+    "src/compliance/IdentityAttestation.sol": "88bb6b6c40cebf4ed85084f280a85ed744e53396c78a53a5e85f557e3725cfa6",
+    "src/control/EmergencyPause.sol": "1d57757adf161745b39e31fe0838f6fdc4e8edd6dbc1766633911a991cff09a2",
+    "src/control/ForcedTransferController.sol": "f70f87c058f1d3830b6a229eb18767d41ec7b0860dfca7463a1afc173eab0fba",
+    "src/control/FreezeManager.sol": "c1b5977761e5dd653ced07699d26cc725be5c37bb9e81420a670a78e65da1366",
+    "src/core/CompliantFundShare.sol": "cbe5fbf4f7fb3a071e1e80349bfeae682c00c847d23feb53a5f1772b49499840",
+    "src/corporate/CorporateActions.sol": "94c7b22be79ce02e86abf8cb6001996502db648e1510a217904b624b05578b68",
+    "src/custody/CustodyVault.sol": "92de67909c8716d2381b85903514382b5f9b400c161d13de5aed479fb9d2c22f",
+    "src/factory/FundFactory.sol": "9cb2bbee9adbb614580b701146786348300c78038056d37c30f5ed124788863c",
+    "src/factory/FundRegistry.sol": "b0febd56debbc8453adf2a04d463c5fd2985ae9fb399c9bda4b10f40db7d6c01",
+    "src/fees/FeeManager.sol": "0a3065f3ac4419343e135b9763e3b3342b727d210f0038ea1c8bf8dd388acd8c",
+    "src/fund/FundManager.sol": "ad32ef71c4f8f6015a8f483cb121a8ca6be05070d67a18ae131b625067a01364",
+    "src/governance/MultisigGuardian.sol": "72b4c2b27e8256f7079a0edb38a79941a3559653860766d7c87e940cd58bc61d",
+    "src/governance/TimelockController.sol": "1e743558197dca9ae3335310d9fc3052abf251a12f2a63998fd096d8e127f8f4",
+    "src/interfaces/fundkit/FundKitErrors.sol": "e2e213f2d52cf07fdafb2971d58c416d47da9e802fd0f1953fdc4b9b037675ae",
+    "src/interfaces/fundkit/FundKitTypes.sol": "a60b552c1e165103d4dd30eec7178b5b4452d9ebb6dad34e274214eecbe277ac",
+    "src/interfaces/fundkit/IBridgeAdapter.sol": "7639f90be5836e47ac6abd1e4842df26b2e089f2196682704a70b88cf4171017",
+    "src/interfaces/fundkit/IComplianceModule.sol": "83a72b1d611ec03740da1a1cae588161ff1fd2e9c9f48c3be19a7eb6e9dc8e13",
+    "src/interfaces/fundkit/ICustodyOracle.sol": "e03a3fe903d578b45e458f3ec7f1d8c44005fb89d174e88266102dc7daa1e30d",
+    "src/interfaces/fundkit/IDocumentRegistry.sol": "60864be3cb7e709daa66d78d7d42abc63e70c81e74ded4ed6f0e311988fd4c25",
+    "src/interfaces/fundkit/IEmergencyPause.sol": "cf506a791fe27121f996e17a9e6e54831a46b92ba73cb0ae4d055bf539a28003",
+    "src/interfaces/fundkit/IForcedTransferModule.sol": "a06d3976eeda55bdf2c43b6fab7c0ba7e0258cc9fe2daba9a071b52879733b6b",
+    "src/interfaces/fundkit/IFreezeModule.sol": "38ca4c99e4458d58b3cbdcc716a4ff39114c5a4c4ab050d4e00ce55e315f687f",
+    "src/interfaces/fundkit/IFundKitCore.sol": "0b8e371dc2617a82dc16871ed0db55f00d42ef9567143e79969543411642bd84",
+    "src/interfaces/fundkit/IFundKitModule.sol": "145a171a1ffc8c564959ab0e4f356d0f87c249ead00c72cde2b34074afa83005",
+    "src/interfaces/fundkit/IFundManager.sol": "da1195af568c575ed1991333dd5ed73396c2cd9468482d134757ef18cb5fe12e",
+    "src/interfaces/fundkit/IGuardian.sol": "ea018258b131193eee83f22325761209050ec35f844deb50fc8923762e3fc9c1",
+    "src/interfaces/fundkit/IIdentityAttestation.sol": "f393c99d3d18b7e90052e8d469249d8edd11c44fda8917182d037febcc7f62bd",
+    "src/interfaces/fundkit/IMintBurnShare.sol": "79b44e58867a738c562ad4eb8f3d95a947c8bdf4e622d0d02d3790a125fe5e40",
+    "src/interfaces/fundkit/INavOracle.sol": "d4b5684602c03d795f740a7b20864f5d713a5d13f271d990aa3c0c8145577078",
+    "src/interfaces/fundkit/IProofRegistry.sol": "0da3347ba36e3cc7abc2bdf57420d30f0f833de1a436f96e988cc23ca63a6635",
+    "src/interfaces/fundkit/ISettlementQueue.sol": "d6ec670bedc6a5267c2ee8d1002b3a40b54e510b7996ad3d4f3c03f56a1b731b",
+    "src/interfaces/fundkit/IYieldModule.sol": "14286634b1af33e560c2e2991c25d5dd9816d65b8344977f8ad3ae9cbb9c44b2",
+    "src/libraries/Math512.sol": "d3b3f4727a60db6fccbb862c8c57726f61f3cea7a0c870cbaece979cf5659a9b",
+    "src/oracle/CustodyOracle.sol": "6d9d8792932682542037ae1cc5f4d184e6c3ad22dba71689cb45c2aa50a6c421",
+    "src/oracle/NavOracle.sol": "f9375efe73d646b4fa229e988353045880acc762e82b6691c7ca7eb423c53c64",
+    "src/policy/JurisdictionProfiles.sol": "ff700af1e48e7971cab3dff32741f2392067ba5c546bcc2c3c60d21d84a7d40e",
+    "src/registry/DocumentRegistry.sol": "f1a0f35fc5322aee5b29e60d1cae24f3b50d085423149cba6520a948322a1536",
+    "src/registry/ProofRegistry.sol": "b342a1bef6e202a89e77707b9deb0bed5655f12bf58587d4e3d62cd4e56d48b3",
+    "src/reporting/FundLens.sol": "dd651365768ad14241abb852d3dfe94e801e8706e0d5d4803381923fd122ff8e",
+    "src/settlement/SettlementQueue.sol": "4c22f87edb06c32ed2f3576bd43f4cda92fc74eb28417caead4915dfa440c38b",
+    "src/yield/SnapshotModule.sol": "413537fe97bfc86b0fcb876600383f0d7238f27c34412bce82e7439bf87872f7",
+    "src/yield/YieldAccumulator.sol": "fb275851ac2d9f57634edaa382bb21a2eaebe82dced46c563f3e05d4bbc2df97"
+  },
+  "findings": [
+    {
+      "id": "a1719cb7cabe79de514c7d0519bf38e5c4a1b250612db5b16ab51fb1dfd7fd68",
+      "check": "arbitrary-send-eth",
+      "impact": "High",
+      "classification": "intentional_behavior",
+      "rationale": "MultisigGuardian es un ejecutor de tesorería y gobernanza: enviar ETH al destino aprobado es su función explícita. hashCall liga destino, valor, datos, cadena, contrato, época, caducidad y salt; execute exige umbral y consume la aprobación antes de CALL, con guarda global de reentrada. No se encontró una ruta que permita sustituir el destinatario sin nueva aprobación.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "0dafff58d1ab6fb2bef4c0f234c89f1af0818c382bdde506722b7c0913cf6669",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El saldo anterior se conserva deliberadamente como referencia para comprobar el débito y crédito exactos y que la distribución no deje fondos ni consuma donaciones ajenas. executeDistribution usa guarded, exige gobierno, fija Executed antes de interactuar y solo acepta el módulo de rentas enlazado con el mismo activo. Las regresiones verifican rollback de estado, balances y allowances si el pago o el módulo fallan. No se usa el saldo antiguo como si fuera el saldo actual.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "1f6d3c90fe9e8f95edce784c3ee8c37cd631f77b47d149eadcfc5a6e305041d9",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Los balances anteriores del pagador, tesorería y receptor son una referencia intencional para rechazar débito/crédito distinto del importe autorizado. fundLiquidity y releaseToCustodian comparten guarded; las salidas además exigen gobierno, pausa, tesorería enlazada y ausencia de escrow. Las pruebas de callbacks, tokens con descuento, revocación y reembolsos reales comprueban el rechazo y la atomicidad. Se confía en el activo configurado; un token que miente coordinadamente no queda validado por estas comprobaciones.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "405b222fd7e66e4005d8263ec9115f0d55744c323f41ca9371036272d8281c9c",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Los balances anteriores del pagador, tesorería y receptor son una referencia intencional para rechazar débito/crédito distinto del importe autorizado. fundLiquidity y releaseToCustodian comparten guarded; las salidas además exigen gobierno, pausa, tesorería enlazada y ausencia de escrow. Las pruebas de callbacks, tokens con descuento, revocación y reembolsos reales comprueban el rechazo y la atomicidad. Se confía en el activo configurado; un token que miente coordinadamente no queda validado por estas comprobaciones.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "414fa90b35a8ff8baac237c4df2a2ed06a6f73f0c90475d837cb15d91200ef90",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "SnapshotModule deliberately compares the sender debit before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. The notify/claim callback tests verify rejection of nested entry, and donation/deficit tests verify reserve accounting.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "41692086bd44e83c5ffa86e3686d2b4ec36403c640490e3eaa9f40144715e17a",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El saldo anterior se conserva deliberadamente como referencia para comprobar el débito y crédito exactos y que la distribución no deje fondos ni consuma donaciones ajenas. executeDistribution usa guarded, exige gobierno, fija Executed antes de interactuar y solo acepta el módulo de rentas enlazado con el mismo activo. Las regresiones verifican rollback de estado, balances y allowances si el pago o el módulo fallan. No se usa el saldo antiguo como si fuera el saldo actual.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "5524065657454abc6a99ba7cc02e27efc79a46f33c49919045341dc4d3b0960f",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Los balances anteriores del pagador, tesorería y receptor son una referencia intencional para rechazar débito/crédito distinto del importe autorizado. fundLiquidity y releaseToCustodian comparten guarded; las salidas además exigen gobierno, pausa, tesorería enlazada y ausencia de escrow. Las pruebas de callbacks, tokens con descuento, revocación y reembolsos reales comprueban el rechazo y la atomicidad. Se confía en el activo configurado; un token que miente coordinadamente no queda validado por estas comprobaciones.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "664a4ac7ebb3d4bc3f78421452646ded93adaa859a4babdf181a9a65eab99c84",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El saldo anterior se conserva deliberadamente como referencia para comprobar el débito y crédito exactos y que la distribución no deje fondos ni consuma donaciones ajenas. executeDistribution usa guarded, exige gobierno, fija Executed antes de interactuar y solo acepta el módulo de rentas enlazado con el mismo activo. Las regresiones verifican rollback de estado, balances y allowances si el pago o el módulo fallan. No se usa el saldo antiguo como si fuera el saldo actual.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "814dd5167bca088e1ca5b20b39a61f5356194b9164526ee0d590c1cf7c6762e2",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El saldo anterior se conserva deliberadamente como referencia para comprobar el débito y crédito exactos y que la distribución no deje fondos ni consuma donaciones ajenas. executeDistribution usa guarded, exige gobierno, fija Executed antes de interactuar y solo acepta el módulo de rentas enlazado con el mismo activo. Las regresiones verifican rollback de estado, balances y allowances si el pago o el módulo fallan. No se usa el saldo antiguo como si fuera el saldo actual.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "88fe0f07a967c37c212f663a4ee862b96f71e794296dcf32b1daca6f362f3f1a",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "YieldAccumulator deliberately compares the receiver credit before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. The notify/claim callback tests verify rejection of nested entry, and donation/deficit tests verify reserve accounting.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "9238898a70209f38e4c4bfb458e1b768731c34cc3c9b6a477ff5d7272f0ad68b",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El saldo anterior se conserva deliberadamente como referencia para comprobar el débito y crédito exactos y que la distribución no deje fondos ni consuma donaciones ajenas. executeDistribution usa guarded, exige gobierno, fija Executed antes de interactuar y solo acepta el módulo de rentas enlazado con el mismo activo. Las regresiones verifican rollback de estado, balances y allowances si el pago o el módulo fallan. No se usa el saldo antiguo como si fuera el saldo actual.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "9540e932614d5aec0ae5fe06c56f39e7527e368fe7f197446216e4f9021e7433",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "SnapshotModule deliberately compares the receiver credit before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. The notify/claim callback tests verify rejection of nested entry, and donation/deficit tests verify reserve accounting.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "b19109493924c60410192bf1ff77927c8cceea16c106e376161860694204148b",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "YieldAccumulator deliberately compares the sender debit before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. The notify/claim callback tests verify rejection of nested entry, and donation/deficit tests verify reserve accounting.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "bcb5b9d9cb437e4ac2ecd6fac5280e086acc7c2dd2f69f8c8c85127c0e660283",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El saldo anterior se conserva deliberadamente como referencia para comprobar el débito y crédito exactos y que la distribución no deje fondos ni consuma donaciones ajenas. executeDistribution usa guarded, exige gobierno, fija Executed antes de interactuar y solo acepta el módulo de rentas enlazado con el mismo activo. Las regresiones verifican rollback de estado, balances y allowances si el pago o el módulo fallan. No se usa el saldo antiguo como si fuera el saldo actual.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "c3f68550d6b8c8ec6013722f36eb1e0e132ccf5313bc5398c040f2510defd855",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "SnapshotModule deliberately compares the reward receipt before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. The notify/claim callback tests verify rejection of nested entry, and donation/deficit tests verify reserve accounting.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "cb7218681c09be5f8a7b111fc6c370a4a04b8ec9247a1933c85c49519055a2d6",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "YieldAccumulator deliberately compares the reward receipt before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. The notify/claim callback tests verify rejection of nested entry, and donation/deficit tests verify reserve accounting.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "e82ea273e179a3f6b6389b5e1bff36f32e89704e98866f0eb3aa06a4d249c2c5",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "FundManager deliberately compares the sender debit before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. FundManager separately subtracts pending deposit escrow in availableLiquidity before any treasury payout.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "ee281320fc2cbb19bcd333925dc2d378a40fc9aebf2a66f140879e2334ed0c41",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Los balances anteriores del pagador, tesorería y receptor son una referencia intencional para rechazar débito/crédito distinto del importe autorizado. fundLiquidity y releaseToCustodian comparten guarded; las salidas además exigen gobierno, pausa, tesorería enlazada y ausencia de escrow. Las pruebas de callbacks, tokens con descuento, revocación y reembolsos reales comprueban el rechazo y la atomicidad. Se confía en el activo configurado; un token que miente coordinadamente no queda validado por estas comprobaciones.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "f4a1fdd5328b6e3ab9bff3245fd2cd488a91af5ffddd05d7c6e99f0d81879c66",
+      "check": "reentrancy-balance",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "FundManager deliberately compares the receiver credit before and after the ERC-20 call to require an exact token movement. The earlier balance is a measurement baseline, not spendable liquidity or an entitlement that is reused after an unchecked callback. Every reachable mutating entry point calling this helper executes under the same nonReentrant guard; reward hooks and reward-token changes are guarded as well. Token call failure, malformed return data, a nonexact debit or a nonexact credit reverts the whole transaction. The baseline comparison is therefore the defense against fee-on-transfer/rebasing behavior, rather than the reported stale-accounting vulnerability. A token that falsifies all balance getters remains outside the documented supported-token assumption. FundManager separately subtracts pending deposit escrow in availableLiquidity before any treasury payout.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "5766e65773814519c1cfa2c3efd263de4026b0ebee71ac09a601fb2b944a405d",
+      "check": "uninitialized-state",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "SnapshotModule._balanceCkpts is a mapping to dynamic arrays. Its required initial state is an empty array for each account, which Solidity provides without an explicit initialization assignment. _writeBalanceCheckpoint obtains a storage reference and either pushes the first checkpoint, updates the checkpoint for the open epoch, or appends a later one. The detector does not recognize initialization through that storage alias. The finalized-epoch test transfers all shares after closing epoch 1 and proves Alice retains epoch-1 entitlement while Bob receives only epoch-2 entitlement; the single-division, multi-epoch and claim-pagination tests also exercise reads from the populated arrays. No undefined storage or missing balance initialization was found.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "94e48137997b3f640564ec3f4ae5c2a02dc0d8d37cd7181989ce6b3edb887041",
+      "check": "uninitialized-state",
+      "impact": "High",
+      "classification": "false_positive",
+      "rationale": "_history es un mapping de arrays dinámicos cuyo estado vacío ya está inicializado por la EVM. recordDocument obtiene una referencia storage al array de la clave y hace push; no depende de un puntero sin inicializar. La prueba de correcciones publica dos entradas y comprueba historial, última entrada y rechazo de índices fuera de rango.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "72b0248270d5bf5df3ff105fec174d8c1ebcbe42759c96c0bcacc151c4fe54d9",
+      "check": "assembly",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La assembly implementa STATICCALL con gas acotado y copia como máximo 32 bytes de retorno para evitar bombas de retorno. Comprueba tamaño exactamente 32; la variante bool admite solo 0/1, y se reserva gas para devolver fallo cerrado. Avanza el puntero de memoria libre sobre su salida reservada. Las pruebas cubren módulo revertido, gas agotado, booleano malformado y presupuesto reducido.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/invariant/NoRevertViews.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "851197affa508a69ac91928d3687e40231d435bc915e6edf1de3d57c7f4ec2ef",
+      "check": "assembly",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La assembly solo extrae campos de calldata tras validar longitud 65 o 64 bytes. El formato compacto separa v de s; después se exige v válido, s no nula y baja, y recuperación no nula. No modifica almacenamiento ni calcula saltos. Los tests de identidad ejercitan registro firmado, replay y cambio de generación; el formato compacto conserva su validación explícita en el código.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "89099ba51a5a7770c55d8a2ee1675eebbdfd68d0fa920fe7f10ab6782b602dc0",
+      "check": "assembly",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "_splitSig exige exactamente 65 bytes antes de leer r, s y v desde calldata. _recover normaliza v, rechaza s nula/alta y el caller exige un firmante activo sin duplicados. Las pruebas cubren formato corto, high-s, v inválida, claves ajenas y firmantes repetidos.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "927faf938d63c8d852f381270061ffcceab46fbd38205c66a76055b052c58b79",
+      "check": "assembly",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La assembly implementa STATICCALL con gas acotado y copia como máximo 32 bytes de retorno para evitar bombas de retorno. Comprueba tamaño exactamente 32; la variante bool admite solo 0/1, y se reserva gas para devolver fallo cerrado. Avanza el puntero de memoria libre sobre su salida reservada. Las pruebas cubren módulo revertido, gas agotado, booleano malformado y presupuesto reducido.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/invariant/NoRevertViews.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "a2dbde1f073aade22e4d1f74b3c0ca5fc2441ab30eddbd50944970c2da21588f",
+      "check": "assembly",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La assembly calcula el miembro alto del producto de 512 bits mediante mul/mulmod para detectar un cociente que no cabe en uint256 antes de llamar Math512.mulDiv. Es aritmética modular deliberada, sin punteros ni almacenamiento. El helper devuelve cero si el resultado desborda, y se prueban decimales de activo/participación y propiedades de la biblioteca matemática.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/security/FundMath512.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "be10076ea930400a3a35bc15294907c534578f37c65b6dc9bc622a9f011b9b93",
+      "check": "assembly",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "_decodeSig160 verifica longitud exacta de 160 bytes antes de leer cinco palabras. Valida que deadline cabe en uint64 y v en uint8 antes de convertirlos; por ello un blob malformado retorna false sin depender de abi.decode. La firma se valida posteriormente con dominio, nonce y low-s. Las pruebas cubren firmas malformadas, caducidad y replay.",
+      "evidence": [
+        "test/integration/NavOracleEIP712.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "d5936caf3d02d0fa4b2cf67aea8688ce15e042fd7f033605d7250c4fa2b9c6a6",
+      "check": "assembly",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "verifySignedCustody exige 256 bytes y revisa las palabras estrechas timestamp/deadline/v antes de abi.decode; la assembly se limita a lecturas dentro de esa longitud. Esto permite devolver false para ABI malformada en lugar de revertir durante la decodificación. Hay fuzzing específico de blobs arbitrarios y pruebas de firmas válidas y vencidas.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/integration/OracleAndCustody.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "dcd4c3f937a2b923a69c7ed2df83a4bb0283e8944341e5bbc03a1ecfd0201b36",
+      "check": "assembly",
+      "impact": "Informational",
+      "source": "src/factory/FundFactory.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El único bloque de ensamblador de la factoría invoca CREATE sobre un bytes memory de 55 bytes construido con el código estándar EIP-1167 y una dirección de implementación comprobada. La memoria usada pertenece a ese array, se respeta su longitud y se comprueba que CREATE no devuelva cero. Las pruebas verifican runtime de 45 bytes, inicialización atómica y ejecución real de clones.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "06f4485b4e16e872c359813b369b5db87702bab75a5743b9e3fbc453df5410ab",
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "source": "src/reporting/FundLens.sol",
+      "classification": "documented_limitation",
+      "rationale": "La complejidad procede de lecturas de módulos opcionales y sus try/catch. El lens no mueve activos ni guarda estado; las ramas separan NAV declarado, liquidez real y vigencia de custodia. Las lecturas de un gestor o activo arbitrario pueden revertir y no se promete no-revert para este agregado. La ruta configurada de la factoría se comprueba con snapshot real y con la API local.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "1f4e581e92b59d4a44aeebfa2abb5855291907681649f41338a2fe7e21023d10",
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "classification": "documented_limitation",
+      "rationale": "forcedTransfer integra autorización regulatoria, destino elegible, protección del escrow, modos de congelación, autorización dual y hooks. Esa complejidad eleva el coste de revisión y justifica mantener pruebas de eventos, autoconsumo, escrow, replay y permisos; el detector no demuestra por sí mismo un fallo. No se eliminan controles para reducir la métrica.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "5534c519c8c41ddf4f00693245a9c83d266a20b4f8d06c129ad2cfdf3a760b5a",
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "classification": "documented_limitation",
+      "rationale": "burn combina autoridad exclusiva del gestor, elegibilidad, política de congelación, suministro y contabilidad de rentas. Las ramas son controles de seguridad necesarios; se mantienen pruebas de permisos, suministro y flujos completos, pero no se afirma cobertura exhaustiva de toda combinación de módulos privilegiados. El riesgo residual es de configuración e integración, no una vulnerabilidad identificada por esta métrica.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/security/FundAccountingSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "694cb4a55bc599e264ff6d0c23c1d7a461009f2618bb7a249d2b95bcb9256970",
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "classification": "documented_limitation",
+      "rationale": "_transfer reúne saldo, pausa, escrow, congelación, elegibilidad y hooks de contabilidad. El número de ramas implica esfuerzo adicional de mantenimiento; está cubierto por conformidad, pruebas de reentrada, fallos de módulos y límites del motor. Los módulos instalados por gobernanza deben revisarse antes de sustituirlos.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "bebd5476c3d812bc018bef8e630f9d9575371ef347f24921394604d9ed426f56",
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "classification": "documented_limitation",
+      "rationale": "_setModuleInternal valida varias familias de módulos y reglas distintas: configuración, gas de vistas, vinculación y restricciones de rentas antes de la primera emisión. Es una ruta privilegiada compleja cuya corrección depende también de seleccionar módulos confiables. Las pruebas verifican que usuarios sin permiso no puedan cambiarla y que las rentas no se desincronicen por un cambio tardío.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "test/security/FundYieldSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "0af3e216096ed425a89f8b460a1332f1a19491479a32aa8c1ded9c918ebc9103",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "CALL de bajo nivel es necesario para un ejecutor genérico de gobernanza con datos y valor aprobados. El timelock valida el hash programado, demora y dependencia, marca consumo antes de llamar, tiene guarda global y comprueba ok, envolviendo el motivo de fallo. El lote revierte de forma atómica. Las pruebas ejercitan fracaso, reintento y reentrada.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "24b6106e4b2533bed8ebe46e9bb54002f1a3edad9df1446fd855729c03c8b4ec",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "CALL de bajo nivel es necesario para un ejecutor genérico de gobernanza con datos y valor aprobados. El timelock valida el hash programado, demora y dependencia, marca consumo antes de llamar, tiene guarda global y comprueba ok, envolviendo el motivo de fallo. El lote revierte de forma atómica. Las pruebas ejercitan fracaso, reintento y reentrada.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "4528ee3ac995ce71ba766054caa7cbe37550c250da28283f4c0ca4aed314bfab",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "The low-level call invokes a fixed EIP-2612 selector on the configured share token; the target is not supplied as arbitrary user calldata and delegatecall is not used. Failure is checked and converted to FundManager_PermitFailed. Permit normally returns no value, so there is no Boolean result to decode. The complete redemption/request remains guarded and the subsequent exact transferFrom must still succeed under the token's allowance rules. redeemWithPermit independently requires msg.sender == owner, while the queued variant fixes the holder to msg.sender. A successful permit therefore cannot authorize an attacker to redirect another account's redemption. Signed-owner, rejected-third-party and nonce replay tests validate the boundary.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "46f2bffab23bcc3f38489687ca0b1694b030ef938c4d542a8031e22aa22ccead",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La multisig usa CALL genérico para administrar contratos o transferir ETH conforme al mensaje aprobado. Se liga destino/valor/datos/cadena/época/plazo/salt, se consume antes de llamar, se impide reentrada y se comprueba el resultado. No se ignoran retornos de ejecución; un false en ok restaura toda la operación.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "4d2184da7f605a9ac65876f997a7494f98bc97b5b9585353c461f0bab94adb85",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "documented_limitation",
+      "rationale": "_safeBalanceOf usa STATICCALL para leer un token configurado por el propietario y devuelve false ante fallo o retorno corto. La llamada interna no limita por sí misma gas o longitud de respuesta; un token privilegiadamente configurado y malicioso puede agotar una consulta directa del módulo. El núcleo ejecuta la consulta completa de cumplimiento con límite de gas y copia acotada, de modo que sus vistas fallan cerradas. No se debe prometer una vista directa ilimitada frente a módulos arbitrarios.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoRevertViews.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "76c8f81ef0473f5eb376cd86057ff8bb7a312d8f29ac9a72964ddbd4ad860ecf",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La llamada de bajo nivel se utiliza para admitir ERC-20 que no devuelven valor y para comprobar explícitamente éxito, longitud de respuesta y booleano canónico. El destino es el activo de liquidación fijado en la configuración, no un parámetro arbitrario de una petición pública. Las funciones de movimiento tienen guarda y validan balances exactos; los tests cubren return malformado, impuestos, callbacks y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "8cd60be002b8e20c3c2254da90dc602c72ffbdf29e1d687939458b534888dfa2",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "SnapshotModule intentionally uses a low-level ERC-20 call to support tokens that return no value as well as tokens returning a canonical true Boolean. It checks target code, call success, return length, Boolean truth, and exact before/after debits and credits. Nonzero/unequal endpoints are required. The call uses a known transfer/transferFrom selector and never delegatecall, and all accounting-changing public paths reaching it are guarded. Invalid returns or nonexact movement revert the transaction. The protocol still requires a supported token whose balance getters are truthful; no adapter can prove economic backing for a token that lies consistently. Tests cover standard transfers, discounted transfers and reentrant callbacks, with accounting state restored on failure.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "9d7c4f99f678d7af0935be078e442288533f2115a365779bc86bb0246121773e",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La llamada de bajo nivel se utiliza para admitir ERC-20 que no devuelven valor y para comprobar explícitamente éxito, longitud de respuesta y booleano canónico. El destino es el activo de liquidación fijado en la configuración, no un parámetro arbitrario de una petición pública. Las funciones de movimiento tienen guarda y validan balances exactos; los tests cubren return malformado, impuestos, callbacks y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "ae22948339a5367446be808d06d4c8b580fcc75ae3350b4aa84c6fe7b667cb08",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "FundManager intentionally uses a low-level ERC-20 call to support tokens that return no value as well as tokens returning a canonical true Boolean. It checks target code, call success, return length, Boolean truth, and exact before/after debits and credits. Nonzero/unequal endpoints are required. The call uses a known transfer/transferFrom selector and never delegatecall, and all accounting-changing public paths reaching it are guarded. Invalid returns or nonexact movement revert the transaction. The protocol still requires a supported token whose balance getters are truthful; no adapter can prove economic backing for a token that lies consistently. Tests cover standard transfers, discounted transfers and reentrant callbacks, with accounting state restored on failure.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "bd4e36806bab99e075440849281e6fd4ab89717489d80c4cc4d71955a7b912d0",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "YieldAccumulator intentionally uses a low-level ERC-20 call to support tokens that return no value as well as tokens returning a canonical true Boolean. It checks target code, call success, return length, Boolean truth, and exact before/after debits and credits. Nonzero/unequal endpoints are required. The call uses a known transfer/transferFrom selector and never delegatecall, and all accounting-changing public paths reaching it are guarded. Invalid returns or nonexact movement revert the transaction. The protocol still requires a supported token whose balance getters are truthful; no adapter can prove economic backing for a token that lies consistently. Tests cover standard transfers, discounted transfers and reentrant callbacks, with accounting state restored on failure.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "124f741fed50d48dd4ce26cb75090025eae0fba0528e57cac218433dd607234a",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "IERC20PermitLike es una interfaz local del consumidor FundManager; Solidity no exige herencia nominal para llamadas con selectores ABI coincidentes. CompliantFundShare implementa permit con el selector requerido y añade DOMAIN_SEPARATOR/nonces. Su comportamiento de firma, nonce, cadena y caducidad está probado, por lo que la sugerencia no identifica una función ausente.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/integration/InstantMode.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "14bdd1cb99f20bee5e7424c340314e096e16e41757badfc67217f216774a5a0d",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "16a17421d8a71619153683a17f645be3b990b28ff4d3c05a627debfed67097e5",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "5392ee60a45e542a0d555de4f7c40543112a6ca1441d2ee0ff1ef098fb68bf19",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ICanonicalFreezeCore es la vista estructural mínima que FreezeManager utiliza para llamar al núcleo. CompliantFundShare implementa el selector setFrozenTokensFromModule con autorización de módulo y guarda; heredar explícitamente una interfaz declarada en otro módulo no cambia el ABI ni la seguridad. La prueba del helper verifica el evento canónico y el estado real.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "54c7e4fe5f76e30bfe6b873422bbae5feda8ba955e03acdb176a1f82b5dc9aad",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "56c6d9f4fdb065a36af3f8cb8a5e064c380a39642d682e733700b64c2d389fe1",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "SnapshotModule already implements the two-step ownership functions with matching external ABI selectors and explicit owner/pendingOwner authorization. ITwoStepOwner is a small factory-local structural adapter used to call those functions while bootstrapping independent modules; it is not a mandatory ERC interface or a base class that contributes access-control logic. Solidity external calls through that adapter do not require nominal inheritance. Importing the factory interface into each implementation would add a backwards dependency without changing runtime behavior. The factory handover test verifies that the manager and queue finish owned by the timelock with bootstrap authority removed; standalone yield modules retain their explicit two-step ownership implementation. This finding is a design suggestion, not evidence of missing authorization.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/institutional/Institutional.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol"
+      ]
+    },
+    {
+      "id": "7bfb77aa05a70f1ebb94ca81f668cb4ec605dddb39a5162d92e4a4caea56dc16",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "95bd8ebccc8d3107f7a74cb211a438f102a46233bae32478aafc6106d84d4ac2",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "9d0e424f16021c27463882e4288447372b69475250cf9ba1997d3a68e1a4e06b",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "FundManager already implements the two-step ownership functions with matching external ABI selectors and explicit owner/pendingOwner authorization. ITwoStepOwner is a small factory-local structural adapter used to call those functions while bootstrapping independent modules; it is not a mandatory ERC interface or a base class that contributes access-control logic. Solidity external calls through that adapter do not require nominal inheritance. Importing the factory interface into each implementation would add a backwards dependency without changing runtime behavior. The factory handover test verifies that the manager and queue finish owned by the timelock with bootstrap authority removed; standalone yield modules retain their explicit two-step ownership implementation. This finding is a design suggestion, not evidence of missing authorization.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/institutional/Institutional.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol"
+      ]
+    },
+    {
+      "id": "a1efc3995191554099eb6a33716528bf1b120ac4680e757f8a8a957058ba4b37",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "YieldAccumulator already implements the two-step ownership functions with matching external ABI selectors and explicit owner/pendingOwner authorization. ITwoStepOwner is a small factory-local structural adapter used to call those functions while bootstrapping independent modules; it is not a mandatory ERC interface or a base class that contributes access-control logic. Solidity external calls through that adapter do not require nominal inheritance. Importing the factory interface into each implementation would add a backwards dependency without changing runtime behavior. The factory handover test verifies that the manager and queue finish owned by the timelock with bootstrap authority removed; standalone yield modules retain their explicit two-step ownership implementation. This finding is a design suggestion, not evidence of missing authorization.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/institutional/Institutional.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol"
+      ]
+    },
+    {
+      "id": "a89965596409059708bd009b18593fc52c9164dd9e0f34c7cd198df8fe56ffe2",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "aa837a550886eb2a432b695ea306224aaac438112890d19f582ccbdaf85d4bce",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "b3bbbca3db4e594f0e71530693855a4e7fbf148b2dfc40de52c46343b4cc92cf",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "c390ceeaa381522c25e1ba05c8f42602195384357c93a26ee8d91630517c98ec",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "cbfd1751cf71c2edd9d1455850e7dc068c0aa43806eabde3557cc977ea113f84",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "SettlementQueue already implements the two-step ownership functions with matching external ABI selectors and explicit owner/pendingOwner authorization. ITwoStepOwner is a small factory-local structural adapter used to call those functions while bootstrapping independent modules; it is not a mandatory ERC interface or a base class that contributes access-control logic. Solidity external calls through that adapter do not require nominal inheritance. Importing the factory interface into each implementation would add a backwards dependency without changing runtime behavior. The factory handover test verifies that the manager and queue finish owned by the timelock with bootstrap authority removed; standalone yield modules retain their explicit two-step ownership implementation. This finding is a design suggestion, not evidence of missing authorization.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/institutional/Institutional.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol"
+      ]
+    },
+    {
+      "id": "dd9852e340006336d4cbc592bc4f0f39b5b217c3444308055bb559aef745f10c",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "IRoleManagerLike define solo hasRole(bytes32,address) para llamadas estructurales. RoleManager y TimelockController implementan ese selector sin requerir herencia de la interfaz privada del núcleo. Tener un método coincidente no obliga a acoplar jerarquías de herencia; las pruebas verifican grants, revocaciones, ejecución abierta únicamente para EXECUTOR_ROLE y rechazo de autoridad ajena.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "test/institutional/Institutional.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "ddf54c86d208482f69d8496b0df41158f9aaac88462f7bf9d16c8aa50663657f",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "e4af1d3662e182cbcc612bdec35716f527517296ba3e8563c4d5f5a68f66d836",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "ITwoStepOwner es una interfaz mínima local a FundFactory para interoperar por ABI. Los contratos señalados ya implementan transferOwnership y acceptOwnership con los mismos selectores y controles de propietario pendiente; no necesitan heredar una interfaz declarada por el consumidor. Los tests de factoría y rotación ejercitan llamadas reales y comprueban la entrega de autoridad.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "f468120a6a83c813ed82e7065cea9e2a3f93eeb8632e8aa194d2aac3aafe7c7e",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "classification": "false_positive",
+      "rationale": "IRoleManagerLike define solo hasRole(bytes32,address) para llamadas estructurales. RoleManager y TimelockController implementan ese selector sin requerir herencia de la interfaz privada del núcleo. Tener un método coincidente no obliga a acoplar jerarquías de herencia; las pruebas verifican grants, revocaciones, ejecución abierta únicamente para EXECUTOR_ROLE y rechazo de autoridad ajena.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "test/institutional/Institutional.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "38462997d5460a1fd74a42f6310bd072d2f42ad514881d5d065e1f6442ec8689",
+      "check": "naming-convention",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "DOMAIN_SEPARATOR es el nombre normativo del getter EIP-2612/EIP-712 esperado por integradores. Cambiarlo a mixedCase rompería el selector y la compatibilidad; la convención de estilo de Slither no debe sustituir la interfaz. El dominio vincula nombre, versión, cadena y dirección del token.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "106ad5c361b0f16396138959bde188c8b5e07b0d7501f319a635527924d4e14a",
+      "check": "redundant-statements",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La expresión solitaria consume un parámetro sin uso para mantener la firma fija del hook y hacer explícita la decisión de no aplicar una actualización adicional. No realiza escritura, llamada ni autorización; el hook verifica primero que llama el shareToken configurado. El optimizador puede eliminar esa expresión sin cambiar comportamiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "2fcdf91af343d5a5bae513c83bbe93e962193152b3509c08164e4d3552a3e306",
+      "check": "redundant-statements",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La expresión solitaria consume un parámetro sin uso para mantener la firma fija del hook y hacer explícita la decisión de no aplicar una actualización adicional. No realiza escritura, llamada ni autorización; el hook verifica primero que llama el shareToken configurado. El optimizador puede eliminar esa expresión sin cambiar comportamiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "469e60070c129f0acd3cc540f5888f4885b2b05046a560cbfff9948df09e328f",
+      "check": "redundant-statements",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La expresión solitaria consume un parámetro sin uso para mantener la firma fija del hook y hacer explícita la decisión de no aplicar una actualización adicional. No realiza escritura, llamada ni autorización; el hook verifica primero que llama el shareToken configurado. El optimizador puede eliminar esa expresión sin cambiar comportamiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "48577fc660cae642fe70b3224ca5bd149a0defddca5399f2ed9aa9d5e19ba3e4",
+      "check": "redundant-statements",
+      "impact": "Informational",
+      "classification": "intentional_behavior",
+      "rationale": "La expresión solitaria consume un parámetro sin uso para mantener la firma fija del hook y hacer explícita la decisión de no aplicar una actualización adicional. No realiza escritura, llamada ni autorización; el hook verifica primero que llama el shareToken configurado. El optimizador puede eliminar esa expresión sin cambiar comportamiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "458275893b28a984d5bff2c968f12d10847ae126d3690499a3b59fa86205a9c4",
+      "check": "unused-state",
+      "impact": "Informational",
+      "classification": "documented_limitation",
+      "rationale": "FLAG_ACCREDITED está declarado como bit del formato de identidad pero no es una restricción aplicada por el motor base. Las políticas de allowlist, sanciones, jurisdicción, caducidad, límites y lockup sí se aplican; no debe afirmarse que marcar acreditación impone un requisito legal por sí mismo. Si un fondo necesita esa regla, debe aportar y revisar un módulo de cumplimiento específico.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md",
+        "docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "31b1d5f55fa06c573be322bb3f8d5750648a6cd8f2f71bafd1a49c901fb54aa7",
+      "check": "calls-loop",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "executeBatch requiere programar el hash del lote completo y ejecutar tras la demora. La guarda global bloquea reentrada; cualquier CALL fallida revierte todos los cambios y la marca de consumo. El tamaño y coste del lote dependen de la propuesta: un lote excesivo puede exceder el gas de bloque y debe cancelarse y programarse de nuevo en lotes viables. No se ejecutan iteraciones de una lista no autorizada.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "41d0345cd9519df0ae503d3d287979bc861c66ee430a50b56f42d8ae5e994c7d",
+      "check": "calls-loop",
+      "impact": "Low",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Las listas de cada perfil son inmutables y están limitadas a 64 jurisdicciones y 64 tiers. Solo el gobierno puede aplicar un perfil a un módulo que lo reconoce como propietario y operador; el gestor debe estar pausado. Las llamadas por elemento son necesarias para limpiar/aplicar las reglas. Si se agota gas o falla una llamada se revierte el cambio completo, incluida appliedProfile; no queda un perfil a medias. Las pruebas ejercitan sustitución, limpieza y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "441522bc7e55b92dea36c6441d3c2f2f562409880a88b5f0cb7a31fde4d9e1d1",
+      "check": "calls-loop",
+      "impact": "Low",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Las listas de cada perfil son inmutables y están limitadas a 64 jurisdicciones y 64 tiers. Solo el gobierno puede aplicar un perfil a un módulo que lo reconoce como propietario y operador; el gestor debe estar pausado. Las llamadas por elemento son necesarias para limpiar/aplicar las reglas. Si se agota gas o falla una llamada se revierte el cambio completo, incluida appliedProfile; no queda un perfil a medias. Las pruebas ejercitan sustitución, limpieza y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "68bae7293f57b965c0c8fc49feabec8d708f946eacbac0c67fd1c53c52394cc4",
+      "check": "calls-loop",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "adminBatchSetFrozenTokens es exclusivo del administrador de congelación, valida longitudes y encamina cada cambio al núcleo inmutable, que aplica sus comprobaciones y guarda. Un fallo revierte el lote completo. El número de cuentas no está acotado por el contrato; el administrador debe dimensionar lotes al gas disponible. No hay procesamiento obligatorio de una cola impuesta por terceros.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "91b2955d6c0159a994f731c85cc2fe531b85cb5818b0d4d0745afa1c88261f57",
+      "check": "calls-loop",
+      "impact": "Low",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Las listas de cada perfil son inmutables y están limitadas a 64 jurisdicciones y 64 tiers. Solo el gobierno puede aplicar un perfil a un módulo que lo reconoce como propietario y operador; el gestor debe estar pausado. Las llamadas por elemento son necesarias para limpiar/aplicar las reglas. Si se agota gas o falla una llamada se revierte el cambio completo, incluida appliedProfile; no queda un perfil a medias. Las pruebas ejercitan sustitución, limpieza y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "ab4e61bf583dd974a051e17e9c27e3b68ae23b46fc55de87841bf102c74fdb68",
+      "check": "calls-loop",
+      "impact": "Low",
+      "source": "src/factory/FundFactory.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El bucle tiene un tamaño constante de doce módulos, creados y configurados en la misma transacción. Las llamadas de traspaso son necesarias para el bootstrap atómico; un fallo revierte toda la creación. No hay una lista que un usuario pueda ampliar indefinidamente ni un proceso obligatorio sobre todos los inversores.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "bbc5bcb8c53c98baa6c55e2c76009deabacc0da33eb26f84f5d6e93de3b42938",
+      "check": "calls-loop",
+      "impact": "Low",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Las listas de cada perfil son inmutables y están limitadas a 64 jurisdicciones y 64 tiers. Solo el gobierno puede aplicar un perfil a un módulo que lo reconoce como propietario y operador; el gestor debe estar pausado. Las llamadas por elemento son necesarias para limpiar/aplicar las reglas. Si se agota gas o falla una llamada se revierte el cambio completo, incluida appliedProfile; no queda un perfil a medias. Las pruebas ejercitan sustitución, limpieza y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "f56e3453f81967a61375a7417aa76127ea5a8490f9467741e280c53f23ae5d67",
+      "check": "calls-loop",
+      "impact": "Low",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Las listas de cada perfil son inmutables y están limitadas a 64 jurisdicciones y 64 tiers. Solo el gobierno puede aplicar un perfil a un módulo que lo reconoce como propietario y operador; el gestor debe estar pausado. Las llamadas por elemento son necesarias para limpiar/aplicar las reglas. Si se agota gas o falla una llamada se revierte el cambio completo, incluida appliedProfile; no queda un perfil a medias. Las pruebas ejercitan sustitución, limpieza y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "fc8ec236816089cd190e8d2abfd2c2117567921db37e2c22306c0ff06ad02a74",
+      "check": "calls-loop",
+      "impact": "Low",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Las listas de cada perfil son inmutables y están limitadas a 64 jurisdicciones y 64 tiers. Solo el gobierno puede aplicar un perfil a un módulo que lo reconoce como propietario y operador; el gestor debe estar pausado. Las llamadas por elemento son necesarias para limpiar/aplicar las reglas. Si se agota gas o falla una llamada se revierte el cambio completo, incluida appliedProfile; no queda un perfil a medias. Las pruebas ejercitan sustitución, limpieza y rollback.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "8bd236b7d3f12f116fbe1425c1eed106b07254ec6c9a74a860f9613a5bc55744",
+      "check": "events-maths",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "A nonzero notifyReward emits RewardsNotified from _accountNewRewards on both the zero-supply and positive-supply branches. That event includes the caller, added amount, carried amount, updated reward index, supply and reference hash. The reserve increases by exactly added, so an additional event naming the internal lastRewardBalance counter is not required to describe the operation. Synchronizations and claims emit their corresponding events as well. The detector misses the event emitted in the internal accounting helper. The legacy integration test uses expectEmit to verify the nonzero reward-notification event with its exact accounting fields.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/YieldAccumulator.t.sol"
+      ]
+    },
+    {
+      "id": "2eeddf7b7a2b7de5044ae13687e4d654076e1d55b3bec177a019ec173bb83097",
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "setRoleManager solo admite al propietario. address(0) desactiva la fuente opcional de roles; onlyPublisher conserva sus comprobaciones explícitas de propietario/operador y, sin gestor de roles, rechaza a los demás. La dirección cero no convierte la publicación en pública. La configuración y su cambio pertenecen a la gobernanza.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "3a681286b6b3a217d04c6f1fe6fe2e886ae8e332d027a0a3a2098c1fa5934393",
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "El propietario puede retirar el gestor opcional de roles con address(0). La autorización del núcleo conserva el propietario y no interpreta un gestor ausente como permiso universal; el FundManager explícito sigue siendo la única autoridad de emisión/quema. El riesgo de perder operadores por una configuración errónea es administrativo y recuperable por el propietario.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "50407f178850c682e7153c444beb3d824256921f6618c0a7f7060b2e4b971aab",
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "address(0) selecciona el registro interno de identidades de ComplianceModule en lugar del módulo externo. Es una modalidad explícita de _loadIdentity, disponible únicamente al propietario; siguen aplicándose allowlist, sanciones, caducidad y demás políticas. Las pruebas del motor utilizan este registro interno. Cambiar la fuente de identidad es una decisión privilegiada, no un bypass público.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "5cf7b5a11563aae9c41beb1eb4130f71b478dca1269575b38cd6408cd5d82c16",
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "El guardian es opcional y solo lo cambia el propietario. Si requireGuardianApproval está activo y guardian es cero, forcedTransfer revierte InvalidModule antes de validar una incautación; si la aprobación dual está desactivada, el núcleo mantiene su rol de ejecutor regulatorio. No se interpreta address(0) como aprobación.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "b703d1606436f6ddd4bf2842ef463d8dd3153a4ee6cdfe3c754f76ef6aaa1395",
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "El timelock es un ejecutor genérico y no prohíbe expresamente un destino cero: una propuesta autorizada podría programar una transferencia irreversible a esa dirección. La operación liga destino, valor y datos y exige demora; un tercero no puede sustituir el destino. El control de propuestas debe validar direcciones y resultados previstos antes de aprobarlas; no se confirmó una transferencia no autorizada.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md",
+        "docs/SDK_API_DEPLOYMENT.md"
+      ]
+    },
+    {
+      "id": "fa40223a1608e31abb85700f6ed0621b157c830181ee3ee5684b58efb3489cf5",
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "Solo el propietario cambia shareToken. Ponerlo en cero deja sin llamante válido los hooks mutables y hace que los límites de tenencia fallen cerrados, por lo que una configuración incompleta puede detener actividad pero no concede privilegios a terceros. El despliegue atómico configura la dirección canónica antes de emitir participaciones.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "1f4cd211a1618d2b458ea92ae9903cca034d3916ea842aaffc814482e4ce2c0e",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "Both public callers of _redeem hold FundManager's nonReentrant guard for the entire operation. The share pull is verified before flowNonce is advanced, then the manager burns the received shares and performs reserve-aware exact settlement payouts. flowNonce records successfully completed supply-changing operations; it is not an authorization or a user credit that can be consumed during a callback. All writes and transfers revert together on payout failure. The redemption-owner check prevents use of another holder's allowance, while liquidity checks prevent consumption of subscription escrow. Callback, payout-failure rollback, third-party redemption and full lifecycle invariant tests cover these paths.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol",
+        "test/integration/InstantMode.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "53ed6e31b9a580a49b39162822beadfc243efa795798b9e47f44b7fbf807659f",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "El detector identifica escrituras de suministro posteriores al callback de congelación, pero burn usa la misma guarda nonReentrant que mint, transfer, forcedTransfer y las rutas de congelación. El callback no puede ejecutar una segunda mutación de suministro; la reversión restaura atómicamente todo. supplyNonce y lastSupplyChangeTimestamp registran el burn real una vez concluida la autorización.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "7a64075ef4a099333879af98c5e2ee2309a76d20056a3ad1dbf555d843727c61",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "The request path intentionally verifies receipt of redemption shares and obtains the queue-assigned request ID before associating escrow records with that ID. The external wrappers hold the same nonReentrant guard through the transfer, queue creation and all bookkeeping writes. The concrete SettlementQueue only creates storage records, is bound to this manager, and cannot have its manager reassigned; FundManager also cannot swap an already configured queue. All cancellation, processing, refund and payout paths that could consume escrow are guarded. The accounting invariant compares aggregate escrow counters, per-request escrow, queue state and token balances after arbitrary request/process/cancel sequences. A failed intermediate call reverts the received transfer and request creation rather than leaving an untracked liability.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "8664a3a32feff68067caf815316b7e05c691ea13422bc74a93b5d91ce9ab8ed3",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "The redemption processing entry point is nonReentrant and restricted to owner/operator. It clears the request's escrow and decrements the aggregate reserve before calling the manager-bound queue to finalize the complete amount. The remaining post-call write flagged here is flowNonce, a monotonic supply-change counter rather than a claimable balance. The counter advances immediately before the share mint/burn; treasury transfers are exact and remain inside the same guard. Queue state, escrow changes, counter, share supply and payouts all roll back on failure. The immutable queue association prevents redirecting existing request IDs to another queue. Integration and stateful invariant tests verify full settlement, request consistency and reserve conservation.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "ae590667be80f6137cdd2357123d95bc7addc84adf8e41deffaaa715910042d4",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "The subscription processing entry point is nonReentrant and restricted to owner/operator. It clears the request's escrow and decrements the aggregate reserve before calling the manager-bound queue to finalize the complete amount. The remaining post-call write flagged here is flowNonce, a monotonic supply-change counter rather than a claimable balance. The counter advances immediately before the share mint/burn; treasury transfers are exact and remain inside the same guard. Queue state, escrow changes, counter, share supply and payouts all roll back on failure. The immutable queue association prevents redirecting existing request IDs to another queue. Integration and stateful invariant tests verify full settlement, request consistency and reserve conservation.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "b95bd24e1f41266c43ba62192697bba3bb7d210116508288c435f1a1b6479662",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "deposit holds the FundManager nonReentrant guard before receiving settlement tokens or paying a subscription fee. The token receipt is verified exactly before a supply-change nonce is advanced and the share token is instructed to mint. Recognizing the flow only after verified funding is intentional. The flagged flowNonce is not a spendable credit or an access-control check, and all payout/request/claim paths sharing this manager are guarded against nested entry. If funding, fee payment or minting fails, the nonce and transfers revert together. The callback test attempts a nested deposit from the settlement token; fee-on-transfer and zero-output tests prove failure cannot create unbacked shares.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol",
+        "test/integration/InstantMode.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "f52f893688ba52a94b2e6f4349093dece696c332fc67df338c9e617fc1ec05a6",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "The request path intentionally verifies receipt of subscription assets and obtains the queue-assigned request ID before associating escrow records with that ID. The external wrappers hold the same nonReentrant guard through the transfer, queue creation and all bookkeeping writes. The concrete SettlementQueue only creates storage records, is bound to this manager, and cannot have its manager reassigned; FundManager also cannot swap an already configured queue. All cancellation, processing, refund and payout paths that could consume escrow are guarded. The accounting invariant compares aggregate escrow counters, per-request escrow, queue state and token balances after arbitrary request/process/cancel sequences. A failed intermediate call reverts the received transfer and request creation rather than leaving an untracked liability.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "f9b68af5b4264dcdda864aa296478d8e7911ceeaf2a93c134f1a3d3aa8103164",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "requestRedeemWithPermit acquires FundManager's nonReentrant guard before calling the share token's permit method and retains that guard throughout _requestRedeem. The permit holder is fixed to msg.sender; it is not third-party permission to redirect another investor's funds. The helper checks the exact share transfer and receives the unique request ID from the manager-bound SettlementQueue before writing the corresponding escrow record. A callback cannot reenter another guarded request, processing, claim or payout path while that record is being constructed. Failure in permit, transfer, queue creation or subsequent bookkeeping reverts every earlier effect atomically. The queue is not a replaceable pointer once configured.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "06828f2d5359e7475b916304ad7ea2391797b4b19156a0e7333a277a84916002",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "source": "src/fees/FeeManager.sol",
+      "classification": "intentional_behavior",
+      "rationale": "Solo governance puede crystallize; el checkpoint, epoch y marca de máximo se actualizan antes del pago. FundManager.payPeriodicFee posee guarda y valida el mismo epoch, pausa y ausencia de escrow. Un callback del activo no es governance ni puede volver a cristalizar el mismo período; la prueba de liquidez insuficiente verifica rollback del checkpoint y pago. El evento posterior describe la ejecución completada.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "0774d6e7576dcd12fac3a3a8fddc964b4441bc4e43b704c31142d81db0fc7314",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La operación señalada usa la guarda compartida antes de llamadas al token o al módulo de rentas. Los eventos se emiten únicamente después de comprobar que las transferencias fueron exactas. Los callbacks no pueden repetir la operación protegida ni superar la autorización de gobierno; las pruebas maliciosas y de rollback cubren estas interacciones. El orden de eventos internos de un token externo no sustituye al recibo de la operación completada.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "1d4604cd0a412ee7c5f76fac62a7b2aacd1201f99b8a514c1b7037b86dc8848f",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La operación señalada usa la guarda compartida antes de llamadas al token o al módulo de rentas. Los eventos se emiten únicamente después de comprobar que las transferencias fueron exactas. Los callbacks no pueden repetir la operación protegida ni superar la autorización de gobierno; las pruebas maliciosas y de rollback cubren estas interacciones. El orden de eventos internos de un token externo no sustituye al recibo de la operación completada.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "337752566e0b52165f937e534f74ab04756886575c03484176b2489bc4edb0fa",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "El evento de motivo se emite después de que el núcleo complete el cambio y emita el evento canónico Frozen; así no se publica éxito si la operación falla. El destino core está ligado de forma inmutable y setFrozenTokensFromModule comprueba que llama el módulo configurado y usa la guarda del núcleo. La llamada de vuelta del núcleo al módulo es el flujo previsto, no una segunda concesión administrativa.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "34c67c1aa2fd2d41173f9ee97ba81617a6fff6ac93f751bcdd43f4058a542557",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "ForcedTransferValidated se emite tras consumir la aprobación para describir una autorización completada. El controlador solo admite llamadas del núcleo ligado, incrementa nonce antes de interactuar y el núcleo mantiene su guarda durante la operación. Un guardian externo no puede volver a entrar como núcleo; si falla, nonce y eventos se revierten.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "36b66c75fa5d8705766a5d6633ad5b9d3571f672bfc210f1d75cda45b524da1f",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "El adaptador emite su evento únicamente después de que el núcleo enlazado haya aplicado la pausa. El vínculo es único, no hay saldo ni contador pendiente de actualizar, y la llamada real del núcleo no devuelve control al adaptador. Un operador solo puede reenviar true; los getters consultan el núcleo. Las pruebas verifican efectos reales y rechazo de reanudación y cambio de vínculo.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "3fa01a3ca8bfa1a8c4071816e26f19b92ef3a8e7d9cbe9edf7b7385a23f291e4",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "Executed se emite después de confirmar el CALL para que represente una ejecución exitosa. La aprobación ya fue consumida y nonReentrantExecute impide una ejecución recursiva; un fallo restaura la aprobación y elimina eventos. Las pruebas cubren valor y destino vinculados, replay, fallo del destino y reintento.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "4e1b669a327f166b128310afe38e78855745bb4b04682c91a794cf735e3a0fa0",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "source": "src/factory/FundFactory.sol",
+      "classification": "intentional_behavior",
+      "rationale": "FundCreated se emite después de completar las llamadas y el registro para describir un fondo totalmente inicializado. _creating bloquea entradas anidadas y creator restringe la entrada. Los eventos de inicialización anteriores en la misma transacción son esperados y no permiten fabricar un segundo FundCreated ni conservar privilegios de arranque.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "637b2c47ea5b6419cd8a8c332f09f0ac06d5982ac8ca1274add0751ceac9c025",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "El adaptador emite su evento únicamente después de que el núcleo enlazado haya aplicado la pausa. El vínculo es único, no hay saldo ni contador pendiente de actualizar, y la llamada real del núcleo no devuelve control al adaptador. Un operador solo puede reenviar true; los getters consultan el núcleo. Las pruebas verifican efectos reales y rechazo de reanudación y cambio de vínculo.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "99b4b599473deb230c2cf6ffc78519a6c0c36f7c94a93062a35cf291b2edccf5",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "El evento de motivo se emite después de que el núcleo complete el cambio y emita el evento canónico Frozen; así no se publica éxito si la operación falla. El destino core está ligado de forma inmutable y setFrozenTokensFromModule comprueba que llama el módulo configurado y usa la guarda del núcleo. La llamada de vuelta del núcleo al módulo es el flujo previsto, no una segunda concesión administrativa.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "a413a986a83b5aa8cb71748bcfbfc3eaf1654804994190529b5ba7154d64daef",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "CallExecuted se emite después de una llamada exitosa. Antes de interactuar se marca la operación como ejecutada y la guarda impide entrar en execute o executeBatch; si cualquier destino falla se revierte la marca, los eventos y las llamadas previas del lote. Las pruebas incluyen una reentrada que intenta ejecutar otra operación ya preparada y rollback del lote.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "afa8c7f74cc5221dec98bf9012143c2994e9a58156a509def28d99a241b9e7e4",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "source": "src/custody/CustodyVault.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La operación señalada usa la guarda compartida antes de llamadas al token o al módulo de rentas. Los eventos se emiten únicamente después de comprobar que las transferencias fueron exactas. Los callbacks no pueden repetir la operación protegida ni superar la autorización de gobierno; las pruebas maliciosas y de rollback cubren estas interacciones. El orden de eventos internos de un token externo no sustituye al recibo de la operación completada.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "b1405abe6baca81c64ec62f6f0808b3a777a31128847db3a4233225ca4665274",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La aplicación solo es invocable por governance; appliedProfile se actualiza antes de los cambios externos y el módulo debe estar bajo el mismo gobierno y reconocer al aplicador como operador. Un callback del módulo no adquiere la identidad governance. El evento se emite al completar la actualización, y un fallo revierte las reglas y el indicador; la prueba de sustitución verifica esas condiciones.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "b62823f8bde5fea95b72a82ffc4a617a9fc944e30bd18c0d7c1e032080c9d1f3",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "CallExecuted se emite después de una llamada exitosa. Antes de interactuar se marca la operación como ejecutada y la guarda impide entrar en execute o executeBatch; si cualquier destino falla se revierte la marca, los eventos y las llamadas previas del lote. Las pruebas incluyen una reentrada que intenta ejecutar otra operación ya preparada y rollback del lote.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "dbac0a5b628cb079bd53e7fd2a48ce56e62f2723effd4e7e607dcdde88332edb",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "El adaptador emite su evento únicamente después de que el núcleo enlazado haya aplicado la pausa. El vínculo es único, no hay saldo ni contador pendiente de actualizar, y la llamada real del núcleo no devuelve control al adaptador. Un operador solo puede reenviar true; los getters consultan el núcleo. Las pruebas verifican efectos reales y rechazo de reanudación y cambio de vínculo.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "ed26634a73483173fd8e5db2a4b60e4c8083841fc32eea81e450d1b64f7eb6f0",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La operación señalada usa la guarda compartida antes de llamadas al token o al módulo de rentas. Los eventos se emiten únicamente después de comprobar que las transferencias fueron exactas. Los callbacks no pueden repetir la operación protegida ni superar la autorización de gobierno; las pruebas maliciosas y de rollback cubren estas interacciones. El orden de eventos internos de un token externo no sustituye al recibo de la operación completada.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "005e804d9dc328c6dd22aff952d7828cb890cab1862ea3e6bb3c8179b6d03025",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "La antigüedad de custodia se define expresamente con el reloj de la cadena: se rechazan pausa, fecha cero y futuro, y se compara la edad con una ventana configurada. No es aleatoriedad. Los márgenes de frescura deben contemplar las reglas de timestamp y disponibilidad de la red; una ventana cero usa la política configurada y puede desactivar el límite de edad, por lo que el perfil de despliegue debe fijarla.",
+      "evidence": [
+        "test/integration/OracleAndCustody.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "0aaaf664849fda5b6b5edc8db8e41e42d1ccdbf7049dc346b1afadb82c0ee8c7",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "sigDeadline es un límite temporal firmado del NAV, y cero significa ausencia explícita de ese límite. La comprobación evita aceptar firmas caducadas; la vigencia efectiva del NAV también depende de timestamp, validUntil y maxNavAge en FundManager. Las pruebas rechazan firmas expiradas, NAV caducado y reutilización de nonce.",
+      "evidence": [
+        "test/integration/NavOracleEIP712.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "114a7793c042b45589167a89c1851fcd8f39e174c864c08a7266b6a3a15c0068",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "La alerta de timestamp procede de la propagación de datos hacia un registro de estados. Las comparaciones señaladas distinguen 0, uint64.max y valores programables; no usan variación del reloj para sortear autorización. La programación rechaza colisiones con sentinelas y la ejecución exige roles, hash y demora.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "11cbb7f31b19b7203f5c5b96af44c6e7a287f42e1df988a19dfd021796993403",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "Un timelock necesita comparar la fecha de disponibilidad con block.timestamp. La ejecución no está permitida antes de la demora ni con una dependencia pendiente; 0 y uint64.max son estados reservados. La garantía temporal es la del consenso de la red, no la de un reloj externo exacto; seleccionar una demora suficiente es una responsabilidad de gobernanza. Las pruebas comprueban los límites antes y después de ETA.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "1fcdb5d5843dedd4e4355a2d471fe99a6fc00c1cd80082ba96c3ecff016d5ec3",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "La firma de custodia incluye una fecha límite opcional y la verificación rechaza firmas vencidas. Cero conserva la convención explícita de sin caducidad de firma; la frescura de la evidencia publicada se controla aparte por asOfTimestamp y maxAge. Los tests cubren expiración, pausa, futuro y nonce consumido.",
+      "evidence": [
+        "test/integration/OracleAndCustody.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "204fcd9b78c36740999d9f9c8ad14cae114fe729558787b399bbdb70cd17bdaa",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "The queue rejects a newly created redemption request whose nonzero deadline is already in the past. A zero deadline intentionally means no time expiry. The same strict-after comparison is used for processing, effective expiry views and cancellation, so a request at the exact deadline has consistent behavior. Only the bound FundManager can create requests and record the payer/beneficiary relationship; changing block time cannot redirect escrow. This is a normal contractual deadline, not use of a timestamp for randomness. Users must allow for chain timestamp and inclusion latency rather than relying on a last-second submission. Lifecycle tests exercise requests with and without deadlines and subsequent expiry/refund.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "2aa1048251b5580028547f07360e914dbe4d566075a64b1efb3dabc4f2320982",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "Un timelock necesita comparar la fecha de disponibilidad con block.timestamp. La ejecución no está permitida antes de la demora ni con una dependencia pendiente; 0 y uint64.max son estados reservados. La garantía temporal es la del consenso de la red, no la de un reloj externo exacto; seleccionar una demora suficiente es una responsabilidad de gobernanza. Las pruebas comprueban los límites antes y después de ETA.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "2d4504a127cafa6bc1bbc4681437ee3ba657d119c9ea7373607bc028794e265c",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "Un timelock necesita comparar la fecha de disponibilidad con block.timestamp. La ejecución no está permitida antes de la demora ni con una dependencia pendiente; 0 y uint64.max son estados reservados. La garantía temporal es la del consenso de la red, no la de un reloj externo exacto; seleccionar una demora suficiente es una responsabilidad de gobernanza. Las pruebas comprueban los límites antes y después de ETA.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "2ecf1e14abbda79a338c8a1d766f58498b4c191f8f2cf531ca4cd54b78dca80a",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "Processing deliberately rejects a request strictly after its deadline, even when storage still says PENDING or PARTIAL. This prevents an operator from pricing and consuming an expired instruction. The queue is manager-bound, validates the fill, and cannot finalize by discarding a remainder; FundManager applies its own exact-output and escrow checks in the same transaction. The timestamp is an agreed expiry condition, not a source of randomness. Near-boundary inclusion timing remains a chain-level limitation, for which callers must choose reasonable deadline margins. Request integration, cancellation and stateful accounting tests verify the lifecycle and refundability of expired requests.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "38af40ca53e9d2a8b3453998e7463bc8adb20c0b9a8a21809500aabdc8a50e75",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "The view reports an effective EXPIRED status for a pending/partial request once its deadline has passed, even if no caller has yet submitted a cancellation transaction. This permits a rightful payer/owner to claim an expired escrow without relying on a keeper to update storage. It changes no storage and cannot change the beneficiary; the processing path independently rejects expired requests. The strict-after comparison matches the queue's creation, cancellation and processing semantics. Block time is the explicitly selected execution clock, with normal inclusion-timing uncertainty near the boundary. The expired-deposit integration test verifies a refund without an explicit cancel call.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "407d304bd3c405a178220ee23a73b2740d6cd5dad20229b1d4bea15a2c0178a3",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "register compara el deadline incluido en el mensaje EIP-712 con la fecha de la cadena para impedir registros con una firma caducada. La identidad además tiene su propia caducidad y un nonce derivado de generaciones para revocación/rotación. Este uso del reloj es parte de la autorización temporal, no una fuente de aleatoriedad.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "47fbff1cd04979d6d7f7ee43606cddc8879f95b6c1791c48d25c0dbc299c8bdc",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "El bloqueo temporal y los límites diarios son políticas expresas del motor: la transferencia se rechaza antes de lockupUntil y después de agotar el cupo de ese día. Su frontera sigue block.timestamp y el consenso de la red; no ofrece precisión de reloj externo ni un límite de volumen continuo de 24 horas. Las consultas y el hook usan las mismas unidades y reglas de día.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "4af12a0c060aa302afd7b4a7d288b7342ab38e53d8fc9ae04d8cae5a3d168409",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "The queue rejects a newly created subscription request whose nonzero deadline is already in the past. A zero deadline intentionally means no time expiry. The same strict-after comparison is used for processing, effective expiry views and cancellation, so a request at the exact deadline has consistent behavior. Only the bound FundManager can create requests and record the payer/beneficiary relationship; changing block time cannot redirect escrow. This is a normal contractual deadline, not use of a timestamp for randomness. Users must allow for chain timestamp and inclusion latency rather than relying on a last-second submission. Lifecycle tests exercise requests with and without deadlines and subsequent expiry/refund.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol"
+      ]
+    },
+    {
+      "id": "58bd6fc40b21e9b572bcee45daa947853bbe7409bd1470b3adbda322656ad4ae",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "This is an explicit freshness/expiry policy for externally signed or governed valuations: zero or future as-of times are rejected, validUntil is honored, and configured maximum age is enforced. The timestamp is not used for entropy or to generate a valuation. A newer NAV is also required after a fee payment, and both core/oracle pauses are checked. Factory configurations require a finite freshness window, while direct deployments can deliberately disable the optional maximum-age bound with zero. Consensus block time is not a guaranteed wall-clock execution instant; operators should choose age and expiry windows with appropriate inclusion-latency margin. Tests cover stale NAV, paused NAV and fee-driven invalidation.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol",
+        "test/integration/OracleAndCustody.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol"
+      ]
+    },
+    {
+      "id": "59bdc1f764ea42da8526551c6146a02e36e1590d9009cb468d73f848809be573",
+      "check": "timestamp",
+      "impact": "Low",
+      "source": "src/factory/FundFactory.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El timestamp se usa de forma intencional para validar vencimientos o la fecha mínima de ejecución, nunca como aleatoriedad ni como precio. La autoridad fija el vencimiento y el NAV tiene controles separados de edad/epoch. La precisión es la del timestamp de la cadena; no se garantiza ejecución en un segundo exacto. Las pruebas cubren fechas anteriores, futuras y NAV anterior a la fecha efectiva.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "70c03ee32afb9af95c19e1ee9e7c810868cbb529e58cbd64b0229b54c00b684c",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "approveBySigs comprueba la fecha límite firmada antes de registrar votos. El mensaje liga opHash, deadline y configEpoch, y el dominio liga cadena y multisig; la aprobación no puede recrearse con otra fecha sin nuevas firmas. Los tests cubren caducidad, cadena/época incorrectas y replay.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "745153af0563f12470db8b0d69d97be539e422ccd40ba904860337e0c0b7b817",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "La alerta de timestamp procede de la propagación de datos hacia un registro de estados. Las comparaciones señaladas distinguen 0, uint64.max y valores programables; no usan variación del reloj para sortear autorización. La programación rechaza colisiones con sentinelas y la ejecución exige roles, hash y demora.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "7aba9b73dc1088ac52c5f23da9c393233b56311fe85b20c1e9d0a75d3bb4aca2",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "After the request deadline, anyone may mark the request EXPIRED; before it, cancellation remains restricted to the recorded account, manager or governance/operator. The timestamp affects only cancellation status, never ownership of the escrow or destination of a refund. FundManager returns subscription assets to the original payer and redemption shares to the recorded owner. Expiry is strictly after the deadline, consistent with creation, processing and getRequest. Consensus timestamp and inclusion timing can move the practical deadline boundary, so request deadlines should include operational margin. Expiry/cancellation integration tests and the accounting invariant exercise both status and refund behavior.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/RequestProcessMode.t.sol",
+        "test/invariant/FundAccounting.t.sol",
+        "test/security/FundAccountingSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "7d0d376e028845792d66416a771450170979ce0cf17a126a702b8750895d26d2",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "El gasto diario se agrupa por floor(block.timestamp / 1 days), y el cambio de día reinicia el cupo. Esa es una ventana de calendario de la cadena, no una ventana móvil: un inversor puede consumir cupo a ambos lados del cambio de día según la política aprobada. _consumeDailyOut y _dailySpent coinciden y validan cap y ancho uint224, por lo que no hay bypass por truncamiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "94f0dfcd74914f67ae4f9ffea9588275b1467dcb057a51f04ab8ed3e34076dcb",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "El bloqueo temporal y los límites diarios son políticas expresas del motor: la transferencia se rechaza antes de lockupUntil y después de agotar el cupo de ese día. Su frontera sigue block.timestamp y el consenso de la red; no ofrece precisión de reloj externo ni un límite de volumen continuo de 24 horas. Las consultas y el hook usan las mismas unidades y reglas de día.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "96a83646b5f24850b13223c14ecfff2893bf39e7336b562268217c311940d2c7",
+      "check": "timestamp",
+      "impact": "Low",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El timestamp se usa de forma intencional para validar vencimientos o la fecha mínima de ejecución, nunca como aleatoriedad ni como precio. La autoridad fija el vencimiento y el NAV tiene controles separados de edad/epoch. La precisión es la del timestamp de la cadena; no se garantiza ejecución en un segundo exacto. Las pruebas cubren fechas anteriores, futuras y NAV anterior a la fecha efectiva.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "9e15955fb62f779eccd880143b8ecbf95dba5dffd1efc748e533ed005fe7347a",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "La identidad expira cuando expiry <= block.timestamp; es el significado definido del campo de identidad. Si expiry es cero, el bit 136 determina si se exige una caducidad explícita, y el perfil seguro activa esa exigencia. El chequeo se aplica igual en canTransact y en la ruta de razones; no usa el reloj como aleatoriedad ni como permiso independiente.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "b203d0e68d887202a8cdf7867e4e2e3547d5e683905da7f3bdbdd69d95653a83",
+      "check": "timestamp",
+      "impact": "Low",
+      "source": "src/corporate/CorporateActions.sol",
+      "classification": "intentional_behavior",
+      "rationale": "El timestamp se usa de forma intencional para validar vencimientos o la fecha mínima de ejecución, nunca como aleatoriedad ni como precio. La autoridad fija el vencimiento y el NAV tiene controles separados de edad/epoch. La precisión es la del timestamp de la cadena; no se garantiza ejecución en un segundo exacto. Las pruebas cubren fechas anteriores, futuras y NAV anterior a la fecha efectiva.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "bfce89ede5aacc987099b303ad6f4020f72f67319c6170a575f7bfb39cd4db31",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "EIP-2612 define deadline como fecha máxima de aceptación de permit; rechazar block.timestamp > deadline implementa esa autorización temporal. El permiso también exige propietario/spender válidos, dominio de cadena y contrato, nonce y firma low-s. La regresión test_permitRejectsExpiredAndHighS verifica el rechazo.",
+      "evidence": [
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "bff25983c081b3f2c6d7349c459e5dd66a881a8f0f4aa49c550869b30ae2d0d0",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "El gasto diario se agrupa por floor(block.timestamp / 1 days), y el cambio de día reinicia el cupo. Esa es una ventana de calendario de la cadena, no una ventana móvil: un inversor puede consumir cupo a ambos lados del cambio de día según la política aprobada. _consumeDailyOut y _dailySpent coinciden y validan cap y ancho uint224, por lo que no hay bypass por truncamiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "c3795f2be55e90b9735329200fce53924dfee89a1af49cb8cd89ccde5c129cba",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "validUntil está incluido en hashCall junto con destino, valor y datos. execute rechaza una llamada aprobada cuyo plazo ha vencido; cero representa aprobación sin ese límite explícito. El test de ejecución genérica comprueba que modificar valor o ejecutar tras el plazo no consume ni ejecuta la operación original.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "c673bf58c80ad13cbc72ae2280886f13c8882eb1d74946a9da0e396f0c2139fc",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "_applyNav rechaza timestamp cero o futuro antes de guardar el NAV y exige que la secuencia y fecha no retrocedan. Comparar contra el reloj de la cadena evita valoraciones fechadas artificialmente por adelantado. Las pruebas cubren estas entradas, monotonicidad y caducidad al utilizar el NAV.",
+      "evidence": [
+        "test/integration/NavOracleEIP712.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "d461472429fba827ea0bcfb4c2280fe8bb0576d15daf1902340d8172584c74c7",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "La comparación untilTs > cur conserva el máximo de dos fechas de lockup y evita acortar un bloqueo existente. No es una igualdad sensible a mineros ni una autorización basada en azar; las fuentes de extensión son rutas de administración o hooks del token autorizados. La política de bloqueo se verifica en la suite de cumplimiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "d7db965fbd8d2ddffdce595c8db0985bc602bbd7ac80b9930b0f7a2c08b6d81b",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "_apply exige fecha de custodia no nula, no futura y reportHash no vacío; luego impide retroceder la fecha previamente publicada. El reloj se usa para descartar evidencia inválida, y la frescura se evalúa por separado. Las pruebas ejercitan fecha futura/cero, hash vacío, fecha decreciente y pausa.",
+      "evidence": [
+        "test/integration/OracleAndCustody.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "e2982395b2371aad8b3ce08cfa5edc81d7f61c19566d19d77c9d98958445a438",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "La identidad expira cuando expiry <= block.timestamp; es el significado definido del campo de identidad. Si expiry es cero, el bit 136 determina si se exige una caducidad explícita, y el perfil seguro activa esa exigencia. El chequeo se aplica igual en canTransact y en la ruta de razones; no usa el reloj como aleatoriedad ni como permiso independiente.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "ef11208fb6dba5caa8e094fb2e7bb72ee51ae2da88021bbfd7e7b65e36098a12",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "false_positive",
+      "rationale": "La alerta de timestamp procede de la propagación de datos hacia un registro de estados. Las comparaciones señaladas distinguen 0, uint64.max y valores programables; no usan variación del reloj para sortear autorización. La programación rechaza colisiones con sentinelas y la ejecución exige roles, hash y demora.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "f6d13786fb6e8208195e611939468187bf2931e57fa584168ec77e120c6f2689",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "documented_limitation",
+      "rationale": "El gasto diario se agrupa por floor(block.timestamp / 1 days), y el cambio de día reinicia el cupo. Esa es una ventana de calendario de la cadena, no una ventana móvil: un inversor puede consumir cupo a ambos lados del cambio de día según la política aprobada. _consumeDailyOut y _dailySpent coinciden y validan cap y ancho uint224, por lo que no hay bypass por truncamiento.",
+      "evidence": [
+        "test/conformance/PolicyEngine.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "fa95fab30473aa03b9a4c14aeb30f2713dc25ec2d714b2a5a5975f76c8d8833a",
+      "check": "timestamp",
+      "impact": "Low",
+      "classification": "intentional_behavior",
+      "rationale": "The fund explicitly stops accepting new subscriptions at its configured maturity timestamp, using block.timestamp < maturityTimestamp. Existing accepted requests may still settle and redemptions remain available under their own checks. Timestamp zero means no scheduled maturity, and governance can separately close subscriptions. This is a deliberate contractual time condition, not insecure randomness. Block producers and transaction inclusion can affect which side of the boundary a transaction lands on, so clients should not assume last-second acceptance. Tests advance exactly to maturity, reject a new subscription and settle a previously accepted request.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundAccountingSecurity.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol"
+      ]
+    },
+    {
+      "id": "21e33bdefc0a066dd34ff845e0bace247536e9b2995eb58869f7036680e57be3",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "La igualdad identifica estados discretos del timelock, no un saldo ni una condición dependiente de una llegada exacta: 0 significa no programado y uint64.max significa ejecutado. _schedule rechaza ambos sentinelas antes de guardar una fecha; la ejecución valida demora y dependencia. Las pruebas cubren cancelar, volver a programar, consumir y rechazar operaciones completadas.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "24d4305e24702011e8bcaee7e226e2f3c55edb3703665c18a31ce520f70da157",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "La igualdad identifica estados discretos del timelock, no un saldo ni una condición dependiente de una llegada exacta: 0 significa no programado y uint64.max significa ejecutado. _schedule rechaza ambos sentinelas antes de guardar una fecha; la ejecución valida demora y dependencia. Las pruebas cubren cancelar, volver a programar, consumir y rechazar operaciones completadas.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "3203bc919f79685d1268ac61c343bebacb3e3e0526d95caf327ffda5f233331e",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "added == 0 is an intentional no-work check on the nonnegative amount being allocated, not equality against a target token balance. notifyReward rejects a zero input and verifies exact receipt; _syncRewards calls allocation only after finding a positive unaccounted delta. The guard neither discards existing account entitlements nor resets the global scaled remainder. Zero-supply amounts and global precision dust have separate state and are released through the guarded drip path. Donation synchronization and repeated small-reward tests cover the distinction between no new reward and already retained precision dust.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol",
+        "test/integration/YieldAccumulator.t.sol"
+      ]
+    },
+    {
+      "id": "62fa7cfc052bf28ce5c647f14b97cdead7670fe265ec21775706f6995e3c5911",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "La igualdad identifica estados discretos del timelock, no un saldo ni una condición dependiente de una llegada exacta: 0 significa no programado y uint64.max significa ejecutado. _schedule rechaza ambos sentinelas antes de guardar una fecha; la ejecución valida demora y dependencia. Las pruebas cubren cancelar, volver a programar, consumir y rechazar operaciones completadas.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "b4a7e191ed060493edfab1d40d4703ab9733b88a339c52b055f524d5a3679eee",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "The equality compares the caller's internally calculated whole-token accrued reward with zero to return early when there is no payable amount. It does not require an externally manipulable contract balance to equal a fixed funding target. _syncAccount has already retained the account's fractional entitlement before the early return; a later reward can make that fraction payable. Claims with rewards clear accrued and reduce lastRewardBalance before the guarded exact transfer. Tests cover no-reward claims, repeated tiny transfers, fractional conservation, global precision carry and normal payment. Sending an unsolicited token donation cannot permanently prevent this branch from being exited after synchronization.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/integration/YieldAccumulator.t.sol",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "b7266a912ae0483c452d15e8f6a24e91fd7ecbf97cc31e855ab3825ba7496039",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "La igualdad identifica estados discretos del timelock, no un saldo ni una condición dependiente de una llegada exacta: 0 significa no programado y uint64.max significa ejecutado. _schedule rechaza ambos sentinelas antes de guardar una fecha; la ejecución valida demora y dependencia. Las pruebas cubren cancelar, volver a programar, consumir y rechazar operaciones completadas.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "e577e082f9413c3329b971299188dca352072b78b8955ef6212926dfbb152951",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "SnapshotModule first rejects any observed token balance below its accounted reserve. It then computes added = observedBalance - lastRewardBalance and returns zero only when there is no unaccounted positive receipt. A direct donation makes added positive and can be synchronized; it cannot lock a fixed-balance equality condition. Claims subtract the paid amount from the reserve instead of resetting the reserve to the observed balance, so donations survive intervening claims. Tests explicitly burn reserve tokens, confirm that a deficit cannot be synchronized away, replenish the deficit, and confirm that replenishment is not counted as a second reward.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "e5cf771a11c66a9598041c134cdc377e195e162c881aa278b828abd0331ae29f",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "YieldAccumulator first rejects any observed token balance below its accounted reserve. It then computes added = observedBalance - lastRewardBalance and returns zero only when there is no unaccounted positive receipt. A direct donation makes added positive and can be synchronized; it cannot lock a fixed-balance equality condition. Claims subtract the paid amount from the reserve instead of resetting the reserve to the observed balance, so donations survive intervening claims. Tests explicitly burn reserve tokens, confirm that a deficit cannot be synchronized away, replenish the deficit, and confirm that replenishment is not counted as a second reward.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "ef213da9bc90202906fe653f3021c8e606d2fa339d845f7d67c469e7ff303818",
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "classification": "false_positive",
+      "rationale": "The conjunction checks that both stores of unallocated value are empty: whole rewards received while supply was zero and the scaled numerator remainder from global distribution. Returning only when both equal zero is necessary to avoid abandoning precision dust. These are internally maintained accounting quantities, not a requirement that a public token balance match a magic value. The implementation also exits when supply is zero, without deleting either store. Tests with supply above 1e36 verify that repeated one-unit rewards recover the accumulated remainder, and that a later supply reduction releases unallocated dust without exceeding funded rewards.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol"
+      ]
+    },
+    {
+      "id": "bc47f7d28f55e7de95063707133b8c92d6f0e6149d8a5fb8bb2f91d27d4a428e",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "classification": "intentional_behavior",
+      "rationale": "YieldAccumulator.notifyReward must receive tokens and verify the exact debit/credit before recognizing funded reward liabilities. It intentionally writes the reward accounting after that checked interaction. notifyReward, syncRewards, claims, token accounting hooks and setRewardToken all use the contract-wide nonReentrant guard, and the initializer cannot run again after deployment. Thus the callback cannot use another mutating path to allocate or claim the incoming reward twice. Cash-action tests also verify that a failed downstream notification restores balances, approvals and action state atomically. Read-only getters can still show pre-notification entitlements during the token callback; they are reporting views, not an atomic intra-transaction price feed, and integrations must not use that transient state as an external lending oracle. No such consumer exists in this kit.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol"
+      ]
+    },
+    {
+      "id": "db1d07bafa1eab4f77d328849c6189a6dd7f30da10777bbddd3509b4af372cca",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "source": "src/factory/FundFactory.sol",
+      "classification": "intentional_behavior",
+      "rationale": "La variable señalada es la propia guarda: _creating se comprueba y fija antes de cualquier inicialización externa; solo el creator puede entrar. Se limpia al finalizar la operación atómica. El registro es un contrato creado por esta factoría e inmutable; las implementaciones son configuración confiable verificada por el despliegue. La guarda impide que un callback vuelva a entrar aunque alcance la autoridad creator. Las pruebas verifican inicialización, aislamiento, rechazo de duplicados y eliminación de permisos.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "e369244a7adb01f845a25008299ac104a8f3b0d8e7770ce0ee0c9506d27e1971",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "classification": "documented_limitation",
+      "rationale": "burn y forcedTransfer comparten la guarda nonReentrant con las demás rutas que mueven o congelan participaciones; el callback no puede alterar de nuevo balances. La actualización de congelación precede al movimiento para cumplir el orden Frozen/Transfer de ERC-7943. Un módulo privilegiado sí puede leer balances todavía anteriores durante ese callback: estas lecturas transitorias no deben usarse como oráculo independiente. Es un límite de integración documentado, sin explotación de escritura confirmada.",
+      "evidence": [
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "e5c9bd11b3c292aee9b21cfd766174e578fb07e532648376eff5fb1e49c5f7f2",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "classification": "documented_limitation",
+      "rationale": "burn y forcedTransfer comparten la guarda nonReentrant con las demás rutas que mueven o congelan participaciones; el callback no puede alterar de nuevo balances. La actualización de congelación precede al movimiento para cumplir el orden Frozen/Transfer de ERC-7943. Un módulo privilegiado sí puede leer balances todavía anteriores durante ese callback: estas lecturas transitorias no deben usarse como oráculo independiente. Es un límite de integración documentado, sin explotación de escritura confirmada.",
+      "evidence": [
+        "test/conformance/ERC7943Fungible.t.sol",
+        "test/security/CoreSecurity.t.sol",
+        "test/invariant/NoPrivilegeEscalation.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "eeff0dcd69fd5e828f495d03bc46987e9ea4c425c49e59c25ca98177b84eab17",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "classification": "intentional_behavior",
+      "rationale": "SnapshotModule.notifyReward must receive tokens and verify the exact debit/credit before recognizing funded reward liabilities. It intentionally writes the reward accounting after that checked interaction. notifyReward, syncRewards, claims, token accounting hooks and setRewardToken all use the contract-wide nonReentrant guard, and the initializer cannot run again after deployment. Thus the callback cannot use another mutating path to allocate or claim the incoming reward twice. Cash-action tests also verify that a failed downstream notification restores balances, approvals and action state atomically. Read-only getters can still show pre-notification entitlements during the token callback; they are reporting views, not an atomic intra-transaction price feed, and integrations must not use that transient state as an external lending oracle. No such consumer exists in this kit.",
+      "evidence": [
+        "docs/FUND_ACCOUNTING_REVIEW.md",
+        "test/security/FundYieldSecurity.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol"
+      ]
+    },
+    {
+      "id": "b93e6b42cf9b34d18b0c04f819548889c36c49b7d56e678f3509d2fa85a08c38",
+      "check": "uninitialized-local",
+      "impact": "Medium",
+      "source": "src/factory/FundFactory.sol",
+      "classification": "false_positive",
+      "rationale": "Un struct memory de Solidity se inicializa a cero. Además, createFund asigna todos sus campos, incluidas las catorce direcciones, el activo, offeringHash y status, antes de pasarlo a _configure, _handover y register. No existe una rama que registre el struct sin esas asignaciones. El despliegue real en Anvil y las pruebas de factoría comprueban las direcciones y la propiedad finales.",
+      "evidence": [
+        "test/institutional/Institutional.t.sol",
+        "test/institutional/InstitutionalBoundaries.t.sol",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "5f112005b036055d30723d0b056aaee35bc64458694bbb46a10a475a94f880bb",
+      "check": "cache-array-length",
+      "impact": "Optimization",
+      "classification": "documented_limitation",
+      "rationale": "El bucle de sustitución de firmantes puede cachear _signers.length para evitar lecturas de almacenamiento repetidas. La lista está limitada a 256 y solo cambia mediante autoejecución aprobada; no hay llamadas externas durante su borrado. Es una optimización menor pendiente, no un bloqueo no acotado ni un defecto de autoridad; la rotación y las eliminaciones se prueban.",
+      "evidence": [
+        "test/security/GovernanceLifecycle.t.sol",
+        "docs/CORE_SECURITY_REVIEW.md"
+      ]
+    }
+  ]
+}

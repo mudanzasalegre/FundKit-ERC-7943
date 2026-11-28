@@ -1,0 +1,38 @@
+{
+  "name": "@fundkit/toolkit",
+  "version": "2.2.0-rc.3",
+  "private": true,
+  "description": "FundKit financial RWA contracts, SDK, read-only API and deployment tools",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./sdk/src/index.d.ts",
+      "import": "./sdk/src/index.js"
+    }
+  },
+  "scripts": {
+    "build:abis": "node scripts/export-abis.js",
+    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js",
+    "test:sdk": "node --test sdk/test/*.test.js",
+    "test:api": "node --test api/test/*.test.js",
+    "api": "node api/server.js",
+    "deploy": "node scripts/deploy.js",
+    "operate": "node scripts/operate.js",
+    "smoke": "node scripts/smoke-local.js",
+    "test:types": "tsc -p sdk/tsconfig.json",
+    "deploy:addons": "node scripts/deploy-addons.js",
+    "attest": "node scripts/attest.js",
+    "test:glamsterdam:unit": "node --test sdk/test/glamsterdam-policy.test.js sdk/test/runtime-code.test.js sdk/test/fork-readiness.test.mjs",
+    "test:glamsterdam": "node scripts/verify-glamsterdam.js",
+    "rpc:glamsterdam": "node scripts/check-glamsterdam-rpc.mjs"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: Amsterdam probe has distinct constructor bytecode and never broadcasts
+ok 1 - Amsterdam probe has distinct constructor bytecode and never broadcasts
+  ---
+  duration_ms: 1.866756
+  type: 'test'
+  ...
+# Subtest: legacy pricing cannot masquerade as Amsterdam
+ok 2 - legacy pricing cannot masquerade as Amsterdam
+  ---
+  duration_ms: 1.77132
+  type: 'test'
+  ...
+# Subtest: wrong chain and reorganized block fail closed
+ok 3 - wrong chain and reorganized block fail closed
+  ---
+  duration_ms: 0.452417
+  type: 'test'
+  ...
+# Subtest: transport is read only and refuses remote plaintext
+ok 4 - transport is read only and refuses remote plaintext
+  ---
+  duration_ms: 0.454445
+  type: 'test'
+  ...
+# Subtest: transport checks JSON-RPC response ID and error
+ok 5 - transport checks JSON-RPC response ID and error
+  ---
+  duration_ms: 0.701201
+  type: 'test'
+  ...
+# Subtest: default margin rounds upward without float arithmetic
+ok 6 - default margin rounds upward without float arithmetic
+  ---
+  duration_ms: 4.047259
+  type: 'test'
+  ...
+# Subtest: invalid gas policy, numeric gas inputs and non-positive gas reject
+ok 7 - invalid gas policy, numeric gas inputs and non-positive gas reject
+  ---
+  duration_ms: 1.842253
+  type: 'test'
+  ...
+# Subtest: execution cap and total cap are distinct
+ok 8 - execution cap and total cap are distinct
+  ---
+  duration_ms: 0.141806
+  type: 'test'
+  ...
+# Subtest: legacy ordinary operation uses live estimate and no unnecessary fork probe
+ok 9 - legacy ordinary operation uses live estimate and no unnecessary fork probe
+  ---
+  duration_ms: 1.582997
+  type: 'test'
+  ...
+# Subtest: repricing probe distinguishes one newly created slot from legacy pricing
+ok 10 - repricing probe distinguishes one newly created slot from legacy pricing
+  ---
+  duration_ms: 0.519648
+  type: 'test'
+  ...
+# Subtest: Amsterdam mode refuses RPC lacking state repricing even for small tx
+ok 11 - Amsterdam mode refuses RPC lacking state repricing even for small tx
+  ---
+  duration_ms: 0.606564
+  type: 'test'
+  ...
+# Subtest: auto supports estimates above execution cap only after repricing probe
+ok 12 - auto supports estimates above execution cap only after repricing probe
+  ---
+  duration_ms: 0.330649
+  type: 'test'
+  ...
+# Subtest: auto rejects large legacy estimate without assuming activation by chain ID
+ok 13 - auto rejects large legacy estimate without assuming activation by chain ID
+  ---
+  duration_ms: 0.175086
+  type: 'test'
+  ...
+# Subtest: portable rejects above legacy execution cap even on repriced RPC
+ok 14 - portable rejects above legacy execution cap even on repriced RPC
+  ---
+  duration_ms: 0.479699
+  type: 'test'
+  ...
+# Subtest: operator and block caps fail closed without silently truncating margin
+ok 15 - operator and block caps fail closed without silently truncating margin
+  ---
+  duration_ms: 0.546841
+  type: 'test'
+  ...
+# Subtest: checks protocol total limit even if RPC block limit is larger
+ok 16 - checks protocol total limit even if RPC block limit is larger
+  ---
+  duration_ms: 0.356355
+  type: 'test'
+  ...
+# Subtest: reject caller gas overrides and 7702 authorization lists
+ok 17 - reject caller gas overrides and 7702 authorization lists
+  ---
+  duration_ms: 0.602521
+  type: 'test'
+  ...
+# Subtest: wrong or changed RPC chain rejected
+ok 18 - wrong or changed RPC chain rejected
+  ---
+  duration_ms: 0.451435
+  type: 'test'
+  ...
+# Subtest: reorg invalidates gas budget
+ok 19 - reorg invalidates gas budget
+  ---
+  duration_ms: 0.154326
+  type: 'test'
+  ...
+# Subtest: env accepts explicit controls and rejects unknown mode
+ok 20 - env accepts explicit controls and rejects unknown mode
+  ---
+  duration_ms: 0.220621
+  type: 'test'
+  ...
+# Subtest: canonical receipt and actual receipt gas preserved
+ok 21 - canonical receipt and actual receipt gas preserved
+  ---
+  duration_ms: 0.31848
+  type: 'test'
+  ...
+# Subtest: failed or replaced receipt rejected
+ok 22 - failed or replaced receipt rejected
+  ---
+  duration_ms: 0.18046
+  type: 'test'
+  ...
+# Subtest: receipt reorg rejected even after successful execution
+ok 23 - receipt reorg rejected even after successful execution
+  ---
+  duration_ms: 0.113799
+  type: 'test'
+  ...
+# Subtest: finalized receipt verified without fallback to latest
+ok 24 - finalized receipt verified without fallback to latest
+  ---
+  duration_ms: 0.165842
+  type: 'test'
+  ...
+# Subtest: invalid receipt policy rejects before waiting
+ok 25 - invalid receipt policy rejects before waiting
+  ---
+  duration_ms: 0.219888
+  type: 'test'
+  ...
+# Subtest: no broadcast on failed gas policy; valid write uses exact estimate and chain
+ok 26 - no broadcast on failed gas policy; valid write uses exact estimate and chain
+  ---
+  duration_ms: 1.010564
+  type: 'test'
+  ...
+# Subtest: contract deployment uses estimated gas rather than hardcoded legacy budget
+ok 27 - contract deployment uses estimated gas rather than hardcoded legacy budget
+  ---
+  duration_ms: 0.470833
+  type: 'test'
+  ...
+# Subtest: simulation uses the explicit gas budget and anchors its canonical block
+ok 28 - simulation uses the explicit gas budget and anchors its canonical block
+  ---
+  duration_ms: 0.180612
+  type: 'test'
+  ...
+# Subtest: failed padded simulation never broadcasts
+ok 29 - failed padded simulation never broadcasts
+  ---
+  duration_ms: 0.956086
+  type: 'test'
+  ...
+# Subtest: sender mismatch is not silently replaced
+ok 30 - sender mismatch is not silently replaced
+  ---
+  duration_ms: 0.186432
+  type: 'test'
+  ...
+# Subtest: receipt disappearance after wait fails closed
+ok 31 - receipt disappearance after wait fails closed
+  ---
+  duration_ms: 0.13287
+  type: 'test'
+  ...
+# Subtest: simulation reorg detected after successful estimate
+ok 32 - simulation reorg detected after successful estimate
+  ---
+  duration_ms: 0.667168
+  type: 'test'
+  ...
+# Subtest: simulation snapshots the payload before asynchronous RPC
+ok 33 - simulation snapshots the payload before asynchronous RPC
+  ---
+  duration_ms: 0.27948
+  type: 'test'
+  ...
+# Subtest: wallet account changes after simulation prevent broadcasting
+ok 34 - wallet account changes after simulation prevent broadcasting
+  ---
+  duration_ms: 0.34248
+  type: 'test'
+  ...
+# Subtest: runtime equality is exact without immutable references
+ok 35 - runtime equality is exact without immutable references
+  ---
+  duration_ms: 0.989095
+  type: 'test'
+  ...
+# Subtest: only declared immutable slots may differ
+ok 36 - only declared immutable slots may differ
+  ---
+  duration_ms: 0.31253
+  type: 'test'
+  ...
+# Subtest: malformed and overlapping compiler reference ranges are rejected
+ok 37 - malformed and overlapping compiler reference ranges are rejected
+  ---
+  duration_ms: 0.286048
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 289.223712

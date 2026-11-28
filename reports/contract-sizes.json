@@ -1,0 +1,200 @@
+{
+  "compiler": "0.8.39+commit.ce47f2c8",
+  "evm": "cancun",
+  "viaIR": true,
+  "optimizerRuns": 200,
+  "runtimeLimitBytes": 24576,
+  "initCodeLimitBytes": 49152,
+  "note": "Creation bytecode excludes ABI constructor arguments. Actual factory, template and optional-module deployments also succeeded under ordinary Anvil Cancun limits.",
+  "contracts": [
+    {
+      "contract": "ComplianceModule",
+      "source": "src/compliance/ComplianceModule.sol",
+      "runtimeBytes": 7413,
+      "creationBytecodeBytes": 7796,
+      "runtimeHeadroomBytes": 17163
+    },
+    {
+      "contract": "CompliantFundShare",
+      "source": "src/core/CompliantFundShare.sol",
+      "runtimeBytes": 17744,
+      "creationBytecodeBytes": 23669,
+      "runtimeHeadroomBytes": 6832
+    },
+    {
+      "contract": "CorporateActions",
+      "source": "src/corporate/CorporateActions.sol",
+      "runtimeBytes": 4922,
+      "creationBytecodeBytes": 5203,
+      "runtimeHeadroomBytes": 19654
+    },
+    {
+      "contract": "CustodyOracle",
+      "source": "src/oracle/CustodyOracle.sol",
+      "runtimeBytes": 4834,
+      "creationBytecodeBytes": 5305,
+      "runtimeHeadroomBytes": 19742
+    },
+    {
+      "contract": "CustodyVault",
+      "source": "src/custody/CustodyVault.sol",
+      "runtimeBytes": 3432,
+      "creationBytecodeBytes": 3975,
+      "runtimeHeadroomBytes": 21144
+    },
+    {
+      "contract": "DocumentRegistry",
+      "source": "src/registry/DocumentRegistry.sol",
+      "runtimeBytes": 2236,
+      "creationBytecodeBytes": 2521,
+      "runtimeHeadroomBytes": 22340
+    },
+    {
+      "contract": "EmergencyPause",
+      "source": "src/control/EmergencyPause.sol",
+      "runtimeBytes": 3142,
+      "creationBytecodeBytes": 3370,
+      "runtimeHeadroomBytes": 21434
+    },
+    {
+      "contract": "FeeManager",
+      "source": "src/fees/FeeManager.sol",
+      "runtimeBytes": 5061,
+      "creationBytecodeBytes": 5476,
+      "runtimeHeadroomBytes": 19515
+    },
+    {
+      "contract": "ForcedTransferController",
+      "source": "src/control/ForcedTransferController.sol",
+      "runtimeBytes": 2373,
+      "creationBytecodeBytes": 2860,
+      "runtimeHeadroomBytes": 22203
+    },
+    {
+      "contract": "FreezeManager",
+      "source": "src/control/FreezeManager.sol",
+      "runtimeBytes": 2582,
+      "creationBytecodeBytes": 2916,
+      "runtimeHeadroomBytes": 21994
+    },
+    {
+      "contract": "FundFactory",
+      "source": "src/factory/FundFactory.sol",
+      "runtimeBytes": 9772,
+      "creationBytecodeBytes": 15054,
+      "runtimeHeadroomBytes": 14804
+    },
+    {
+      "contract": "FundKitErrors",
+      "source": "src/interfaces/fundkit/FundKitErrors.sol",
+      "runtimeBytes": 57,
+      "creationBytecodeBytes": 85,
+      "runtimeHeadroomBytes": 24519
+    },
+    {
+      "contract": "FundKitTypes",
+      "source": "src/interfaces/fundkit/FundKitTypes.sol",
+      "runtimeBytes": 57,
+      "creationBytecodeBytes": 85,
+      "runtimeHeadroomBytes": 24519
+    },
+    {
+      "contract": "FundLens",
+      "source": "src/reporting/FundLens.sol",
+      "runtimeBytes": 2829,
+      "creationBytecodeBytes": 2855,
+      "runtimeHeadroomBytes": 21747
+    },
+    {
+      "contract": "FundManager",
+      "source": "src/fund/FundManager.sol",
+      "runtimeBytes": 16720,
+      "creationBytecodeBytes": 17968,
+      "runtimeHeadroomBytes": 7856
+    },
+    {
+      "contract": "FundRegistry",
+      "source": "src/factory/FundRegistry.sol",
+      "runtimeBytes": 3972,
+      "creationBytecodeBytes": 4126,
+      "runtimeHeadroomBytes": 20604
+    },
+    {
+      "contract": "IdentityAttestation",
+      "source": "src/compliance/IdentityAttestation.sol",
+      "runtimeBytes": 4171,
+      "creationBytecodeBytes": 4642,
+      "runtimeHeadroomBytes": 20405
+    },
+    {
+      "contract": "JurisdictionProfiles",
+      "source": "src/policy/JurisdictionProfiles.sol",
+      "runtimeBytes": 4421,
+      "creationBytecodeBytes": 4587,
+      "runtimeHeadroomBytes": 20155
+    },
+    {
+      "contract": "Math512",
+      "source": "src/libraries/Math512.sol",
+      "runtimeBytes": 57,
+      "creationBytecodeBytes": 85,
+      "runtimeHeadroomBytes": 24519
+    },
+    {
+      "contract": "MultisigGuardian",
+      "source": "src/governance/MultisigGuardian.sol",
+      "runtimeBytes": 6436,
+      "creationBytecodeBytes": 7291,
+      "runtimeHeadroomBytes": 18140
+    },
+    {
+      "contract": "NavOracle",
+      "source": "src/oracle/NavOracle.sol",
+      "runtimeBytes": 4601,
+      "creationBytecodeBytes": 4988,
+      "runtimeHeadroomBytes": 19975
+    },
+    {
+      "contract": "ProofRegistry",
+      "source": "src/registry/ProofRegistry.sol",
+      "runtimeBytes": 2537,
+      "creationBytecodeBytes": 2907,
+      "runtimeHeadroomBytes": 22039
+    },
+    {
+      "contract": "RoleManager",
+      "source": "src/access/RoleManager.sol",
+      "runtimeBytes": 4332,
+      "creationBytecodeBytes": 5078,
+      "runtimeHeadroomBytes": 20244
+    },
+    {
+      "contract": "SettlementQueue",
+      "source": "src/settlement/SettlementQueue.sol",
+      "runtimeBytes": 3966,
+      "creationBytecodeBytes": 4261,
+      "runtimeHeadroomBytes": 20610
+    },
+    {
+      "contract": "SnapshotModule",
+      "source": "src/yield/SnapshotModule.sol",
+      "runtimeBytes": 10367,
+      "creationBytecodeBytes": 11056,
+      "runtimeHeadroomBytes": 14209
+    },
+    {
+      "contract": "TimelockController",
+      "source": "src/governance/TimelockController.sol",
+      "runtimeBytes": 7049,
+      "creationBytecodeBytes": 8945,
+      "runtimeHeadroomBytes": 17527
+    },
+    {
+      "contract": "YieldAccumulator",
+      "source": "src/yield/YieldAccumulator.sol",
+      "runtimeBytes": 9102,
+      "creationBytecodeBytes": 9810,
+      "runtimeHeadroomBytes": 15474
+    }
+  ]
+}
