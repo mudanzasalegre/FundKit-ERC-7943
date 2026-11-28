@@ -37,14 +37,15 @@ def complete_list(response, key):
     require(isinstance(rows,list) and response["total_count"]==len(rows),"Incomplete GitHub result; inspect pagination")
     return rows
 def validate_run(run, commit):
-    require(run.get("head_sha")==commit and run.get("head_repository",{}).get("full_name")==REPO,"Wrong run repository or commit")
+    require(run.get("head_sha")==commit and (run.get("head_repository") or {}).get("full_name")==REPO,"Wrong run repository or commit")
+    require(run.get("event") in {"push","workflow_dispatch"},"Only exact-head push or workflow_dispatch runs are accepted")
     require(run.get("status")=="completed" and run.get("conclusion")=="success","Latest exact-commit run is not successful")
     return positive_id(run["id"]), positive_id(run["run_attempt"])
 def validate_jobs(rows, expected, run_id, attempt, commit):
     require(len({j["name"] for j in rows})==len(rows),"Duplicate job names")
     require({j["name"] for j in rows}==expected,"Required job set differs")
     for j in rows:
-        require(j.get("head_sha")==commit and j.get("run_id")==run_id and j.get("run_attempt")==attempt,"Job provenance mismatch")
+        require(j.get("head_sha")==commit and j.get("run_id")==run_id and j.get("run_attempt",attempt)==attempt,"Job provenance mismatch")
         require(j.get("status")=="completed" and j.get("conclusion")=="success","Non-successful required job")
     return sorted(j["name"] for j in rows)
 def validate_artifacts(rows, expected, run_id, commit):
@@ -68,18 +69,17 @@ def evaluate(commit, fetch=api):
         try:
             response=fetch(base+"workflows/"+workflow+"/runs",head_sha=commit,per_page=100)
             rows=complete_list(response,"workflow_runs")
-            require(rows,"No runs for exact commit")
+            rows=[run for run in rows if run.get("event") in {"push","workflow_dispatch"}]
+            require(rows,"No exact-head push or workflow_dispatch runs")
             # Do not fall back to an older passing run when a newer run failed.
             run=max(rows,key=lambda x:(x["created_at"],positive_id(x["id"])))
             rid,attempt=validate_run(run,commit)
+            require(attempt==1,"Rerun artifacts cannot establish attempt provenance; dispatch a fresh run")
             prefix=base+"runs/"+str(rid)
             checked_jobs=validate_jobs(complete_list(fetch(prefix+"/attempts/"+str(attempt)+"/jobs",per_page=100),"jobs"),jobs,rid,attempt,commit)
             checked_artifacts=validate_artifacts(complete_list(fetch(prefix+"/artifacts",per_page=100),"artifacts"),artifacts,rid,commit)
-            # Artifacts are run-scoped, not attempt-scoped. Reject reruns rather than
-            # letting an artifact from a failed prior attempt satisfy a new attempt.
-            require(attempt==1,"Rerun artifacts cannot establish attempt provenance; dispatch a fresh run")
             results.append({"workflow":workflow,"passed":True,"runId":rid,"attempt":attempt,"jobs":checked_jobs,"artifacts":checked_artifacts})
-        except (ValueError, KeyError, TypeError, HTTPError, URLError, TimeoutError, OSError) as exc:
+        except (ValueError, KeyError, TypeError, AttributeError, HTTPError, URLError, TimeoutError, OSError) as exc:
             # Do not echo URLs, headers or tokens.
             results.append({"workflow":workflow,"passed":False,"reason":str(exc) if type(exc) is ValueError else type(exc).__name__})
     return results

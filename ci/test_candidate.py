@@ -4,7 +4,7 @@ SHA="a"*40
 def mock():
     data={}
     for i,(wf,(jobs,artifacts)) in enumerate(WORKFLOWS.items(),1):
-        run={"id":i,"run_attempt":1,"created_at":"2026-11-28T00:00:00Z","head_sha":SHA,"head_repository":{"full_name":REPO},"status":"completed","conclusion":"success"}
+        run={"id":i,"run_attempt":1,"created_at":"2026-11-28T00:00:00Z","head_sha":SHA,"head_repository":{"full_name":REPO},"event":"push","status":"completed","conclusion":"success"}
         j=[{"name":name,"head_sha":SHA,"run_id":i,"run_attempt":1,"status":"completed","conclusion":"success"} for name in jobs]
         a=[{"name":name,"id":k+1,"expired":False,"size_in_bytes":1024,"digest":"sha256:"+"b"*64,"workflow_run":{"id":i,"head_sha":SHA}} for k,name in enumerate(artifacts)]
         data["workflows/"+wf+"/runs"]={"total_count":1,"workflow_runs":[run]}
@@ -49,4 +49,15 @@ class CandidateGateTests(unittest.TestCase):
         for j in v["jobs"]:j["run_attempt"]=2
         d["runs/1/attempts/2/jobs"]=v
         self.assertFalse(run(d)[0]["passed"])
+    def test_pr_merge_only_is_not_exact_source(self):
+        d=mock();d["workflows/verify.yml/runs"]["workflow_runs"][0]["event"]="pull_request"
+        self.assertFalse(run(d)[0]["passed"])
+    def test_pr_does_not_mask_failed_push(self):
+        d=mock();v=d["workflows/verify.yml/runs"];v["workflow_runs"][0]["conclusion"]="failure"
+        v["workflow_runs"].append({**v["workflow_runs"][0],"event":"pull_request","id":99,"created_at":"2026-11-29T00:00:00Z","conclusion":"success"});v["total_count"]=2
+        self.assertFalse(run(d)[0]["passed"])
+    def test_attempt_field_optional_in_job_api(self):
+        d=mock()
+        for j in d["runs/1/attempts/1/jobs"]["jobs"]:j.pop("run_attempt")
+        self.assertTrue(run(d)[0]["passed"])
 if __name__=="__main__":unittest.main()

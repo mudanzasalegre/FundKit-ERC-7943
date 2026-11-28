@@ -79,8 +79,8 @@
     },
     {
       "path": "ci/candidate_gate.py",
-      "bytes": 7114,
-      "sha256": "ad63f67ddd5f99b956f458009245ca24b87c27998a7890b7a303dde64a827de8"
+      "bytes": 7207,
+      "sha256": "9769b7a9feef711c8886491da9c61530c23fd5f28b925a0e8f3bc6bf1dea31a0"
     },
     {
       "path": "ci/check_broad_fee.py",
@@ -134,8 +134,8 @@
     },
     {
       "path": "ci/test_candidate.py",
-      "bytes": 3100,
-      "sha256": "46118a1b90a6645580ae429bc7fcd6e15d534784c920f3c061268d1e03b5ebe0"
+      "bytes": 3858,
+      "sha256": "dd02b82299bf098fa71956965c42ec8434f023b75c8f8792eb466428a19c03cf"
     },
     {
       "path": "ci/test_release.py",
@@ -234,8 +234,8 @@
     },
     {
       "path": "docs/PUBLIC_AUDIT_CANDIDATE.md",
-      "bytes": 4557,
-      "sha256": "53a1126c2191db57b5cc4504c51e2271886afd20afbb792c864e7ebe1437eac0"
+      "bytes": 4760,
+      "sha256": "d777a0f4e5a6cddc7964a121327c72d0ad1f8958c369a705c1d2f16b76f790a9"
     },
     {
       "path": "docs/RELEASE_STATUS.md",
