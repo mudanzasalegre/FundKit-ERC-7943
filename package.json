@@ -1,8 +1,8 @@
 {
   "name": "@fundkit/toolkit",
-  "version": "2.3.0-rc.1",
+  "version": "2.4.0-rc.1",
   "private": true,
-  "description": "FundKit financial RWA contracts, SDK, read-only API and deployment tools",
+  "description": "FundKit financial RWA contracts, SDK, read-only API, deployment and institutional testnet operations",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -15,7 +15,7 @@
   },
   "scripts": {
     "build:abis": "node scripts/export-abis.js",
-    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js",
+    "test": "node --test sdk/test/*.test.js sdk/test/*.test.mjs api/test/*.test.js ops/test/*.test.js",
     "test:sdk": "node --test sdk/test/*.test.js",
     "test:api": "node --test api/test/*.test.js",
     "api": "node api/server.js",
@@ -29,7 +29,12 @@
     "test:glamsterdam": "node scripts/verify-glamsterdam.js",
     "rpc:glamsterdam": "node scripts/check-glamsterdam-rpc.mjs",
     "verify:formal": "python3 formal/verify.py",
-    "verify:vectors": "python3 formal/vectors.py --check"
+    "verify:vectors": "python3 formal/vectors.py --check",
+    "test:ops": "node --test ops/test/*.test.js",
+    "ops:sync": "node ops/cli.js sync",
+    "ops:watch": "node ops/cli.js watch",
+    "ops:serve": "node ops/cli.js serve",
+    "ops:preflight": "node ops/sepolia-preflight.js"
   },
   "dependencies": {
     "ethers": "6.17.0"

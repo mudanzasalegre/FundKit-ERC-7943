@@ -1,3 +1,7 @@
+# FundKit 2.4.0-rc.1 — Institutional Testnet & Operations
+
+Candidate, **not production-approved**. No contract source changes from 2.3.0-rc.1. Financial reconciliation is bounded and relies on a trusted RPC, not a proof of legal custody or NAV. Public Sepolia preflight is read-only, distinct from a public-chain fund deployment. The previous static review remains unresolved. CI evidence must be checked against the exact commit; see INSTITUTIONAL_TESTNET.md.
+
 # FundKit 2.3.0-rc.1 — Security & Formal Verification
 
 **Not production-approved.** See [formal verification scope](FORMAL_VERIFICATION.md). Previous CI evidence is historical. New source, test and analysis results must be checked on the exact commit. The historical Slither triage remains intentionally invalid until renewed. No mainnet deployment.

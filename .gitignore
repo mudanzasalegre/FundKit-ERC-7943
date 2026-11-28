@@ -28,3 +28,6 @@ reports/review-delta.json
 reports/slither.json
 reports/slither.log
 .formal-venv/
+
+operations-data/
+reports/sepolia/

@@ -12,9 +12,9 @@ const selected = args.length ? args : forks;
 const reportDir = resolve(root,'reports/glamsterdam-runs');
 mkdirSync(reportDir,{recursive:true});
 const walk = dir => readdirSync(resolve(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${dir}/${e.name}`):[`${dir}/${e.name}`]);
-const files = [...['src','test','sdk/src','sdk/test','api','scripts','script','lib/forge-std/src'].flatMap(walk),'foundry.toml','package.json','package-lock.json'];
+const files = [...['src','test','sdk/src','sdk/test','api','ops','scripts','script','lib/forge-std/src'].flatMap(walk),'foundry.toml','package.json','package-lock.json'];
 const hashes = Object.fromEntries(files.sort().map(f=>[f,createHash('sha256').update(readFileSync(resolve(root,f))).digest('hex')]));
-const summary={release:'2.3.0-rc.1',portableCompilerTarget:'cancun',selected,sourceSha256:hashes,started:new Date().toISOString(),status:'running',steps:[]};
+const summary={release:'2.4.0-rc.1',portableCompilerTarget:'cancun',selected,sourceSha256:hashes,started:new Date().toISOString(),status:'running',steps:[]};
 const summaryPath=resolve(reportDir,`matrix-${selected.join('-')}.json`);
 const save=()=>writeFileSync(summaryPath,JSON.stringify(summary,null,2)+'\n');
 const run=(label,command,argv,extraEnv={})=>{
@@ -38,7 +38,7 @@ try {
     run(`Portable bytecode integration (${fork})`,process.execPath,['scripts/smoke-local.js'],{FUNDKIT_TEST_HARDFORK:fork,FUNDKIT_GAS_MODE:fork==='amsterdam'?'amsterdam':'portable',FUNDKIT_GAS_MARGIN_BPS:'2000',FUNDKIT_RECEIPT_FINALITY:'confirmations',FUNDKIT_CONFIRMATIONS:'1'});
     const evidence=JSON.parse(readFileSync(resolve(dir,'results.json'),'utf8'));
     const probe=JSON.parse(readFileSync(resolve(dir,'fork-pricing.json'),'utf8'));
-    if(evidence.hardfork!==fork||evidence.passed<26||probe.expectedFork!==fork||!probe.pricingFingerprint||probe.broadcast!==false||!probe.baselineTx||!probe.writeTx)throw new Error(`Incomplete integration evidence for ${fork}`);
+    if(evidence.hardfork!==fork||evidence.passed<32||probe.expectedFork!==fork||!probe.pricingFingerprint||probe.broadcast!==false||!probe.baselineTx||!probe.writeTx)throw new Error(`Incomplete integration evidence for ${fork}`);
   }
   // Source changes during the run invalidate the evidence, except the explicitly regenerated ABI.
   for(const [file,digest] of Object.entries(hashes)) if(file!=='sdk/src/abi.generated.js'&&createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex')!==digest)throw new Error(`Source changed during verification: ${file}`);

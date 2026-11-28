@@ -1,0 +1,9 @@
+import { open, readFile, rename, unlink, mkdir, stat, lstat } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { LIMITS, digest, blankLedger, replay } from './ledger.js';
+export async function atomicJSON(path,value){path=resolve(path);await mkdir(dirname(path),{recursive:true,mode:0o700});const tmp=path+'.'+randomUUID()+'.tmp';let f;try{f=await open(tmp,'wx',0o600);const bytes=JSON.stringify(value,null,2)+'\n';if(Buffer.byteLength(bytes)>LIMITS.bytes)throw Error('State size limit exceeded');await f.writeFile(bytes);await f.sync();await f.close();f=undefined;await rename(tmp,path);}finally{if(f)await f.close().catch(()=>{});await unlink(tmp).catch(()=>{});}}
+export async function withLock(path,work){path=resolve(path);await mkdir(dirname(path),{recursive:true,mode:0o700});const lock=path+'.lock';let f;try{f=await open(lock,'wx',0o600);}catch(e){if(e.code==='EEXIST')throw Error('Operations state locked; confirm no writer before manual lock recovery');throw e;}try{await f.writeFile(JSON.stringify({pid:process.pid,createdAt:new Date().toISOString()}));await f.sync();return await work();}finally{await f.close();await unlink(lock);}}
+export async function readBoundedJSON(path){const s=await lstat(path);if(!s.isFile()||s.isSymbolicLink()||s.size>LIMITS.bytes)throw Error('Invalid or oversized state file');return JSON.parse(await readFile(path,'utf8'));}
+export async function loadLedger(path,binding){let envelope;try{envelope=await readBoundedJSON(path);}catch(e){if(e.code==='ENOENT')return blankLedger(binding);throw e;}if(envelope?.sha256!==digest(envelope.ledger))throw Error('Ledger checksum mismatch');if(digest(envelope.ledger.binding)!==digest(binding))throw Error('Ledger manifest binding changed');replay(envelope.ledger);return envelope.ledger;}
+export async function saveLedger(path,ledger){replay(ledger);await atomicJSON(path,{sha256:digest(ledger),ledger});}

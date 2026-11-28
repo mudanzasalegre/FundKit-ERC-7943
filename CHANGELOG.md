@@ -1,3 +1,10 @@
+# Cambios FundKit 2.4.0-rc.1
+
+- Indexador por eventos, conciliación independiente de participaciones, solicitudes y reservas, persistencia y rollback controlado.
+- Preflight de Sepolia sin firma, verificación de finalidad y repricing Amsterdam.
+- API operativa de solo lectura con readiness, autenticación y métricas; playbook de incidentes.
+- Pruebas unitarias y smoke de operaciones en los tres hard forks; no modifica contratos Solidity.
+
 # Cambios FundKit 2.3.0-rc.1
 
 - Obligaciones SMT con Z3, controles negativos y evidencias reproducibles.

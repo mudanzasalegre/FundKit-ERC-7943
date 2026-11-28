@@ -1,4 +1,4 @@
-# FundKit 2.3.0-rc.1 — Security & Formal Verification
+# FundKit 2.4.0-rc.1 — Institutional Testnet & Operations
 
 Kit independiente para emitir y administrar participaciones de fondos y otros activos financieros
 tokenizados. Incluye contratos Solidity, gobernanza, herramientas de despliegue, SDK JavaScript con
@@ -197,3 +197,7 @@ Ejecutar `npm run test:glamsterdam` para validar las tres EVM. El objetivo porta
 ## Verificación formal y diferencial (2.3)
 
 Consulta [alcance, hipótesis y propiedades](docs/FORMAL_VERIFICATION.md). Ejecuta `python3 -m pip install -r formal/requirements.txt`, `python3 formal/verify.py`, `python3 formal/vectors.py --check` y `forge test --match-path 'test/formal/*.t.sol'`. La revisión estática anterior no aprueba las nuevas fuentes.
+
+## Operación institucional de testnet (2.4)
+
+Indexador financiero de solo lectura, conciliación por bloque canónico, checkpoints persistentes y recuperables, verificación de reservas y participaciones, API local de operaciones y métricas Prometheus. `npm run test:ops` valida el núcleo; `npm run ops:preflight -- config/deployment.sepolia.example.json` comprueba una configuración de testnet editada. `npm run ops:sync -- /private/deployment.json`, `npm run ops:watch -- /private/deployment.json` y `npm run ops:serve` utilizan el directorio privado `FUNDKIT_OPS_DIR`. Consulta [procedimiento, límites y respuesta a incidentes](docs/INSTITUTIONAL_TESTNET.md). Sin auditoría aprobada, sin despliegue público certificado ni autorización de producción.
