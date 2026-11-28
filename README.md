@@ -4,8 +4,16 @@ Independent financial RWA tokenization toolkit: regulated fund shares, NAV and c
 
 ## Repository status
 
-This is the initial repository bootstrap for the 2.2.0 Glamsterdam readiness candidate. The complete source distribution is being imported separately; this initial commit is **not** a deployable release. Do not use it to hold or manage real assets.
+This is the initial repository bootstrap for **2.2.0-rc.2 Glamsterdam Readiness**. It includes the standalone RPC pricing probe, runtime bytecode check and their regression tests. The complete FundKit source distribution must still be imported. This initial tree is not a deployable release.
 
-The release policy requires a clean build, full tests on supported EVM forks, an independently verified Amsterdam execution environment, a fresh security review, and an explicit production deployment approval. Passing unit tests is not an audit or proof of production readiness.
+```bash
+node --test sdk/test/fork-readiness.test.mjs sdk/test/runtime-code.test.js
+```
 
-Project scope is financial assets; it is independent of uAgri.
+The RPC probe only makes read-only requests and checks the state-creation gas pricing family. It cannot certify full fork support or financial security.
+
+## Release gate
+
+The full release requires a clean build, financial and permission tests on Cancun, Osaka and Amsterdam, mined-receipt integration evidence on a correctly configured Amsterdam execution engine, fresh security triage, and independent security review. Do not use this bootstrap or any unaudited candidate to manage real assets.
+
+FundKit is independent of uAgri.
