@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZIP_STORED, ZipInfo
 
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST="RELEASE_MANIFEST.json"
-VERSION="2.7.0-rc.1"
+VERSION="3.0.0-rc.1"
 SECRET_NAMES={".env",".npmrc",".pypirc",".pgpass","id_rsa","id_ed25519"}
 SECRET_SUFFIXES={".pem",".key",".keystore",".p12",".pfx",".pgpass"}
 def sha(data): return hashlib.sha256(data).hexdigest()

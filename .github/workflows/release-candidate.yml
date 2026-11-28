@@ -17,6 +17,7 @@ jobs:
       - name: Manifest, dependency policy and negative controls
         run: |
           python3 -m unittest discover -s ci -p test_release.py
+          python3 -m unittest discover -s ci -p test_candidate.py
           python3 ci/release_bundle.py check
           python3 ci/release_bundle.py bundle
       - name: Fetch and verify pinned Foundry distribution
@@ -40,10 +41,10 @@ jobs:
           { forge --version; "$HOME/.svm/0.8.39/solc-0.8.39" --version; node --version; npm --version; python3 --version; } > reports/release-candidate/toolchain.txt
           git diff --exit-code -- .
           cd reports/release-candidate
-          sha256sum FundKit-2.7.0-rc.1.zip sbom.cdx.json provenance.json build-fingerprints.json npm-audit.json npm-installed.json toolchain.txt > SHA256SUMS.txt
+          sha256sum FundKit-3.0.0-rc.1.zip sbom.cdx.json provenance.json build-fingerprints.json npm-audit.json npm-installed.json toolchain.txt > SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: unsigned-fundkit-2.7-candidate
+          name: unsigned-fundkit-3.0-candidate
           path: reports/release-candidate/
           if-no-files-found: error
   symbolic:
@@ -74,3 +75,31 @@ jobs:
           name: symbolic-evidence
           path: reports/symbolic/
           if-no-files-found: warn
+
+  broad-fee-symbolic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      FOUNDRY_PROFILE: default
+      FOUNDRY_DYNAMIC_TEST_LINKING: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Wide fee domain (inconclusive results fail the job)
+        run: |
+          mkdir -p reports/broad-fee-symbolic
+          python3 -m venv .symbolic-venv
+          .symbolic-venv/bin/pip install -r formal/requirements-symbolic.txt --report reports/broad-fee-symbolic/install.json
+          .symbolic-venv/bin/pip check
+          .symbolic-venv/bin/pip freeze > reports/broad-fee-symbolic/installed.txt
+          python3 ci/check_broad_fee.py "$PWD/.symbolic-venv/bin/halmos"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: broad-fee-symbolic-evidence
+          path: reports/broad-fee-symbolic/
+          if-no-files-found: error

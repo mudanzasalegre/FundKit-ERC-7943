@@ -1,0 +1,52 @@
+import copy, unittest
+from candidate_gate import REPO, WORKFLOWS, evaluate, validate_run, validate_jobs, validate_artifacts
+SHA="a"*40
+def mock():
+    data={}
+    for i,(wf,(jobs,artifacts)) in enumerate(WORKFLOWS.items(),1):
+        run={"id":i,"run_attempt":1,"created_at":"2026-11-28T00:00:00Z","head_sha":SHA,"head_repository":{"full_name":REPO},"status":"completed","conclusion":"success"}
+        j=[{"name":name,"head_sha":SHA,"run_id":i,"run_attempt":1,"status":"completed","conclusion":"success"} for name in jobs]
+        a=[{"name":name,"id":k+1,"expired":False,"size_in_bytes":1024,"digest":"sha256:"+"b"*64,"workflow_run":{"id":i,"head_sha":SHA}} for k,name in enumerate(artifacts)]
+        data["workflows/"+wf+"/runs"]={"total_count":1,"workflow_runs":[run]}
+        data["runs/"+str(i)+"/attempts/1/jobs"]={"total_count":len(j),"jobs":j}
+        data["runs/"+str(i)+"/artifacts"]={"total_count":len(a),"artifacts":a}
+    return data
+def run(data):
+    return evaluate(SHA,lambda path,**_:copy.deepcopy(data[path.split("/actions/")[1]]))
+class CandidateGateTests(unittest.TestCase):
+    def test_complete(self):
+        self.assertTrue(all(r["passed"] for r in run(mock())))
+    def test_newer_failed_run_blocks(self):
+        d=mock();p=d["workflows/verify.yml/runs"];p["workflow_runs"].append({**p["workflow_runs"][0],"id":99,"created_at":"2026-11-29T00:00:00Z","conclusion":"failure"});p["total_count"]=2
+        self.assertFalse(run(d)[0]["passed"])
+    def test_wrong_commit(self):
+        d=mock();d["workflows/verify.yml/runs"]["workflow_runs"][0]["head_sha"]="b"*40
+        self.assertFalse(run(d)[0]["passed"])
+    def test_missing_job(self):
+        d=mock();v=d["runs/1/attempts/1/jobs"];v["jobs"].pop();v["total_count"]-=1
+        self.assertFalse(run(d)[0]["passed"])
+    def test_skipped_job(self):
+        d=mock();d["runs/1/attempts/1/jobs"]["jobs"][0]["conclusion"]="skipped"
+        self.assertFalse(run(d)[0]["passed"])
+    def test_missing_artifact_digest(self):
+        d=mock();d["runs/1/artifacts"]["artifacts"][0].pop("digest")
+        self.assertFalse(run(d)[0]["passed"])
+    def test_expired_artifact(self):
+        d=mock();d["runs/1/artifacts"]["artifacts"][0]["expired"]=True
+        self.assertFalse(run(d)[0]["passed"])
+    def test_wrong_artifact_commit(self):
+        d=mock();d["runs/1/artifacts"]["artifacts"][0]["workflow_run"]["head_sha"]="c"*40
+        self.assertFalse(run(d)[0]["passed"])
+    def test_incomplete_pagination(self):
+        d=mock();d["runs/1/attempts/1/jobs"]["total_count"]+=1
+        self.assertFalse(run(d)[0]["passed"])
+    def test_no_run(self):
+        d=mock();d["workflows/verify.yml/runs"]={"total_count":0,"workflow_runs":[]}
+        self.assertFalse(run(d)[0]["passed"])
+    def test_rerun_blocks_stale_artifacts(self):
+        d=mock();d["workflows/verify.yml/runs"]["workflow_runs"][0]["run_attempt"]=2
+        v=d.pop("runs/1/attempts/1/jobs")
+        for j in v["jobs"]:j["run_attempt"]=2
+        d["runs/1/attempts/2/jobs"]=v
+        self.assertFalse(run(d)[0]["passed"])
+if __name__=="__main__":unittest.main()

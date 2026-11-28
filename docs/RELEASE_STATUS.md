@@ -1,3 +1,7 @@
+# FundKit 3.0.0-rc.1 — Public Validation & Audit Candidate
+
+**Not production-approved.** The candidate gate requires fresh exact-commit CI, including the broad symbolic fee campaign; the latter is not proven until its own run succeeds. Public validation must be replayed against operator-provided Sepolia manifests and receipts. Neither a local report nor successful CI proves independent audit or legal custody. See PUBLIC_AUDIT_CANDIDATE.md.
+
 # FundKit 2.7.0-rc.1 — Institutional Validation & Deployment
 
 Candidate, **not production-approved**. Production Solidity sources remain unchanged. A successful local lifecycle evidence report is not a public testnet deployment; public receipt and canonical finalized reconciliation evidence must be supplied by an operator. The initial and second 2.6 Halmos campaigns timed out on fee properties; keep these unresolved and the full symbolic gate enabled. See INSTITUTIONAL_VALIDATION.md for the staged ceremony, scope and load/recovery limits.

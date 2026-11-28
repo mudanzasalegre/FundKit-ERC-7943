@@ -1,3 +1,10 @@
+# Cambios FundKit 3.0.0-rc.1
+
+- Gate CI de commit exacto: consulta de ejecuciones, jobs y artefactos no caducados; rechaza omisiones, fallos, ejecuciones ajenas y árboles modificados.
+- Revalidación Sepolia de solo lectura vinculada a commit, árbol, manifiesto de release, manifiesto de despliegue y diario aprobados por hash.
+- Campaña Halmos amplia separada, con mayor presupuesto y bloqueo explícito ante ausencia, timeout o resultado desconocido.
+- Candidata no aprobada: no se han cambiado los contratos productivos ni se presume despliegue público o auditoría externa.
+
 # Cambios FundKit 2.7.0-rc.1
 
 - Activo de liquidación test-only con red restringida, emisor y suministro máximo; fuera de src/.
