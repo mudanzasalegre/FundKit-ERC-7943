@@ -64,7 +64,7 @@ test('PostgreSQL end-to-end: commit, rollback, fencing, role separation, outage,
    assert.equal(await store({...b,share:'0x'+'9'.repeat(40)},'fundkit_reader').readReport(),null);
  });
  await t.test('observed RPC disagreement fails closed; a healthy majority recovers',async()=>{
-   await assert.rejects(runResilient(worker,quorum(b,{omit:true},{},{}),options),/DISAGREEMENT/);
+   await assert.rejects(runResilient(worker,quorum(b,{balanceWrong:true},{},{}),options),/DISAGREEMENT/);
    assert.equal((await read.readReport()).issues[0].code,'RPC_DISAGREEMENT');
    assert.equal((await worker.load()).ledgerSha,digest(ledger(b)));
    const report=await runResilient(worker,quorum(b,{down:true},{},{}),options);

@@ -439,8 +439,8 @@
     },
     {
       "path": "ops/resilience/sql/001_schema.sql",
-      "bytes": 14660,
-      "sha256": "929967b5787e9814e2234bddcc6086be0a240894e9ea6dad4010b53caa4ea95b"
+      "bytes": 14662,
+      "sha256": "0213b0a95c8780c8ba143c867990c1d5d0844079c7ee0588b053fb8926346c3a"
     },
     {
       "path": "ops/resilience/sql/002_grants.sql",
@@ -454,8 +454,8 @@
     },
     {
       "path": "ops/resilience/test/postgres.integration.js",
-      "bytes": 6137,
-      "sha256": "78f5e8c5cd1a9f49faa11b34ad25d4f3ef97f20a39753762b820e2879adac9d2"
+      "bytes": 6145,
+      "sha256": "e58ed9914ee7d81d6a255003eeb927f3d33b420c40309e7fac6f58bf78bd6330"
     },
     {
       "path": "ops/resilience/test/resilience.test.js",

@@ -60,14 +60,14 @@ BEGIN
 END $$;
 -- Reconstruct canonical compact JSON from ordered rows. Recheck the full ledger digest in the database.
 CREATE FUNCTION fundkit_ops.current_ledger_sha(k text) RETURNS text
-LANGUAGE sql VOLATILE SET search_path=pg_catalog,fundkit_ops AS $
+LANGUAGE sql VOLATILE SET search_path=pg_catalog,fundkit_ops AS $$
  SELECT encode(sha256(convert_to('{"version":1,"binding":'||f.binding||',"chunks":['||
  COALESCE((SELECT string_agg('{"from":'||c.from_block||',"to":'||c.to_block||',"hash":"'||c.block_hash||'","events":['||
  COALESCE((SELECT string_agg(e.payload,',' ORDER BY e.block_number,e.log_index)
  FROM fundkit_ops.events e WHERE e.fund_key=c.fund_key AND e.seq=c.seq),'')||']}',',' ORDER BY c.seq)
  FROM fundkit_ops.checkpoints c WHERE c.fund_key=f.fund_key),'')||']}','UTF8')),'hex')
  FROM fundkit_ops.funds f WHERE f.fund_key=k
-$;
+$$;
 CREATE FUNCTION fundkit_ops.acquire(k text,b text,s text,blank_sha text,l uuid,ttl integer) RETURNS json
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,fundkit_ops AS $$
 DECLARE f fundkit_ops.funds%ROWTYPE;
