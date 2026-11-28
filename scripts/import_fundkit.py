@@ -250,7 +250,7 @@ const reportDir = resolve(root, process.env.FUNDKIT_TEST_HARDFORK ? 'reports/gla
   const stateGasDelta = writeReceipt.gasUsed-baselineReceipt.gasUsed;
   check('Mined receipts match expected state-creation pricing', pricingMatches(stateGasDelta,hardfork));
   await mkdir(reportDir, {recursive:true});
-  await writeFile(resolve(reportDir, 'fork-pricing.json'), JSON.stringify(toJSON({...forkFingerprint, receiptDelta:stateGasDelta, baselineTx:baselineReceipt.hash, writeTx:writeReceipt.hash}),null,2)+'\n');""")
+  await writeFile(resolve(reportDir, 'fork-pricing.json'), JSON.stringify(toJSON({...forkFingerprint, receiptDelta:stateGasDelta, baselineTx:baselineReceipt.hash, writeTx:writeReceipt.hash}),null,2)+'\\n');""")
     p(smoke, "new FundKitClient({ provider, chainId: '31337', fund })", "new FundKitClient({ provider, chainId: '31337', fund, gasPolicy:gasPolicyFromEnvironment() })")
     p(smoke, "environment: 'Isolated Anvil;", "hardfork, pricingFingerprint:forkFingerprint, environment: 'Isolated Anvil;")
     for path in ["package.json", "package-lock.json"]:
@@ -272,7 +272,7 @@ const reportDir = resolve(root, process.env.FUNDKIT_TEST_HARDFORK ? 'reports/gla
     append(root, ".env.example", "\nFUNDKIT_GAS_MODE=auto\nFUNDKIT_GAS_MARGIN_BPS=2000\nFUNDKIT_READ_BLOCK_TAG=latest\nFUNDKIT_RECEIPT_FINALITY=confirmations\nFUNDKIT_RECEIPT_TIMEOUT_MS=600000\n# FUNDKIT_EXPECT_CHAIN_ID=11155111\n# FUNDKIT_EXPECT_FORK=amsterdam\n")
     p("README.md", "# FundKit 2.1.0-rc.1", "# FundKit 2.2.0-rc.2 — Glamsterdam readiness")
     p("README.md", "**Estado:** candidato de integración con revisión interna de seguridad y pruebas automatizadas.\nLos resultados exactos de esta entrega están en", "**Estado:** candidato sin nueva compilación o auditoría verificada. Las cifras de 2.1.0-rc.1 son históricas. No desplegar para patrimonio real.\nLas evidencias históricas de 2.1 están en")
-    append(root, "README.md", "\n## Glamsterdam\n\nRun the isolated fork matrix with \`npm run test:glamsterdam\` after installing dependencies and Foundry. A positive RPC fingerprint alone is not full compatibility. The candidate CLI restricts signing to test chains. See docs/GLAMSTERDAM.md.\n")
+    append(root, "README.md", "\n## Glamsterdam\n\nRun the isolated fork matrix with `npm run test:glamsterdam` after installing dependencies and Foundry. A positive RPC fingerprint alone is not full compatibility. The candidate CLI restricts signing to test chains. See docs/GLAMSTERDAM.md.\n")
     append(root, "CHANGELOG.md", "\n## 2.2.0-rc.2 (candidate)\n\n- Gas repricing, fail-closed manager probes, portable bytecode, simulation and canonical receipts.\n- New fork matrix and strict runtime verification. Previous audit evidence does not certify these changes.\n")
 
 
