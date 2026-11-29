@@ -13,7 +13,7 @@ from test_mutation_campaign import fixture_logs
 from test_governance_mutation import fixture_logs as governance_logs
 from governance_mutation import build_report as build_governance_report
 from check_symbolic import EXPECTED as SYMBOLIC_EXPECTED
-from test_protocol_evidence import valid_log as protocol_log
+from test_protocol_evidence import valid_log as protocol_log, cross_log
 def archive(rows):
     b=io.BytesIO()
     with ZipFile(b,"w") as z:
@@ -115,6 +115,7 @@ class AuditPacketIntegrationTests(unittest.TestCase):
             cls.members["fork-"+fork]={"matrix-"+fork+".json":canonical({"release":VERSION,"selected":[fork],"portableCompilerTarget":"cancun","status":"passed_selected_forks","sourceSha256":fork_sources,"steps":[{"status":"passed","exitCode":0} for _ in range(5)]}),fork+"/results.json":canonical({"chainId":"31337","hardfork":fork,"passed":37}),fork+"/fork-pricing.json":canonical({"expectedFork":fork,"pricingFingerprint":True,"broadcast":False})}
         for fork in ("cancun","osaka","amsterdam"):
             cls.members["fork-"+fork][fork+"/protocol-stateful.log"]=protocol_log()
+            cls.members["fork-"+fork][fork+"/cross-module-faults.log"]=cross_log()
         # Synthetic logs exercise the actual mutation-evidence validator, not Foundry.
         logs=fixture_logs()
         rows=[mutation_record(cls.source[MANAGER],c,logs[c[0]+".log"],1) for c in CASES]
@@ -223,6 +224,8 @@ class AuditPacketIntegrationTests(unittest.TestCase):
             ("local-run",lambda m:json_change(m,"resilient-local-evidence","institutional/dossier.json","ciRun","999")),
             ("stateful-reverts",lambda m:m["fork-cancun"].__setitem__("cancun/protocol-stateful.log",protocol_log().replace(b"reverts: 0",b"reverts: 1"))),
             ("stateful-missing",lambda m:m["fork-osaka"].pop("osaka/protocol-stateful.log")),
+            ("cross-module-missing",lambda m:m["fork-osaka"].pop("osaka/cross-module-faults.log")),
+            ("cross-module-fuzz",lambda m:m["fork-cancun"].__setitem__("cancun/cross-module-faults.log",cross_log().replace(b"runs: 2048",b"runs: 1"))),
             ("formal-source",lambda m:json_change(m,"formal-smt-evidence","proof-results.json","source_sha256",{})),
             ("slither-source",lambda m:json_change(m,"security-analysis","static-source-provenance.json","source_sha256",{})),
             ("missing-lemma",lambda m:json_change(m,"symbolic-evidence","summary.json","requiresSeparateMathObligations",[])),

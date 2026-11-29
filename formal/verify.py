@@ -217,6 +217,7 @@ theorem('NEG-03-double-refund', 'b e a', ['(and (= b e) (>= e a) (> a 0))'],
 
 # Exact source-bound extension; runpy also works when the packet verifier loads this file.
 runpy.run_path(str(ROOT / "formal/protocol.py"))["register"](theorem)
+runpy.run_path(str(ROOT / "formal/composition.py"))["register"](theorem)
 
 def main():
     lib = solver_lib()

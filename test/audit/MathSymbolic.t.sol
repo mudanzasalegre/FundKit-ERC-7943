@@ -48,6 +48,15 @@ contract MathSymbolicTest {
         (bool ok,) = address(this).staticcall(abi.encodeCall(this.evaluate,(x,2,1)));
         assert(!ok);
     }
+    function check_highLimbExactThree(uint8 tail) public view {
+        uint256 x = (uint256(1)<<255) | uint256(tail);
+        _expect(x,3,3,x);
+    }
+    function check_highLimbFloorThree(uint8 tail) public view {
+        uint256 x = (uint256(1)<<255) | uint256(tail);
+        // 2^256 = 3 * (MAX / 3) + 1. The tail expression is bounded.
+        _expect(x,2,3,type(uint256).max/3 + (2*uint256(tail)+1)/3);
+    }
     // Concrete endpoints ensure the positive harness exercises nonempty input domains.
     function test_symbolicHarnessConcreteWitnesses() public view {
         check_fullWidthIdentity(type(uint256).max);
@@ -55,6 +64,8 @@ contract MathSymbolicTest {
         check_highLimbFloor(type(uint64).max);
         check_highLimbOverflow(0);
         check_highLimbOverflow(type(uint64).max);
+        check_highLimbExactThree(0); check_highLimbExactThree(255);
+        check_highLimbFloorThree(0); check_highLimbFloorThree(255);
         _expect(type(uint128).max,uint256(1)<<192,uint256(1)<<192,type(uint128).max);
         _expect(type(uint256).max,0,1,0);
         _expect(100,2500,10_000,25);

@@ -13,6 +13,8 @@ from mutation_campaign import run_test, single_test_witness
 GUARDIAN = "src/governance/MultisigGuardian.sol"
 FORCED = "src/control/ForcedTransferController.sol"
 MANAGER = "src/fund/FundManager.sol"
+SHARE = "src/core/CompliantFundShare.sol"
+CROSS_SUITE = "test/security/CrossModuleFaults.t.sol:CrossModuleFaultTest"
 PROTOCOL_SUITE = "test/invariant/ProtocolStateful.t.sol:ProtocolStatefulInvariantTest"
 ECONOMIC_SUITE = "test/security/EconomicAdversarial.t.sol:EconomicAdversarialTest"
 MULTISIG_SUITE = "test/security/GovernanceLifecycle.t.sol:MultisigLifecycleTest"
@@ -39,6 +41,22 @@ CASES = (
      b"uint256 amount = escrowAssets[id];\n        if (amount == 0) revert FundManager_InvalidParam();",
      b"uint256 amount = escrowAssets[id];\n        // mutation: omit exhausted-refund guard", ECONOMIC_SUITE,
      "test_economicExpiryRefundCannotBeReplayed", REVERT_REASON),
+    ("custody-freshness-guard", MANAGER,
+     b"enforceCustodyFreshness\n                && (custodyOracle",
+     b"false && enforceCustodyFreshness\n                && (custodyOracle", CROSS_SUITE,
+     "test_crossCustodyPauseRejectsSettlement", REVERT_REASON),
+    ("nav-pause-guard", MANAGER,
+     b"if (INavPause(navOracle).paused()) revert FundManager_StaleNAV();",
+     b"// mutation: omit NAV pause guard", CROSS_SUITE,
+     "test_crossNavPauseRejectsSettlement", REVERT_REASON),
+    ("deposit-payer-recheck", MANAGER,
+     b"_requireEligible(depositPayer[id], r.account);",
+     b"// mutation: omit payer eligibility recheck", CROSS_SUITE,
+     "test_crossPayerRevokedAfterRequest", REVERT_REASON),
+    ("escrow-freeze-guard", SHARE,
+     b"if (account == fundManager) revert FundKitErrors.FundKit_NotAuthorized();",
+     b"// mutation: omit escrow freeze guard", CROSS_SUITE,
+     "test_crossEscrowCannotBeFrozen", REVERT_REASON),
 )
 
 
@@ -63,7 +81,7 @@ def build_report(ctx, read):
             "releaseManifestSha256": sha(source[MANIFEST]),
             "campaignSha256": sha(source["ci/governance_mutation.py"]),
             "parserSha256": sha(source["ci/mutation_campaign.py"]),
-            "scope": "six targeted governance and protocol mutants; not exhaustive mutation coverage",
+            "scope": "ten targeted governance, protocol and cross-module mutants; not exhaustive mutation coverage",
             "mutations": rows, "killed": len(rows), "total": len(CASES), "productionApproved": False}
 
 

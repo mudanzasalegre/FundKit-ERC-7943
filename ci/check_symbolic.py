@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"check_zeroProduct", "check_exactPowerOfTwo", "check_feeQuarter",
             "check_feeFullRate", "check_zeroDenominator", "check_fullWidthIdentity",
-            "check_highLimbFloor", "check_highLimbOverflow"}
+            "check_highLimbFloor", "check_highLimbOverflow", "check_highLimbExactThree", "check_highLimbFloorThree"}
 FIXED_FEE_LEMMAS = ["FIN-05-fee-quarter", "FIN-06-fee-full-rate"]
 INCONCLUSIVE = r"\[(?:ERROR|TIMEOUT|UNKNOWN)\]|counterexample-unknown|counterexample-invalid|PROCESS TIMEOUT"
 

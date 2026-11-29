@@ -28,7 +28,7 @@ class GovernanceMutationTests(unittest.TestCase):
 
     def test_exact_report_and_negative_controls(self):
         report = build_report(self.ctx, self.logs.__getitem__)
-        self.assertEqual(report["killed"], 6)
+        self.assertEqual(report["killed"], 10)
         verify_report(report, self.logs.__getitem__, self.ctx)
         for key, value in (("killed", 3), ("sourceCommit", "c"*40), ("productionApproved", True)):
             with self.assertRaises(ValueError): verify_report({**report, key:value}, self.logs.__getitem__, self.ctx)

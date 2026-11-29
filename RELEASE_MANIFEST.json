@@ -29,8 +29,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 5724,
-      "sha256": "71fb44dfde4a1fb46e6c9ea3487b97bd4bfa3f63a9c597bcb6bb8adc1ad48e87"
+      "bytes": 10072,
+      "sha256": "827699d5fdca42c3182617c79cbc7523ecbad896bcafb10e1c5633baac309534"
     },
     {
       "path": ".gitignore",
@@ -79,8 +79,8 @@
     },
     {
       "path": "ci/audit_packet.py",
-      "bytes": 16973,
-      "sha256": "b25b80904ac9055a7cdc889f87cd36e51d7023b4c46610887cc868de4e8b2635"
+      "bytes": 17067,
+      "sha256": "ce75b8002ec0685b7240532aecbc1e25b628aaeeacc09c4029ba3e4aa8baae73"
     },
     {
       "path": "ci/build_fingerprint.py",
@@ -109,8 +109,8 @@
     },
     {
       "path": "ci/check_symbolic.py",
-      "bytes": 4286,
-      "sha256": "f1febf3a2df2dc92133c539e37f9cde4448378222eaa8cee4d34de862c2f6b8f"
+      "bytes": 4342,
+      "sha256": "8a46e89b88fdd7ee9efc9cf86643e6c60d6d69e8fa056106cb18eab0014840cf"
     },
     {
       "path": "ci/collect_candidate.py",
@@ -124,8 +124,8 @@
     },
     {
       "path": "ci/governance_mutation.py",
-      "bytes": 6521,
-      "sha256": "9169ea080c55c91b9f0605bb9cb9ff0d3d00c1c99168a1a92a0f8cacc34f966a"
+      "bytes": 7592,
+      "sha256": "8595c6a8449d2045759d8ebb6534cd8f604e0a7cf5a273322c32f3a59712648d"
     },
     {
       "path": "ci/mutation_campaign.py",
@@ -134,8 +134,8 @@
     },
     {
       "path": "ci/protocol_evidence.py",
-      "bytes": 1827,
-      "sha256": "965b07f9205f75ccf65390a81639e77ecf0547907a7be02139391c6ce1f31e1f"
+      "bytes": 3416,
+      "sha256": "d3a3f95fef6bf118cc2afb9ca9883374a292c565de1821a929a433705e66bcd4"
     },
     {
       "path": "ci/release_bundle.py",
@@ -164,8 +164,8 @@
     },
     {
       "path": "ci/test_audit_packet.py",
-      "bytes": 21849,
-      "sha256": "97ca722519d3c5256d5fe60d33c3f2279dadb67f23e07e2aac3827b47f594412"
+      "bytes": 22196,
+      "sha256": "2395d8bffaea748bc9e8bccb8d5f4aa0ff52b741ed798da7bcafd7fc3ec9aa2f"
     },
     {
       "path": "ci/test_candidate.py",
@@ -184,8 +184,8 @@
     },
     {
       "path": "ci/test_governance_mutation.py",
-      "bytes": 2412,
-      "sha256": "920587dc232f3722b733b2c19d054d7ca09d32e89a6c5d646ba3d8a70b526727"
+      "bytes": 2413,
+      "sha256": "d60df2f402d09871c8a71c03f1ca925034ae8d6647a61f777e667d295ecd3520"
     },
     {
       "path": "ci/test_mutation_campaign.py",
@@ -194,8 +194,8 @@
     },
     {
       "path": "ci/test_protocol_evidence.py",
-      "bytes": 1511,
-      "sha256": "9c35eb4201674a58fb9f2e3d8093614766784a3109c736eccbf25d5a96d7e5e9"
+      "bytes": 2811,
+      "sha256": "982391948638e2a89bbbbc1842669f0e4c92d8cffb36e3a117db6d4aaa73ed85"
     },
     {
       "path": "ci/test_release.py",
@@ -353,6 +353,11 @@
       "sha256": "ae5eb411fd59340210668fdc90c37bd54592160b847fef3db9e43101ffdc9e4e"
     },
     {
+      "path": "formal/composition.py",
+      "bytes": 2879,
+      "sha256": "cbb28cb935fa974053c5fd5a44a1144e905b76818b47c5d8c13860d2edf0310b"
+    },
+    {
       "path": "formal/protocol.py",
       "bytes": 5654,
       "sha256": "fea78aca0157d568b2892e2452d7fe0da54a8d021890406e61a6703f4a940301"
@@ -374,8 +379,8 @@
     },
     {
       "path": "formal/verify.py",
-      "bytes": 13867,
-      "sha256": "718b1f4034dcf12a3cf9dba12945ca53d48b8967017bf6a1129c5ce45a34d32b"
+      "bytes": 13940,
+      "sha256": "f6bc2831642b63d425d0eba9f962c5fd3b8183c871da667c7ad7be83d8263f74"
     },
     {
       "path": "foundry.lock",
@@ -1149,8 +1154,8 @@
     },
     {
       "path": "test/audit/MathSymbolic.t.sol",
-      "bytes": 6228,
-      "sha256": "d00c071062c0bba11fc03e31c91397fffdbba8066a3d792d6a2fda06bb17377e"
+      "bytes": 6778,
+      "sha256": "1c3d484e74b13760ab722344cc7b162f5851f56933ccd813e84cc5713795ca04"
     },
     {
       "path": "test/conformance/ERC7943Fungible.t.sol",
@@ -1306,6 +1311,11 @@
       "path": "test/security/CoreSecurity.t.sol",
       "bytes": 22811,
       "sha256": "ae638a273b5723c31ec3904490d52cf913a9d1993eea2431280fe32401bb2dc4"
+    },
+    {
+      "path": "test/security/CrossModuleFaults.t.sol",
+      "bytes": 11397,
+      "sha256": "853dddda9af140adfc9ce205c441dddb422b8d6fb60705395652e78d161d6819"
     },
     {
       "path": "test/security/EconomicAdversarial.t.sol",
