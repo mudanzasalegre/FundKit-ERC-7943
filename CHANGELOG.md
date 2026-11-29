@@ -1,3 +1,12 @@
+# FundKit 3.0.0-rc.9 — Cross-Module Security & Fault Injection
+
+- Add nine actual-contract cross-module tests with external custody vault, real compliance and freeze modules, queue, share token and NAV/custody oracles, including a 2,048-input fault-recovery fuzz campaign.
+- Verify atomic rollback of balances, supply, fees, reserves, queue fields, allowances and flow/supply nonces after rejected operations; exercise stale oracles, eligibility changes, late holding caps, malformed/reverting dependencies, unsupported transfer tax, liquidity shortage and recovery.
+- Extend the mandatory mutation catalog by four controls (custody freshness, NAV pause, payer recheck, escrow freeze).
+- Add eight external-treasury/freeze/gate model obligations and controls and two bounded actual-bytecode Math512 division families.
+- Bind exact cross-module suite identities, fuzz count and outcomes to all three original fork artifacts and add negative evidence fixtures.
+- No production Solidity or dependency changes; no public deployment, external audit or production approval. All results require new exact-commit CI.
+
 # FundKit 3.0.0-rc.8 — Advanced Formal Verification & Protocol Invariants
 
 - Independent four-investor reference ledger across variable NAV, two settlement modes, locked fees, fee routing, request expiry/refunds and authorization; strict per-fork stateful evidence with deterministic 18-action reachability.

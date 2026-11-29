@@ -150,7 +150,7 @@ def verify_resilience(a,ctx,run):
     require(ev["scope"]=="isolated-local-anvil" and ev["publicFundLifecycleVerified"] is False and ev["reconciliation"]["ready"] is True and len(ev["journey"]["distinctRequests"])==4,"Local lifecycle incomplete")
     require(load["sourceCommit"]==ctx["commit"] and len(load["cases"])==2 and {c["investors"] for c in load["cases"]}=={250,1000} and all(c["checks"]=="passed" and c["realPostgres"] is True and c["syntheticRpc"] is True for c in load["cases"]),"Load evidence incomplete")
 def verify_artifact(name,a,ctx,run):
-    if name=="unsigned-fundkit-3.0-rc8-candidate":verify_release(a,ctx,run)
+    if name=="unsigned-fundkit-3.0-rc9-candidate":verify_release(a,ctx,run)
     elif name in ("fork-cancun","fork-osaka","fork-amsterdam"):verify_fork(a,name[5:],ctx)
     elif name=="formal-smt-evidence":verify_formal(a,ctx)
     elif name=="security-analysis":
