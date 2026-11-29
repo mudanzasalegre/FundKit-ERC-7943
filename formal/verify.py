@@ -12,6 +12,7 @@ import ctypes.util
 import hashlib
 import importlib.util
 import json
+import runpy
 from pathlib import Path
 import sys
 import time
@@ -213,6 +214,9 @@ theorem('NEG-02-round-up-mint', 'a s n m paid', ['(and (> a 0) (> s 0) (> n 0))'
 theorem('NEG-03-double-refund', 'b e a', ['(and (= b e) (>= e a) (> a 0))'],
         '(>= (- b a a) (- e a))', negative=True, scope='negative-control')
 
+
+# Exact source-bound extension; runpy also works when the packet verifier loads this file.
+runpy.run_path(str(ROOT / "formal/protocol.py"))["register"](theorem)
 
 def main():
     lib = solver_lib()

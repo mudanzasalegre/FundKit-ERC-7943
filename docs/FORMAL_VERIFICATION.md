@@ -1,6 +1,6 @@
 # FundKit 2.3.0-rc.1 — Security & Formal Verification
 
-> This document records the verification architecture introduced in 2.3. The current `3.0.0-rc.3` source is maintained on `main`; its 36 SMT obligations include the rc.3 additions identified below. Current compositional bytecode requirements and exact-commit evidence policy are in [EVIDENCE_CLOSURE.md](EVIDENCE_CLOSURE.md). Older run results and security changes remain historical.
+> This document records the verification architecture introduced in 2.3. The original rc.3 campaign had 36 SMT obligations. The current rc.8 candidate extends that baseline to 56 obligations and controls, plus independent stateful and bounded bytecode campaigns. See [PROTOCOL_INVARIANTS.md](PROTOCOL_INVARIANTS.md) for current scope. Current compositional bytecode requirements and exact-commit evidence policy are in [EVIDENCE_CLOSURE.md](EVIDENCE_CLOSURE.md). Older run results and security changes remain historical.
 
 **Scope:** financial protocol verification candidate. No production or audit approval. FundKit is independent of uAgri. The last verified 2.2.0-rc.3 commit `623df6f0e8c38926df714b5d6f289cf25db63f60` passed 271 Solidity tests and 26 integration checks on each of Cancun, Osaka and Amsterdam (GitHub Actions run 46156732927). Its static review gate failed as intended. These are historical results, not proof of this revision.
 

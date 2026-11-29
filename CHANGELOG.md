@@ -1,3 +1,11 @@
+# FundKit 3.0.0-rc.8 — Advanced Formal Verification & Protocol Invariants
+
+- Independent four-investor reference ledger across variable NAV, two settlement modes, locked fees, fee routing, request expiry/refunds and authorization; strict per-fork stateful evidence with deterministic 18-action reachability.
+- Three-signer EIP-712 sequence fuzzing across approval, revocation, relaying, execution and epoch rotation.
+- 56 SMT obligations/controls (50 positive, six countermodels); three new bounded Math512 symbolic checks.
+- Eleven targeted mutation witnesses, including the mode/reserve guard and refund replay guard. Exact-source packet rejects missing strict campaigns, wrong suites and nonzero unexpected reverts.
+- All production Solidity unchanged since rc.6. No public deployment, independent auditor sign-off or production approval.
+
 # FundKit 3.0.0-rc.7 — Deep Adversarial Audit & Economic Security (internal)
 
 - Add seven multi-actor economic Solidity scenarios, including NAV shock, pending cash isolation, fee locks, atomic settlement failure, expiry, rounding and differential fuzzing of split redemption.

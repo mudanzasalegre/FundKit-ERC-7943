@@ -12,6 +12,8 @@ from mutation_campaign import CASES, BASELINE_TESTS, MANAGER, baseline_record, m
 from test_mutation_campaign import fixture_logs
 from test_governance_mutation import fixture_logs as governance_logs
 from governance_mutation import build_report as build_governance_report
+from check_symbolic import EXPECTED as SYMBOLIC_EXPECTED
+from test_protocol_evidence import valid_log as protocol_log
 def archive(rows):
     b=io.BytesIO()
     with ZipFile(b,"w") as z:
@@ -54,7 +56,7 @@ class AuditPacketTests(unittest.TestCase):
     def test_file_directory_collision(self):
         with self.assertRaises(ValueError):Archive(archive([("A",b"x"),("a/child",b"y")]))
     def test_exact_smt_queries(self):
-        ids=["FIN-01-fee-bounded","FIN-05-fee-quarter","FIN-06-fee-full-rate","NEG-01-unreserved-redemption","NEG-02-round-up-mint","NEG-03-double-refund"]+[f"ACC-{i:02d}-model" for i in range(30)]
+        ids=["FIN-01-fee-bounded","FIN-05-fee-quarter","FIN-06-fee-full-rate","NEG-01-unreserved-redemption","NEG-02-round-up-mint","NEG-03-double-refund","NEG-04-double-fee-debit","NEG-05-refund-wrong-payer","NEG-06-unguarded-relay"]+[f"ACC-{i:02d}-model" for i in range(47)]
         obligations={i:{"id":i,"scope":"math","expected":"sat" if i.startswith("NEG") else "unsat","smt":"(check-sat)\n"} for i in ids}
         rows=[{"id":i,"scope":o["scope"],"expected":o["expected"],"passed":True,"result":["sat",o["expected"]],"query_sha256":sha(o["smt"].encode())} for i,o in obligations.items()]
         report={"source_sha256":{},"passed":len(rows),"failed":0,"obligations":rows}
@@ -111,6 +113,8 @@ class AuditPacketIntegrationTests(unittest.TestCase):
         fork_sources={n:sha(b) for n,b in cls.source.items() if n.startswith(("src/","test/","sdk/src/","sdk/test/","api/","ops/","validation/","scripts/","script/","lib/forge-std/src/")) or n in ("foundry.toml","package.json","package-lock.json")}
         for fork in ("cancun","osaka","amsterdam"):
             cls.members["fork-"+fork]={"matrix-"+fork+".json":canonical({"release":VERSION,"selected":[fork],"portableCompilerTarget":"cancun","status":"passed_selected_forks","sourceSha256":fork_sources,"steps":[{"status":"passed","exitCode":0} for _ in range(5)]}),fork+"/results.json":canonical({"chainId":"31337","hardfork":fork,"passed":37}),fork+"/fork-pricing.json":canonical({"expectedFork":fork,"pricingFingerprint":True,"broadcast":False})}
+        for fork in ("cancun","osaka","amsterdam"):
+            cls.members["fork-"+fork][fork+"/protocol-stateful.log"]=protocol_log()
         # Synthetic logs exercise the actual mutation-evidence validator, not Foundry.
         logs=fixture_logs()
         rows=[mutation_record(cls.source[MANAGER],c,logs[c[0]+".log"],1) for c in CASES]
@@ -128,7 +132,7 @@ class AuditPacketIntegrationTests(unittest.TestCase):
         dossier_files={MANIFEST:cls.source[MANIFEST],**{"reports/"+n:b for n,b in resilience.items()}}
         resilience["institutional/dossier.json"]=canonical({"release":VERSION,"sourceCommit":cls.commit,"ciRun":str(resilience_run),"localLifecycleVerified":True,"publicFundLifecycleVerified":False,"productionApproved":False,"files":[{"path":n,"bytes":len(b),"sha256":sha(b)} for n,b in dossier_files.items()]})
         cls.members["resilient-local-evidence"]=resilience
-        positives=["check_zeroProduct","check_exactPowerOfTwo","check_feeQuarter","check_feeFullRate","check_zeroDenominator"]
+        positives=sorted(SYMBOLIC_EXPECTED)
         cls.members["symbolic-evidence"]={"summary.json":canonical({"positive":positives,"negativeControl":"counterexample_expected","productionApproved":False,"status":"passed","positiveExitCode":0,"negativeExitCode":1,"requiresSeparateMathObligations":["FIN-05-fee-quarter","FIN-06-fee-full-rate"],"monolithicProofClaimed":False}),"MathSymbolicTest.log":("\n".join("[PASS] "+n+"()" for n in positives)+"\n").encode(),"MathSymbolicNegativeControl.log":b"Counterexample:\n    p_x_uint8_fixture = 0x80\n[FAIL] check_falseClaim()\n"}
         cls.members["broad-fee-symbolic-evidence"]={"summary.json":canonical({"status":"equivalence_proved_in_stated_bounded_domain","exitCode":0,"requiresSeparateMathObligation":"FIN-01-fee-bounded","monolithicProofClaimed":False,"productionApproved":False}),"halmos.log":b"[PASS] check_feeEquivalence()\n"}
         cls.members["sepolia-readonly-evidence"]={"preflight.json":canonical({"chainId":"11155111","readOnly":True,"broadcast":False,"publicDeploymentVerified":False,"pricing":{"pricingFingerprint":True}})}
@@ -217,6 +221,8 @@ class AuditPacketIntegrationTests(unittest.TestCase):
             ("governance-unrelated",lambda m:m["fork-cancun"].__setitem__("governance-mutation/active-signature-veto.log",m["fork-cancun"]["governance-mutation/active-signature-veto.log"].replace(b"next call did not revert as expected",b"panic: overflow"))),
             ("local-source",lambda m:json_change(m,"resilient-local-evidence","institutional/dossier.json","sourceCommit","0"*40)),
             ("local-run",lambda m:json_change(m,"resilient-local-evidence","institutional/dossier.json","ciRun","999")),
+            ("stateful-reverts",lambda m:m["fork-cancun"].__setitem__("cancun/protocol-stateful.log",protocol_log().replace(b"reverts: 0",b"reverts: 1"))),
+            ("stateful-missing",lambda m:m["fork-osaka"].pop("osaka/protocol-stateful.log")),
             ("formal-source",lambda m:json_change(m,"formal-smt-evidence","proof-results.json","source_sha256",{})),
             ("slither-source",lambda m:json_change(m,"security-analysis","static-source-provenance.json","source_sha256",{})),
             ("missing-lemma",lambda m:json_change(m,"symbolic-evidence","summary.json","requiresSeparateMathObligations",[])),

@@ -12,6 +12,8 @@ from release_bundle import ROOT, VERSION, MANIFEST, checked_files, tracked_paths
 from check_slither import validate as validate_slither
 from mutation_campaign import verify_report as verify_mutation_report
 from governance_mutation import verify_report as verify_governance_report
+from check_symbolic import EXPECTED as SYMBOLIC_EXPECTED
+from protocol_evidence import verify_stateful_log
 
 MAX_ARCHIVE=128*1024*1024
 MAX_ENTRY=64*1024*1024
@@ -111,6 +113,7 @@ def verify_fork(a,fork,ctx):
     if fork=="cancun":
         verify_mutation_report(a.json("mutation/summary.json"),lambda n:a.read("mutation/"+n),ctx)
         verify_governance_report(a.json("governance-mutation/summary.json"),lambda n:a.read("governance-mutation/"+n),ctx)
+    verify_stateful_log(a.read(fork+"/protocol-stateful.log"))
     res=a.json(fork+"/results.json");pricing=a.json(fork+"/fork-pricing.json")
     require(res["chainId"]=="31337" and res["hardfork"]==fork and res["passed"]>=34 and pricing["expectedFork"]==fork and pricing["pricingFingerprint"] is True and pricing["broadcast"] is False,"Fork integration evidence incomplete")
 def verify_formal(a,ctx):
@@ -130,7 +133,7 @@ def verify_formal(a,ctx):
         query=a.read("smt/"+ident+".smt2")
         require(query==(local["smt"]+"(exit)\n").encode() and sha(query[:-7])==row["query_sha256"],"SMT query differs from exact source")
     fee_proofs={"FIN-01-fee-bounded","FIN-05-fee-quarter","FIN-06-fee-full-rate"}
-    negative_controls={"NEG-01-unreserved-redemption","NEG-02-round-up-mint","NEG-03-double-refund"}
+    negative_controls={"NEG-01-unreserved-redemption","NEG-02-round-up-mint","NEG-03-double-refund","NEG-04-double-fee-debit","NEG-05-refund-wrong-payer","NEG-06-unguarded-relay"}
     require(ids==set(expected_queries) and fee_proofs<=ids and all(expected_queries[i]["expected"]=="unsat" for i in fee_proofs) and {r["id"] for r in rows if r["expected"]=="sat"}==negative_controls,"Missing fee proof or negative controls")
 def verify_resilience(a,ctx,run):
     dossier=a.json("institutional/dossier.json")
@@ -146,7 +149,7 @@ def verify_resilience(a,ctx,run):
     require(ev["scope"]=="isolated-local-anvil" and ev["publicFundLifecycleVerified"] is False and ev["reconciliation"]["ready"] is True and len(ev["journey"]["distinctRequests"])==4,"Local lifecycle incomplete")
     require(load["sourceCommit"]==ctx["commit"] and len(load["cases"])==2 and {c["investors"] for c in load["cases"]}=={250,1000} and all(c["checks"]=="passed" and c["realPostgres"] is True and c["syntheticRpc"] is True for c in load["cases"]),"Load evidence incomplete")
 def verify_artifact(name,a,ctx,run):
-    if name=="unsigned-fundkit-3.0-rc7-candidate":verify_release(a,ctx,run)
+    if name=="unsigned-fundkit-3.0-rc8-candidate":verify_release(a,ctx,run)
     elif name in ("fork-cancun","fork-osaka","fork-amsterdam"):verify_fork(a,name[5:],ctx)
     elif name=="formal-smt-evidence":verify_formal(a,ctx)
     elif name=="security-analysis":
@@ -158,11 +161,11 @@ def verify_artifact(name,a,ctx,run):
     elif name=="symbolic-evidence":
         p=a.json("summary.json")
         fee_lemmas=["FIN-05-fee-quarter","FIN-06-fee-full-rate"]
-        require(len(p["positive"])==5 and set(p["positive"])=={"check_zeroProduct","check_exactPowerOfTwo","check_feeQuarter","check_feeFullRate","check_zeroDenominator"} and p["positiveExitCode"]==0 and p["negativeExitCode"]==1 and p["negativeControl"]=="counterexample_expected" and p["productionApproved"] is False and p["status"]=="passed" and p["monolithicProofClaimed"] is False and p["requiresSeparateMathObligations"]==fee_lemmas and set(fee_lemmas)<=set(ctx["obligations"]),"Symbolic evidence incomplete")
+        require(len(p["positive"])==len(SYMBOLIC_EXPECTED) and set(p["positive"])==SYMBOLIC_EXPECTED and p["positiveExitCode"]==0 and p["negativeExitCode"]==1 and p["negativeControl"]=="counterexample_expected" and p["productionApproved"] is False and p["status"]=="passed" and p["monolithicProofClaimed"] is False and p["requiresSeparateMathObligations"]==fee_lemmas and set(fee_lemmas)<=set(ctx["obligations"]),"Symbolic evidence incomplete")
         positive=a.read("MathSymbolicTest.log").decode();negative=a.read("MathSymbolicNegativeControl.log").decode()
         passed=re.findall(r"\[PASS\]\s+(check_[A-Za-z0-9_]+)\(",positive)
         inconclusive=r"\[(?:ERROR|TIMEOUT|UNKNOWN)\]|counterexample-unknown|counterexample-invalid|PROCESS TIMEOUT"
-        require(len(passed)==5 and set(passed)==set(p["positive"]) and not re.search(inconclusive+r"|\[FAIL\]",positive,re.I),"Positive symbolic log mismatch")
+        require(len(passed)==len(SYMBOLIC_EXPECTED) and set(passed)==set(p["positive"]) and not re.search(inconclusive+r"|\[FAIL\]",positive,re.I),"Positive symbolic log mismatch")
         values=re.findall(r"^\s+p_x_uint8_[A-Za-z0-9_]+\s*=\s*(0x[0-9a-fA-F]+|[0-9]+)\s*$",negative,re.M)
         require(len(values)==1 and 0<int(values[0],16 if values[0].startswith("0x") else 10)<=255 and re.findall(r"\[FAIL\]\s+(check_[A-Za-z0-9_]+)\(",negative)==["check_falseClaim"] and re.search(r"Counterexample:\s*",negative,re.I) and not re.search(inconclusive+r"|\[PASS\]",negative,re.I),"Negative symbolic control missing")
     elif name=="broad-fee-symbolic-evidence":

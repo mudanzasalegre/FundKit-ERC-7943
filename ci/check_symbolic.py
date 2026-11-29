@@ -8,7 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"check_zeroProduct", "check_exactPowerOfTwo", "check_feeQuarter",
-            "check_feeFullRate", "check_zeroDenominator"}
+            "check_feeFullRate", "check_zeroDenominator", "check_fullWidthIdentity",
+            "check_highLimbFloor", "check_highLimbOverflow"}
 FIXED_FEE_LEMMAS = ["FIN-05-fee-quarter", "FIN-06-fee-full-rate"]
 INCONCLUSIVE = r"\[(?:ERROR|TIMEOUT|UNKNOWN)\]|counterexample-unknown|counterexample-invalid|PROCESS TIMEOUT"
 
@@ -61,7 +62,7 @@ def run(root=ROOT, halmos=None):
     positive_ok, negative_ok = positive_passes(code, log), negative_passes(neg_code, negative)
     passed = sorted(set(re.findall(r"\[PASS\]\s+(check_[A-Za-z0-9_]+)\(", log)))
     summary = {
-        "scope": "Actual Math512 bytecode; fixed-rate fee checks prove product/division equivalence for all uint32 assets",
+        "scope": "Actual Math512 bytecode; fixed-rate fee equivalence, full-width identity, high-limb floor and overflow families",
         "status": "passed" if positive_ok and negative_ok else "inconclusive",
         "positive": passed,
         "positiveExitCode": code,

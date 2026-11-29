@@ -43,6 +43,14 @@ jobs:
           version: v1.10.1
       - run: npm ci --ignore-scripts
       - run: npm run test:glamsterdam -- ${{ matrix.fork }}
+      - name: Strict independent protocol ledger campaign
+        env:
+          FOUNDRY_PROFILE: ci
+          FOUNDRY_INVARIANT_FAIL_ON_REVERT: 'true'
+        run: |
+          set -o pipefail
+          forge test --color never --evm-version cancun --hardfork "${{ matrix.fork }}" --out "out-fork-${{ matrix.fork }}" --cache-path "cache-fork-${{ matrix.fork }}" --match-contract '^ProtocolStatefulInvariantTest$' --fuzz-seed 7943282026 | tee "reports/glamsterdam-runs/${{ matrix.fork }}/protocol-stateful.log"
+          python3 ci/protocol_evidence.py "reports/glamsterdam-runs/${{ matrix.fork }}/protocol-stateful.log"
       - name: Kill targeted economic mutants in an isolated local copy
         if: matrix.fork == 'cancun'
         run: python3 ci/mutation_campaign.py reports/glamsterdam-runs/mutation

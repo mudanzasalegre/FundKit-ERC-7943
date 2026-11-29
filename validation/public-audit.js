@@ -22,7 +22,7 @@ function requireHash(actual,expected,label){assert(/^[a-f0-9]{64}$/.test(expecte
 async function sourceIdentity(){
  execFileSync('python3',[resolve(ROOT,'ci/release_bundle.py'),'check'],{cwd:ROOT,stdio:'pipe'});
  const manifest=await input(resolve(ROOT,'RELEASE_MANIFEST.json'));
- assert(manifest.data.release==='3.0.0-rc.7'&&manifest.data.status==='candidate-not-production-approved','Unexpected release');
+ assert(manifest.data.release==='3.0.0-rc.8'&&manifest.data.status==='candidate-not-production-approved','Unexpected release');
  return {release:manifest.data.release,sourceCommit:git('rev-parse','HEAD'),sourceTree:git('rev-parse','HEAD^{tree}'),releaseManifestSha256:manifest.sha256};
 }
 async function main(){

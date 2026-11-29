@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local mutation witnesses for rc.6 governance remediations; never broadcast."""
+"""Local mutation witnesses for governance and protocol settlement boundaries; never broadcast."""
 import json
 import subprocess
 import sys
@@ -12,6 +12,9 @@ from mutation_campaign import run_test, single_test_witness
 
 GUARDIAN = "src/governance/MultisigGuardian.sol"
 FORCED = "src/control/ForcedTransferController.sol"
+MANAGER = "src/fund/FundManager.sol"
+PROTOCOL_SUITE = "test/invariant/ProtocolStateful.t.sol:ProtocolStatefulInvariantTest"
+ECONOMIC_SUITE = "test/security/EconomicAdversarial.t.sol:EconomicAdversarialTest"
 MULTISIG_SUITE = "test/security/GovernanceLifecycle.t.sol:MultisigLifecycleTest"
 FORCED_SUITE = "test/security/FinalHardening.t.sol:ForcedTransferFinalHardeningTest"
 REVERT_REASON = "next call did not revert as expected"
@@ -28,6 +31,14 @@ CASES = (
      FORCED_SUITE, "test_guardianRoundTripCannotResurrectApprovedForcedTransfer", NONCE_REASON),
     ("dual-control-nonce", FORCED, b"if (required != requireGuardianApproval) ++nonce;", b"// mutation: omit policy nonce",
      FORCED_SUITE, "test_dualControlToggleCannotResurrectApproval", NONCE_REASON),
+    ("mode-reserve-guard", MANAGER,
+     b"        if (mode_ != _mode && (totalEscrowAssets != 0 || totalEscrowShares != 0)) {\n            revert FundManager_InvalidParam();\n        }",
+     b"        // mutation: omit reserve mode guard", PROTOCOL_SUITE,
+     "test_protocolModeChangeWithReserveRejected", REVERT_REASON),
+    ("deposit-refund-replay-guard", MANAGER,
+     b"uint256 amount = escrowAssets[id];\n        if (amount == 0) revert FundManager_InvalidParam();",
+     b"uint256 amount = escrowAssets[id];\n        // mutation: omit exhausted-refund guard", ECONOMIC_SUITE,
+     "test_economicExpiryRefundCannotBeReplayed", REVERT_REASON),
 )
 
 
@@ -52,7 +63,7 @@ def build_report(ctx, read):
             "releaseManifestSha256": sha(source[MANIFEST]),
             "campaignSha256": sha(source["ci/governance_mutation.py"]),
             "parserSha256": sha(source["ci/mutation_campaign.py"]),
-            "scope": "four targeted governance mutants; not exhaustive mutation coverage",
+            "scope": "six targeted governance and protocol mutants; not exhaustive mutation coverage",
             "mutations": rows, "killed": len(rows), "total": len(CASES), "productionApproved": False}
 
 

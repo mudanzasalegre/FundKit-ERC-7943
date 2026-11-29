@@ -322,6 +322,63 @@ contract MultisigLifecycleTest is Test {
         assertEq(guardian.configEpoch(), oldEpoch);
     }
 
+    /// @notice Real EIP-712 relay, direct voting, revocation, execution and epoch rotation.
+    /// Independent three-bit model; 24 transitions per fuzz case, including rejected calls.
+    function testFuzz_statefulApprovalEpochs(uint256 seed) public {
+        bytes memory data = abi.encodeCall(probe.step, ());
+        bytes32 salt = keccak256("STATEFUL_APPROVAL");
+        bytes32 operation = guardian.hashCall(address(probe),0,data,0,salt);
+        address[3] memory signers = [signerA,signerB,signerC];
+        uint256[3] memory keys = [KEY_A,KEY_B,KEY_C];
+        uint256 votes; uint256 veto; uint256 executions; bool consumed;
+        uint16 threshold = 2; uint64 epoch = guardian.configEpoch();
+        for (uint256 i; i < 24; ++i) {
+            uint256 x = uint256(keccak256(abi.encode(seed,i)));
+            uint256 op = x%5; uint256 index = (x/5)%3; uint256 bit = 1<<index;
+            bool voted = votes & bit != 0;
+            if (op == 0) {
+                if (consumed) vm.expectRevert(MultisigGuardian.MultisigGuardian_Consumed.selector);
+                else if (voted) vm.expectRevert(MultisigGuardian.MultisigGuardian_AlreadyApproved.selector);
+                vm.prank(signers[index]); guardian.approve(operation);
+                if (!consumed && !voted) votes |= bit;
+            } else if (op == 1) {
+                bool rejected = consumed || (!voted && veto & bit != 0);
+                if (consumed) vm.expectRevert(MultisigGuardian.MultisigGuardian_Consumed.selector);
+                else if (rejected) vm.expectRevert(MultisigGuardian.MultisigGuardian_InvalidParam.selector);
+                vm.prank(signers[index]); guardian.revoke(operation);
+                if (!rejected) { votes &= ~bit; veto |= bit; }
+            } else if (op == 2) {
+                bytes[] memory signatures = new bytes[](1);
+                signatures[0] = _signature(keys[index],operation,0);
+                bool rejected = consumed || veto & bit != 0;
+                if (consumed) vm.expectRevert(MultisigGuardian.MultisigGuardian_Consumed.selector);
+                else if (rejected) vm.expectRevert(MultisigGuardian.MultisigGuardian_BadSignature.selector);
+                uint16 added = guardian.approveBySigs(operation,0,signatures);
+                if (!rejected) { assertEq(added,voted ? 0 : 1); votes |= bit; }
+            } else if (op == 3) {
+                uint256 count = (votes&1) + ((votes>>1)&1) + ((votes>>2)&1);
+                bool allowed = !consumed && count >= threshold;
+                if (!allowed) vm.expectRevert(MultisigGuardian.MultisigGuardian_NotApproved.selector);
+                guardian.execute(address(probe),0,data,0,salt);
+                if (allowed) { votes = 0; veto = 0; consumed = true; ++executions; }
+            } else {
+                bytes32 old = operation;
+                threshold = uint16(1+(x/15)%3);
+                _self(abi.encodeCall(guardian.setThreshold,(threshold)));
+                ++epoch; operation = guardian.hashCall(address(probe),0,data,0,salt);
+                assertNotEq(operation,old); votes = 0; veto = 0; consumed = false;
+                (uint16 stale,uint8 staleStatus) = guardian.approvalsOf(old);
+                assertEq(stale,0); assertEq(staleStatus,0);
+            }
+            uint256 expected = (votes&1) + ((votes>>1)&1) + ((votes>>2)&1);
+            (uint16 actual,uint8 status) = guardian.approvalsOf(operation);
+            assertEq(actual,expected); assertEq(status,consumed ? 2 : expected>=threshold ? 1 : 0);
+            assertEq(guardian.isApproved(operation),!consumed && expected>=threshold);
+            assertEq(guardian.configEpoch(),epoch); assertEq(guardian.threshold(),threshold);
+            assertEq(probe.count(),executions);
+        }
+    }
+
     function test_signedThresholdExecutesBoundCallAndConsumedSignaturesCannotReplay() public {
         bytes memory data = abi.encodeCall(probe.step, ());
         bytes32 operation = guardian.hashCall(address(probe), 0, data, 0, bytes32("SIGNED"));

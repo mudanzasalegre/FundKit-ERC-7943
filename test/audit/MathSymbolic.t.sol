@@ -35,8 +35,26 @@ contract MathSymbolicTest {
         (bool ok,) = address(this).staticcall(abi.encodeCall(this.evaluate,(uint256(x),uint256(y),0)));
         assert(!ok);
     }
+    function check_fullWidthIdentity(uint256 x) public view {
+        _expect(x,1,1,x);
+    }
+    function check_highLimbFloor(uint64 tail) public view {
+        uint256 x = (uint256(1)<<255) | uint256(tail);
+        // x*2 needs a high limb; division by four must round down exactly.
+        _expect(x,2,4,x>>1);
+    }
+    function check_highLimbOverflow(uint64 tail) public view {
+        uint256 x = (uint256(1)<<255) | uint256(tail);
+        (bool ok,) = address(this).staticcall(abi.encodeCall(this.evaluate,(x,2,1)));
+        assert(!ok);
+    }
     // Concrete endpoints ensure the positive harness exercises nonempty input domains.
     function test_symbolicHarnessConcreteWitnesses() public view {
+        check_fullWidthIdentity(type(uint256).max);
+        check_highLimbFloor(1);
+        check_highLimbFloor(type(uint64).max);
+        check_highLimbOverflow(0);
+        check_highLimbOverflow(type(uint64).max);
         _expect(type(uint128).max,uint256(1)<<192,uint256(1)<<192,type(uint128).max);
         _expect(type(uint256).max,0,1,0);
         _expect(100,2500,10_000,25);
