@@ -35,6 +35,9 @@ CASES = (
     ("exact-credit", b"|| afterTo - beforeTo != amount", b"|| false", BASELINE_TESTS[3]),
 )
 MAX_LOG = 4 * 1024 * 1024
+ECONOMIC_SUITE = "test/security/EconomicAdversarial.t.sol:" + CONTRACT
+ECONOMIC_REASONS = {c[0]: "next call did not revert as expected" for c in CASES}
+ECONOMIC_REASONS["reserve-exclusion"] = "assertion failed: 200000000 != 100000000"
 
 
 def mutated(original, case):
@@ -63,23 +66,42 @@ def named_results(raw):
     return passed, failed, sections[0]
 
 
+def exact_suite(text, suite, count, failed):
+    headers = re.findall(r"(?m)^Ran (\d+) tests? for ([^\r\n]+)$", text)
+    require(headers == [(str(count), suite)], "Wrong or ambiguous executed suite")
+    rows = re.findall(r"(?m)^Suite result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) skipped\b", text)
+    require(rows == [("FAILED" if failed else "ok", str(count-failed), str(failed), "0")],
+            "Wrong or ambiguous suite result")
+
+
+def single_test_witness(log, code, suite, test, reason=None):
+    passed, failed, text = named_results(log)
+    kill = reason is not None
+    require(type(code) is int and code == int(kill), "Wrong process exit code")
+    require((passed, failed) == (([], [test]) if kill else ([test], [])), "Wrong executed test")
+    exact_suite(text, suite, 1, int(kill))
+    expected = "[FAIL: " + reason + "] " + test + "()" if kill else "[PASS] " + test + "()"
+    rows = re.findall(r"(?m)^\[(?:PASS|FAIL[^\r\n]*)\] [^\r\n]+", text)
+    require(len(rows) == 1 and (rows[0] == expected or rows[0].startswith(expected + " (gas: ")),
+            "Test did not fail at the designated security assertion")
+    return {"exitCode": code, "logSha256": sha(log), "test": test, "suite": suite, "failureReason": reason}
+
+
 def baseline_record(log, code):
     passed, failed, text = named_results(log)
     require(type(code) is int and code == 0 and not failed and len(passed) == len(BASELINE_TESTS)
             and set(passed) == set(BASELINE_TESTS)
             and re.search(r"\b7 passed; 0 failed; 0 skipped\b", text), "Economic baseline incomplete")
+    exact_suite(text, ECONOMIC_SUITE, len(BASELINE_TESTS), 0)
     return {"exitCode": code, "logSha256": sha(log), "tests": sorted(passed)}
 
 
 def mutation_record(original, case, log, code):
     ident, _, _, test = case
-    passed, failed, text = named_results(log)
-    require(type(code) is int and code == 1 and not passed and failed == [test]
-            and re.search(r"\b0 passed; 1 failed; 0 skipped\b", text),
-            "Mutation not killed by the designated executed test: " + ident)
+    witness = single_test_witness(log, code, ECONOMIC_SUITE, test, ECONOMIC_REASONS[ident])
     return {"id": ident, "path": MANAGER, "test": test, "exitCode": code,
             "originalSha256": sha(original), "mutatedSha256": sha(mutated(original, case)),
-            "logSha256": sha(log), "status": "killed"}
+            "logSha256": witness["logSha256"], "failureReason": witness["failureReason"], "status": "killed"}
 
 
 def build_report(source, commit, tree, baseline, rows):
@@ -102,19 +124,19 @@ def verify_report(report, read, ctx):
             "Mutation evidence differs from exact-source campaign")
 
 
-def match_pattern(name):
-    require(name in BASELINE_TESTS, "Unknown mutation regression")
+def match_pattern(name, allowed=BASELINE_TESTS):
+    require(name in allowed, "Unknown mutation regression")
     # Foundry matches full ABI signatures, e.g. test_example(), not just names.
     # Permit the name-only form too; the log validator independently requires
     # the exact executed test and single-test result.
     return "^" + re.escape(name) + r"(?:\(\))?$"
 
 
-def run_test(root, match=None):
-    cmd = ["forge", "test", "--color", "never", "--match-contract", "^" + CONTRACT + "$",
+def run_test(root, match=None, *, contract=CONTRACT, allowed=BASELINE_TESTS):
+    cmd = ["forge", "test", "--color", "never", "--match-contract", "^" + contract + "$",
            "--fuzz-seed", "7943272026"]
     if match:
-        cmd += ["--match-test", match_pattern(match)]
+        cmd += ["--match-test", match_pattern(match, allowed)]
     env = {k:v for k,v in os.environ.items() if not k.startswith(("FOUNDRY_", "DAPP_"))}
     env["FOUNDRY_PROFILE"] = "ci"
     env["NO_COLOR"] = "1"

@@ -11,6 +11,7 @@ from candidate_gate import evaluate, require, git, REPO
 from release_bundle import ROOT, VERSION, MANIFEST, checked_files, tracked_paths, sha, canonical, sbom, supply_policy
 from check_slither import validate as validate_slither
 from mutation_campaign import verify_report as verify_mutation_report
+from governance_mutation import verify_report as verify_governance_report
 
 MAX_ARCHIVE=128*1024*1024
 MAX_ENTRY=64*1024*1024
@@ -109,6 +110,7 @@ def verify_fork(a,fork,ctx):
     require(len(steps)==5 and all(s["status"]=="passed" and s["exitCode"]==0 for s in steps),"Fork step failed or missing")
     if fork=="cancun":
         verify_mutation_report(a.json("mutation/summary.json"),lambda n:a.read("mutation/"+n),ctx)
+        verify_governance_report(a.json("governance-mutation/summary.json"),lambda n:a.read("governance-mutation/"+n),ctx)
     res=a.json(fork+"/results.json");pricing=a.json(fork+"/fork-pricing.json")
     require(res["chainId"]=="31337" and res["hardfork"]==fork and res["passed"]>=34 and pricing["expectedFork"]==fork and pricing["pricingFingerprint"] is True and pricing["broadcast"] is False,"Fork integration evidence incomplete")
 def verify_formal(a,ctx):

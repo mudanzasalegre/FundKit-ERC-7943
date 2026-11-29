@@ -46,6 +46,9 @@ jobs:
       - name: Kill targeted economic mutants in an isolated local copy
         if: matrix.fork == 'cancun'
         run: python3 ci/mutation_campaign.py reports/glamsterdam-runs/mutation
+      - name: Kill targeted governance mutants at designated assertions
+        if: matrix.fork == 'cancun'
+        run: python3 ci/governance_mutation.py reports/glamsterdam-runs/governance-mutation
       - name: Record regenerated ABI hashes
         run: sha256sum sdk/src/abi.generated.js sdk/abi-manifest.json > reports/glamsterdam-runs/abi.sha256
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

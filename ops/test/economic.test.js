@@ -8,7 +8,7 @@ const base={totalSupply:100n*10n**18n,nav1e18:2n*10n**18n,availableLiquidity:60_
 const head={timestamp:1000};
 const make=(rows=[])=>({requests:new Map(rows.map(([id,r])=>[id,r])),
   queues:new Map(rows.map(([id,,q])=>[id,q]))});
-const red=(id,shares,status=1,deadline=0n)=>[id,{kind:'1',reserved:shares},{status,deadline}];
+const red=(id,shares,status=1,deadline=0n,limit=0n)=>[id,{kind:'1',reserved:shares},{status,deadline,limit}];
 test('cash, custody, and NAV are separate measures; escrow shares are not counted twice',()=>{
   const r=economicExposure(base,make([red('1',40n*10n**18n)]),head);
   assert.equal(r.navExposureAssets,'200000000');
@@ -65,4 +65,33 @@ test('unsupported queue states with a reserve are explicitly separated from refu
   assert.equal(r.inconsistentRedemptionShares,'50');
   assert.equal(r.refundableRedemptionShares,'0');
   assert.equal(r.pendingRedemptionShares,'0');
+});
+
+
+test('redemption constraints use gross and per-request minimum, without double counting overlapping blockers',()=>{
+  const unit=10n**18n;
+  const s=make([red('1',40n*unit,1,1000n,90_000_000n),red('2',10n*unit,1,0n,1n),
+    red('3',1n,1,0n,1n),red('4',100n*unit,1,999n),red('5',100n*unit,4)]);
+  const r=economicExposure(base,s,head), b=r.redemptionBounds;
+  assert.equal(b.pendingRequests,3);assert.equal(b.grossAssets,'100000000');
+  assert.equal(b.zeroGross,1);assert.equal(b.minOutputImpossible,2);
+  assert.equal(b.aboveCash,1);assert.equal(b.certainlyBlockedAtScenario,2);
+  assert.equal(b.cashGap,'40000000');
+  const combined=r.stressScenarios.find(x=>x.id==='combined');
+  assert.equal(combined.availableCashAssets,'30000000');
+  assert.equal(combined.redemptionBounds.grossAssets,'200000000');
+  assert.equal(combined.redemptionBounds.cashGap,'170000000');
+  assert.equal(combined.redemptionBounds.aboveCash,2);
+  assert.equal(combined.redemptionBounds.certainlyBlockedAtScenario,3);
+});
+test('scenario NAV underflow and overflow are explicit, stale NAV never invents stress results',()=>{
+  const s=make([red('1',1n)]), max=(1n<<256n)-1n;
+  const high=economicExposure({...base,nav1e18:max},s,head);
+  for(const x of high.stressScenarios.filter(x=>x.navMultiplierBps>10000)){
+    assert.equal(x.validNav,false);assert.equal(x.redemptionBounds,null);
+  }
+  const low=economicExposure({...base,nav1e18:1n},s,head);
+  assert.equal(low.stressScenarios[0].validNav,false);
+  assert.equal(economicExposure({...base,navUsable:false},s,head).stressScenarios,null);
+  assert.throws(()=>economicExposure(base,make([red('1',1n,1,0n,-1n)]),head));
 });

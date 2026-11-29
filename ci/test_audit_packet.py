@@ -9,6 +9,9 @@ from audit_packet import Archive, verified_raw, json_data, verify_formal
 from release_bundle import ROOT, VERSION, MANIFEST, sha, canonical, bundle, checked_files, tracked_paths, sbom, supply_policy
 from check_slither import config_hashes, semantic, source_hashes
 from mutation_campaign import CASES, BASELINE_TESTS, MANAGER, baseline_record, mutation_record, build_report
+from test_mutation_campaign import fixture_logs
+from test_governance_mutation import fixture_logs as governance_logs
+from governance_mutation import build_report as build_governance_report
 def archive(rows):
     b=io.BytesIO()
     with ZipFile(b,"w") as z:
@@ -109,13 +112,13 @@ class AuditPacketIntegrationTests(unittest.TestCase):
         for fork in ("cancun","osaka","amsterdam"):
             cls.members["fork-"+fork]={"matrix-"+fork+".json":canonical({"release":VERSION,"selected":[fork],"portableCompilerTarget":"cancun","status":"passed_selected_forks","sourceSha256":fork_sources,"steps":[{"status":"passed","exitCode":0} for _ in range(5)]}),fork+"/results.json":canonical({"chainId":"31337","hardfork":fork,"passed":37}),fork+"/fork-pricing.json":canonical({"expectedFork":fork,"pricingFingerprint":True,"broadcast":False})}
         # Synthetic logs exercise the actual mutation-evidence validator, not Foundry.
-        logs={"baseline.log": ("\n".join("[PASS] "+n+"()" for n in BASELINE_TESTS)
-                              +"\nSuite result: ok. 7 passed; 0 failed; 0 skipped;\n").encode()}
-        for c in CASES:
-            logs[c[0]+".log"]=("[FAIL: fixture assertion] "+c[3]+"()\nSuite result: FAILED. 0 passed; 1 failed; 0 skipped;\n").encode()
+        logs=fixture_logs()
         rows=[mutation_record(cls.source[MANAGER],c,logs[c[0]+".log"],1) for c in CASES]
         logs["summary.json"]=canonical(build_report(cls.source,cls.commit,cls.tree,baseline_record(logs["baseline.log"],0),rows))
         cls.members["fork-cancun"].update({"mutation/"+n:raw for n,raw in logs.items()})
+        governance=governance_logs()
+        governance["summary.json"]=canonical(build_governance_report({"source":cls.source,"commit":cls.commit,"tree":cls.tree},governance.__getitem__))
+        cls.members["fork-cancun"].update({"governance-mutation/"+n:raw for n,raw in governance.items()})
         obligations=runpy.run_path(str(cls.root/"formal/verify.py"))["OBLIGATIONS"]
         rows=[{"id":o["id"],"scope":o["scope"],"expected":o["expected"],"passed":True,"result":["sat",o["expected"]],"query_sha256":sha(o["smt"].encode())} for o in obligations]
         cls.members["formal-smt-evidence"]={"proof-results.json":canonical({"source_sha256":sources,"passed":len(rows),"failed":0,"obligations":rows}),**{"smt/"+o["id"]+".smt2":(o["smt"]+"(exit)\n").encode() for o in obligations}}
@@ -210,6 +213,8 @@ class AuditPacketIntegrationTests(unittest.TestCase):
             ("mutation-coverage",lambda m:json_change(m,"fork-cancun","mutation/summary.json","killed",0)),
             ("mutation-survived",lambda m:m["fork-cancun"].__setitem__("mutation/reserve-exclusion.log",b"[PASS] test_economicPendingCashCannotFundRedemption()\n")),
             ("mutation-source",lambda m:json_change(m,"fork-cancun","mutation/summary.json","sourceCommit","0"*40)),
+            ("governance-missing",lambda m:m["fork-cancun"].pop("governance-mutation/summary.json")),
+            ("governance-unrelated",lambda m:m["fork-cancun"].__setitem__("governance-mutation/active-signature-veto.log",m["fork-cancun"]["governance-mutation/active-signature-veto.log"].replace(b"next call did not revert as expected",b"panic: overflow"))),
             ("local-source",lambda m:json_change(m,"resilient-local-evidence","institutional/dossier.json","sourceCommit","0"*40)),
             ("local-run",lambda m:json_change(m,"resilient-local-evidence","institutional/dossier.json","ciRun","999")),
             ("formal-source",lambda m:json_change(m,"formal-smt-evidence","proof-results.json","source_sha256",{})),

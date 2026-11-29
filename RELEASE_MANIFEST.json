@@ -29,8 +29,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 4904,
-      "sha256": "9e40d0552e7cc89d9b78c87012529c3b3c534535132d2b2afc77b4ebc50d4d02"
+      "bytes": 5104,
+      "sha256": "3c364f43a88d0f98381f3ab1e2aad905d8a9dbfb574a8cd148e7d77fe7a01367"
     },
     {
       "path": ".gitignore",
@@ -39,8 +39,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 10787,
-      "sha256": "4feab165831052999289a6088a0b1381f3b77d21eec56ecf3303face2f6357db"
+      "bytes": 11498,
+      "sha256": "8b7de55b7d786c4ed538e5e9693d0a9805eb22fb87ffcb344e404468c165c43b"
     },
     {
       "path": "LICENSE",
@@ -49,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 36555,
-      "sha256": "ac7872a89319894430eec4eef80deb43ebb5138e5a88e28aee6c2e3b828459cd"
+      "bytes": 36836,
+      "sha256": "594f263a9099299ba2698325c1b0e4bd963c483f2c5a9315c3486e112121bb14"
     },
     {
       "path": "SECURITY.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "ci/audit_packet.py",
-      "bytes": 16576,
-      "sha256": "63f2dd43d0f23b650a0789468a392607a88dcbb19bf1c53d77733fc698e1eb95"
+      "bytes": 16773,
+      "sha256": "bbadb6de553ff9f6277abd204c86fdc49bd0fada68fb1b3ae4b3ce98cc0e1b7d"
     },
     {
       "path": "ci/build_fingerprint.py",
@@ -123,9 +123,14 @@
       "sha256": "6f75f08822c236c36b5ea05c412e48d191db35ac155c0704965c3e8950e0592d"
     },
     {
+      "path": "ci/governance_mutation.py",
+      "bytes": 5634,
+      "sha256": "c612c096f5dd18c0d6b75287d4d1454efe2b136eb9ffc7e16116a8af4aa98d80"
+    },
+    {
       "path": "ci/mutation_campaign.py",
-      "bytes": 8585,
-      "sha256": "d2270fbe56007d37dd7ee2e37f67337d84bdc981520b38c55b5035f518bd3a34"
+      "bytes": 10077,
+      "sha256": "c2243eb57d2dce58ba842d728c1c6fff4c8c9467b094ce395b08dea693bd8e8c"
     },
     {
       "path": "ci/release_bundle.py",
@@ -154,8 +159,8 @@
     },
     {
       "path": "ci/test_audit_packet.py",
-      "bytes": 20816,
-      "sha256": "c11a47307245a320b2455c40138c6b1b2dba388c216c6c56a005322c2fa3bb70"
+      "bytes": 21349,
+      "sha256": "6fc32072a933df05d42ca10a8c8ba81ce4f05432d828e810322dabfd94fa4989"
     },
     {
       "path": "ci/test_candidate.py",
@@ -173,9 +178,14 @@
       "sha256": "0b2fcf17657ad23263f159e6ec88571c98201a67f7997a8ba841f8fb22c0ecba"
     },
     {
+      "path": "ci/test_governance_mutation.py",
+      "bytes": 2412,
+      "sha256": "55e369d3356cab81d427e96bf2d1b69dbd55f4dc41b3c50432e83bf3f3e4dc2c"
+    },
+    {
       "path": "ci/test_mutation_campaign.py",
-      "bytes": 4293,
-      "sha256": "88ed8da2e9bb69e6ebe4382cef6816609d89cc77b0b8f96a6bba6afb02180936"
+      "bytes": 5239,
+      "sha256": "2f975f6396d6f7cee4111368d45046a8be93e504f4095fc3b3901fb6c3258187"
     },
     {
       "path": "ci/test_release.py",
@@ -249,8 +259,8 @@
     },
     {
       "path": "docs/ECONOMIC_SECURITY_REVIEW.md",
-      "bytes": 11456,
-      "sha256": "cdba03cc085f4ae0aaa1c70c8feff2966a3f662be960d5e0618d089729227ec9"
+      "bytes": 13930,
+      "sha256": "58e2c8139bed18ac94c7b1491da78d1633c0446cc44eb4ac3d31759f0b1f2e3b"
     },
     {
       "path": "docs/EVIDENCE_CLOSURE.md",
@@ -304,8 +314,8 @@
     },
     {
       "path": "docs/RELEASE_STATUS.md",
-      "bytes": 8810,
-      "sha256": "c85db18563282e6859a9690712c42db377d9a6211bb9cdfeaaabd2895ae0f21d"
+      "bytes": 9146,
+      "sha256": "f06b4ae807d0f748df99573c17e4843ee021ed1c4ab26cb4efedff526150ecbd"
     },
     {
       "path": "docs/REPOSITORY_HISTORY.md",
@@ -549,8 +559,8 @@
     },
     {
       "path": "ops/economic.js",
-      "bytes": 2927,
-      "sha256": "8c1541e3ee4240df00feed0befc0f2ecec3909b5fda89f3f1738b9d416f31f46"
+      "bytes": 4583,
+      "sha256": "0f074bbd9d5951b95ea24cdb5ade8cf615bad3137be0128c360af0903c27dd6f"
     },
     {
       "path": "ops/ethereum.js",
@@ -659,8 +669,8 @@
     },
     {
       "path": "ops/test/economic.test.js",
-      "bytes": 4453,
-      "sha256": "18d90caaa9ba9124f37a3a38a9064a04259dccaf14e3dc8b6b9b5978f8450573"
+      "bytes": 6121,
+      "sha256": "4e5c9fcb2a7b2a32cfe108c8ff895ab940c9ffd7bb0f2c670eb0a83b0086dca6"
     },
     {
       "path": "ops/test/operations.test.js",

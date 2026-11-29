@@ -7,6 +7,13 @@
 - Expand negative controls for evidence substitution and mutation outcomes. Keep the eleven-archive verified packet and all existing gates.
 - Document residual economic risks and external audit scope. No changes to production Solidity, public deployment, independent audit opinion or production approval.
 
+## rc.7 — governance mutation and economic stress extension
+
+- Require four additional targeted governance mutations, each with a passing exact-test baseline and an expected security assertion failure in the isolated mutant.
+- Strengthen the five economic mutation witnesses to reject unrelated failures and wrong suites. Verify both campaigns from the original Cancun archive.
+- Add four hypothetical NAV/cash stress scenarios and per-request necessary redemption constraints. No change to technical readiness, valuation authority, fee policy or production Solidity.
+- Keep package version rc.7 and bind all evidence to the exact reviewed main commit. Independent audit and production approval remain open.
+
 # FundKit 3.0.0-rc.6 — Final Security Hardening
 
 - Prevent off-chain signature replay after revocation, including preemptive revocation before relay. Direct on-chain reapproval is retained.
