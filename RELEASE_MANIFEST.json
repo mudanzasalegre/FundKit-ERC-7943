@@ -134,8 +134,8 @@
     },
     {
       "path": "ci/protocol_evidence.py",
-      "bytes": 3416,
-      "sha256": "d3a3f95fef6bf118cc2afb9ca9883374a292c565de1821a929a433705e66bcd4"
+      "bytes": 3413,
+      "sha256": "b74f868d27156d461b0f59f2245ec474222c3bec7f811365d8000f3a0383be61"
     },
     {
       "path": "ci/release_bundle.py",

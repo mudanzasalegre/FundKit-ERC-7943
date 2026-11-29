@@ -55,7 +55,7 @@ def verify_cross_module_log(raw):
     names = re.findall(r"(?m)^\[PASS\] (test\w*)\(", text)
     require(len(names) == len(CROSS_NAMES) and set(names) == CROSS_NAMES, "Missing or duplicate fault scenario")
     require(re.findall(r"(?m)^\[PASS\] testFuzz_crossModuleDepositFaultRecovery\(uint8,uint64\) \(runs: (\d+),", text)
-            == [("2048",)], "Incomplete cross-module fuzz campaign")
+            == ["2048"], "Incomplete cross-module fuzz campaign")
     require(re.findall(r"(?m)^Suite result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) skipped\b", text)
             == [("ok", "9", "0", "0")], "Wrong cross-module suite totals")
     return {"tests": 9, "fuzzRuns": 2048, "failed": 0, "skipped": 0}
